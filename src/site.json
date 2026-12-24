@@ -65,8 +65,8 @@
         "fr": "Trace la voie. Retrouve ton chiot.",
         "es": "Dibuja líneas. Llega a tu perrito."
       },
-      "appStoreId": null,
-      "appStoreSlug": "borij",
+      "appStoreId": "6829098261",
+      "appStoreSlug": "borij-draw-run",
       "support": "borij/support/",
       "privacy": "borij/privacy/",
       "genre": {
