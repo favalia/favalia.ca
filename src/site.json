@@ -4,14 +4,10 @@
   "email": "supportwordduel@gmail.com",
   "sections": {
     "games": {
-      "path": "games/",
-      "host": "games.favalia.ca",
-      "live": false
+      "path": "games/"
     },
     "education": {
-      "path": "educational/",
-      "host": "educational.favalia.ca",
-      "live": false
+      "path": "educational/"
     }
   },
   "games": {

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* Small settings (cookie choice, language, theme) in one first-party cookie each, so favalia.ca, games.favalia.ca
-   and educational.favalia.ca all know them. Falls back to the browser's storage when cookies are blocked. */
+/* Small settings (cookie choice, language, theme) in one first-party cookie each.
+   Falls back to the browser's storage when cookies are blocked. */
 window.favaliaStore = (function (d) {
   var site = /(^|\.)favalia\.ca$/.test(location.hostname) ? '; domain=favalia.ca; secure' : '';
   function read(k) { var m = d.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; }
@@ -162,12 +162,12 @@ gtag('set', 'ads_data_redaction', true);
         </div>
 
         <h2>1. Who we are</h2>
-        <p>Favalia is an independent app studio in Montréal, Québec, Canada. This policy covers the website <b>favalia.ca</b>, including <b>games.favalia.ca</b> and <b>educational.favalia.ca</b>. Our games have their own policies: <a href="../word-duel/privacy/">Word Duel</a>, <a href="../inki-run/privacy/">Inki Run</a>, <a href="../inki-ace/privacy/">Inki Ace</a> and <a href="../borij/privacy/">Borij</a>.</p>
+        <p>Favalia is an independent app studio in Montréal, Québec, Canada. This policy covers the website <b>favalia.ca</b>. Our games have their own policies: <a href="../word-duel/privacy/">Word Duel</a>, <a href="../inki-run/privacy/">Inki Run</a>, <a href="../inki-ace/privacy/">Inki Ace</a> and <a href="../borij/privacy/">Borij</a>.</p>
         <p><b>Person in charge of the protection of personal information:</b> the founder of Favalia. Contact: <a href="mailto:supportwordduel@gmail.com?subject=Privacy%20(favalia.ca)">supportwordduel@gmail.com</a>.</p>
 
         <h2>2. What we collect</h2>
         <h3>Without your consent</h3>
-        <p>Nothing that identifies you. The site remembers a few things <b>in your own browser</b>: your cookie choice, the language and day/night theme you picked and your best scores in the game demos. The first three are small cookies of our own, so that favalia.ca, games.favalia.ca and educational.favalia.ca all remember them; the scores stay in your browser’s storage. We don’t use any of them to recognize you, and you can clear them in your browser settings.</p>
+        <p>Nothing that identifies you. The site remembers a few things <b>in your own browser</b>: your cookie choice, the language and day/night theme you picked and your best scores in the game demos. The first three are small cookies of our own; the scores stay in your browser’s storage. We don’t use any of them to recognize you, and you can clear them in your browser settings.</p>
         <p>Like any website, some services see your IP address when your browser loads the page: our host <b>GitHub Pages</b> (which keeps server logs for security), <b>Google Fonts</b> (the typefaces) and <b>Apple</b> (the “Download on the App Store” badge). See the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://policies.google.com/privacy">Google</a> and <a href="https://www.apple.com/legal/privacy/">Apple</a> privacy policies.</p>
         <h3>With your consent: analytics</h3>
         <p>If you accept analytics, we use <b>Google Analytics 4</b> to understand how the site is used: pages viewed, time spent, clicks on links (for example to the App Store), when a game demo on the site is started and how it ends (score, why it ended and how long it lasted), the site you came from, device and browser type, screen size, language and approximate location (city and country, worked out from your IP address; Google Analytics doesn't store IP addresses). We use it only to improve the site and to see which games interest people.</p>
@@ -255,7 +255,7 @@ gtag('set', 'ads_data_redaction', true);
     <span>Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</span>
   </div>
 </footer>
-<script src="../assets/js/consent.js?v=adf8def5" data-privacy="../privacy/" defer></script>
+<script src="../assets/js/consent.js?v=d4f6f6ff" data-privacy="../privacy/" defer></script>
 <script src="../assets/js/site.js?v=5bccbea6" defer></script>
 
 </body>

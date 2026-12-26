@@ -53,16 +53,14 @@ python3 tools/build.py
 
 The site has two sides that don't mention each other. `favalia.ca` is the front door with a link to each.
 
-| Side | Front page | Its own address |
-| --- | --- | --- |
-| Games | `/games/` | `games.favalia.ca` |
-| Education | `/educational/` | `educational.favalia.ca` |
+| Side | Front page |
+| --- | --- |
+| Games | `/games/` |
+| Education | `/educational/` |
 
 - An app belongs to the side named in its `section` in `src/site.json`. App pages keep their address on `favalia.ca`.
 - In shared pieces, `<!--in:games,studio-->…<!--/in-->` shows a block only on those sides.
 - `{{hub:games}}` and `{{hub:education}}` are the links to the two front pages.
-- The build also writes `sites/<address>/` (not in this repo): the front page in three languages, plus redirects to `favalia.ca` for everything else.
-- `sections.<side>.live` in `src/site.json` says whether the separate address is on. When it is `true`, menus, search data and the sitemap use it.
 
 The build writes the pages for all three languages (`index.html`, `fr/`, `es/`, `word-duel/` ...), `404.html` and
 `sitemap.xml`; edit `src/` rather than those files. When you change a page, change it in all three languages;

@@ -24,9 +24,7 @@ Blocks: <!--in:games,studio--> ...only on pages of these sections... <!--/in-->
         <!--live:game--> ...shown once the game has an App Store ID... <!--else--> ...until then... <!--/live-->
 
 Sections: games and education each have their own menu, footer and front page. The front pages are
-/games/ and /educational/ here, and the whole of games.favalia.ca and educational.favalia.ca, which the
-build writes to sites/<address>/ (not part of this repository, each folder has its own). When an address
-works, set "live": true for it in src/site.json: every link to the front page then uses the address.
+/games/ and /educational/; the home page is the front door to both.
 """
 import hashlib
 import html
@@ -112,8 +110,7 @@ def section_of(rel):
 def hub_url(section, lang):
     """The public address of a section's front page."""
     folder_ = "" if lang == "en" else lang + "/"
-    sec = sections[section]
-    return f'https://{sec["host"]}/{folder_}' if sec["live"] else f'{site["domain"]}/{folder_}{sec["path"]}'
+    return f'{site["domain"]}/{folder_}{sections[section]["path"]}'
 
 
 def plain(fragment):
@@ -246,17 +243,13 @@ def render(text, page, siblings):
         if key == "section":
             return page["section"]
         if key == "hub":
-            if arg == page.get("hosted"):
-                return rel_url(out, "index.html" if lang == "en" else lang + "/index.html")
-            return hub_url(arg, lang) if sections[arg]["live"] else home + sections[arg]["path"]
+            return home + sections[arg]["path"]
         if key == "home":
             return home if page["section"] == "studio" else "{{hub:" + page["section"] + "}}"
         if key == "secname":
             return t(lang, "sec." + page["section"])
         if key == "homename":
             return t(lang, "nav.home" if page["section"] == "studio" else "home." + page["section"])
-        if key == "manifest":
-            return "" if page.get("hosted") else f'<link rel="manifest" href="{root}site.webmanifest">'
         if key == "lang":
             return lang
         if key == "t":
@@ -352,42 +345,6 @@ def llms_txt(pages):
     print("  llms.txt")
 
 
-REDIRECT = """<!doctype html>
-<html lang="{lang}">
-<meta charset="utf-8">
-<title>{title}</title>
-<link rel="canonical" href="{url}">
-<meta http-equiv="refresh" content="0; url={url}">
-<script>location.replace("{url}" + location.search + location.hash)</script>
-<p><a href="{url}">{title}</a></p>
-</html>
-"""
-
-
-def write_site(section, pages, by_rel):
-    """games.favalia.ca or educational.favalia.ca: the section's front page in each language. Pictures, styles and
-    every other page stay on favalia.ca; the same path here leads to the page there."""
-    sec, base = sections[section], site["domain"] + "/"
-    folder_ = SITE_DIR / "sites" / sec["host"]
-    files = {"CNAME": sec["host"] + "\n", ".nojekyll": ""}
-    group = by_rel[sec["path"] + "index.html"]
-    hosted = {l: {**p, "root": base, "hosted": section, "out": "index.html" if l == "en" else l + "/index.html"} for l, p in group.items()}
-    for p in hosted.values():
-        files[p["out"]] = render("{{partial:head}}{{partial:header}}" + p["body"].strip("\n") + "\n{{partial:footer}}", p, hosted)
-    for p in pages:
-        if p["section"] == section and not p.get("hub"):
-            files[p["out"]] = REDIRECT.format(lang=p["lang"], url=p["url"], title=html.escape(p["title"]))
-    files["404.html"] = ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<title>Favalia</title>\n'
-                         f'<script>location.replace("{site["domain"]}" + location.pathname + location.search + location.hash)</script>\n'
-                         f'<p><a href="{base}">favalia.ca</a></p>\n</html>\n')
-    files["robots.txt"] = f'User-agent: *\nAllow: /\n\nSitemap: https://{sec["host"]}/sitemap.xml\n'
-    files["sitemap.xml"] = sitemap([group])
-    for name, text in files.items():
-        (folder_ / name).parent.mkdir(parents=True, exist_ok=True)
-        (folder_ / name).write_text(text)
-    print(f'  sites/{sec["host"]}/ ({len(files)} files)')
-
-
 def sitemap(groups):
     rows = []
     for group in groups:
@@ -413,8 +370,6 @@ def build():
             page["body"] = body
             page["section"] = section_of(page["rel"])
             page["hub"] = page["section"] != "studio" and page["rel"] == sections[page["section"]]["path"] + "index.html"
-            if page["hub"]:
-                page["url"] = hub_url(page["section"], lang)
             page.setdefault("root", "../" * page["out"].count("/"))
             page.setdefault("url", abs_url(page["out"]))
             page.setdefault("ogTitle", page["title"])
@@ -441,12 +396,9 @@ def build():
         target.write_text(render(doc, p, by_rel[p["rel"]]))
         print(f"  {p['out']}")
 
-    # A front page with its own address is listed in that address's sitemap.
-    listed = [g for g in by_rel.values() if not any(p.get("noindex") or (p["hub"] and sections[p["section"]]["live"]) for p in g.values())]
+    listed = [g for g in by_rel.values() if not any(p.get("noindex") for p in g.values())]
     (SITE_DIR / "sitemap.xml").write_text(sitemap(listed))
     print(f"  sitemap.xml ({sum(len(g) for g in listed)} pages)")
-    for section in sections:
-        write_site(section, pages, by_rel)
     llms_txt([p for p in pages if not p.get("noindex")])
     for w in sorted(set(warnings)):
         print("  ! " + w)
