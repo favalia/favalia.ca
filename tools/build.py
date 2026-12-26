@@ -19,7 +19,14 @@ Placeholders: {{root}} relative path to the site root (assets), {{l}} relative p
 language's home (page links), {{t:key}} a word from i18n.json, {{lang}}, {{svg:name}}, {{cta:game}},
 {{appurl:game}}, {{status:game}}, {{game:game:key}}, {{site:key}}, {{page:key}}, {{cur:nav}},
 {{alt:lang}} this page in another language, {{v:path}} (cache key).
-Blocks: <!--live:game--> ...shown once the game has an App Store ID... <!--else--> ...until then... <!--/live-->
+{{section}} games, education or studio; {{home}} and {{hub:section}} the front page of a section.
+Blocks: <!--in:games,studio--> ...only on pages of these sections... <!--/in-->
+        <!--live:game--> ...shown once the game has an App Store ID... <!--else--> ...until then... <!--/live-->
+
+Sections: games and education each have their own menu, footer and front page. The front pages are
+/games/ and /educational/ here, and the whole of games.favalia.ca and educational.favalia.ca, which the
+build writes to sites/<address>/ (not part of this repository, each folder has its own). When an address
+works, set "live": true for it in src/site.json: every link to the front page then uses the address.
 """
 import hashlib
 import html
@@ -41,10 +48,12 @@ BADGE_LANG = {"en": "en-us", "fr": "fr-ca", "es": "es-mx"}
 site = json.loads((SRC / "site.json").read_text())
 i18n = json.loads((SRC / "i18n.json").read_text())
 games = site["games"]
+sections = site["sections"]
 partials = {p.stem: p.read_text() for p in (SRC / "partials").glob("*.html")}
 icons = {p.stem: p.read_text().strip() for p in (SRC / "partials" / "icons").glob("*.svg")}
 BADGE = "https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/"
 TOKEN = re.compile(r"\{\{([a-zA-Z]+)(?::([^}]*))?\}\}")
+IN = re.compile(r"<!--in:([a-z,]+)-->(.*?)<!--/in-->", re.S)
 LIVE = re.compile(r"<!--live:([a-z-]+)-->(.*?)<!--else-->(.*?)<!--/live-->", re.S)
 warnings = []
 
@@ -92,6 +101,21 @@ def abs_url(out):
     return f'{site["domain"]}/{out.removesuffix("index.html")}'
 
 
+def section_of(rel):
+    """Games and their help pages are "games", learning apps "education", everything else "studio"."""
+    first = rel.split("/")[0]
+    if first in games:
+        return games[first].get("section", "games")
+    return next((k for k, v in sections.items() if rel == v["path"] + "index.html"), "games" if first == "support" else "studio")
+
+
+def hub_url(section, lang):
+    """The public address of a section's front page."""
+    folder_ = "" if lang == "en" else lang + "/"
+    sec = sections[section]
+    return f'https://{sec["host"]}/{folder_}' if sec["live"] else f'{site["domain"]}/{folder_}{sec["path"]}'
+
+
 def plain(fragment):
     """The words of a piece of rendered HTML, on one line."""
     fragment = re.sub(r"</(p|li|h\d)>", " ", fragment)
@@ -131,7 +155,8 @@ def app_graph(page, org, words):
         app,
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": site["studio"], "item": abs_url("index.html" if lang == "en" else lang + "/index.html")},
-            {"@type": "ListItem", "position": 2, "name": g["name"], "item": url}]},
+            {"@type": "ListItem", "position": 2, "name": t(lang, "sec." + page["section"]), "item": hub_url(page["section"], lang)},
+            {"@type": "ListItem", "position": 3, "name": g["name"], "item": url}]},
         {**org, "@id": domain + "/#org"},
     ]
     v = page.get("video")
@@ -161,7 +186,18 @@ def json_ld(page, words):
            "address": {"@type": "PostalAddress", "addressLocality": site["city"],
                        "addressRegion": site["region"], "addressCountry": "CA"}}
     if kind == "org":
-        data = {"@context": "https://schema.org", **org}
+        data = {"@context": "https://schema.org", "@graph": [{**org, "@id": site["domain"] + "/#org"}, {
+            "@type": "WebSite", "@id": site["domain"] + "/#site", "name": site["studio"], "url": site["domain"] + "/",
+            "inLanguage": LANGS, "publisher": {"@id": site["domain"] + "/#org"}}]}
+    elif kind.startswith("hub:"):
+        lang, folder_ = page["lang"], "" if page["lang"] == "en" else page["lang"] + "/"
+        apps = [s for s, g in games.items() if g.get("section", "games") == kind[4:]]
+        data = {"@context": "https://schema.org", "@graph": [{
+            "@type": "CollectionPage", "@id": page["url"] + "#page", "url": page["url"], "name": page["title"],
+            "description": page["description"], "inLanguage": lang, "publisher": {"@id": site["domain"] + "/#org"},
+            "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": games[s]["name"], "url": f'{site["domain"]}/{folder_}{s}/'}
+                for i, s in enumerate(apps)]}}, {**org, "@id": site["domain"] + "/#org"}]}
     elif kind.startswith("app:"):
         data = app_graph(page, org, words)
     else:
@@ -207,6 +243,20 @@ def render(text, page, siblings):
             return root
         if key == "l":
             return home
+        if key == "section":
+            return page["section"]
+        if key == "hub":
+            if arg == page.get("hosted"):
+                return rel_url(out, "index.html" if lang == "en" else lang + "/index.html")
+            return hub_url(arg, lang) if sections[arg]["live"] else home + sections[arg]["path"]
+        if key == "home":
+            return home if page["section"] == "studio" else "{{hub:" + page["section"] + "}}"
+        if key == "secname":
+            return t(lang, "sec." + page["section"])
+        if key == "homename":
+            return t(lang, "nav.home" if page["section"] == "studio" else "home." + page["section"])
+        if key == "manifest":
+            return "" if page.get("hosted") else f'<link rel="manifest" href="{root}site.webmanifest">'
         if key == "lang":
             return lang
         if key == "t":
@@ -229,7 +279,9 @@ def render(text, page, siblings):
             return str(site[arg])
         if key == "page":
             value = page.get(arg, "")
-            return value if arg in ("extraHead", "bodyClass") else html.escape(value, quote=True)
+            if arg == "bodyClass":
+                return " " + value if value else ""
+            return value if arg == "extraHead" else html.escape(value, quote=True)
         if key == "cur":
             return ' aria-current="page"' if page.get("nav") == arg else ""
         if key == "curlang":
@@ -241,8 +293,8 @@ def render(text, page, siblings):
         if key == "hreflang":
             if single:
                 return ""
-            links = [f'<link rel="alternate" hreflang="{l}" href="{abs_url(siblings[l]["out"])}">' for l in LANGS if l in siblings]
-            links.append(f'<link rel="alternate" hreflang="x-default" href="{abs_url(siblings["en"]["out"])}">')
+            links = [f'<link rel="alternate" hreflang="{l}" href="{siblings[l]["url"]}">' for l in LANGS if l in siblings]
+            links.append(f'<link rel="alternate" hreflang="x-default" href="{siblings["en"]["url"]}">')
             locales = "".join(f'\n<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in LANGS if l != lang and l in siblings)
             return "\n".join(links) + locales
         if key == "langredirect":
@@ -251,8 +303,8 @@ def render(text, page, siblings):
             if single or lang != "en":
                 return ""
             targets = ",".join(f"{l}:'{alt(l)}'" for l in LANGS if l != "en" and l in siblings)
-            return ("<script>(function(){var A={" + targets + "},p=null;try{p=localStorage.getItem('favalia-lang')}catch(e){}"
-                    "if(p||document.referrer.indexOf(location.host)>-1)return;var n=navigator.languages||[navigator.language||''];"
+            return ("<script>(function(){var A={" + targets + "},p=favaliaStore.get('favalia-lang');"
+                    "if(p||/^https?:\\/\\/([a-z]+\\.)?favalia\\.ca\\//.test(document.referrer)||document.referrer.indexOf(location.host)>-1)return;var n=navigator.languages||[navigator.language||''];"
                     "for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='en')return;"
                     "if(A[c]){location.replace(A[c]+location.hash);return}}})();</script>")
         if key == "v":
@@ -269,7 +321,8 @@ def render(text, page, siblings):
 
     text = LIVE.sub(lambda m: m.group(2) if app_url(m.group(1)) else m.group(3), text)
     for _ in range(6):
-        new = TOKEN.sub(sub, text)
+        # Shared pieces arrive with the first round, so their section blocks are settled here.
+        new = TOKEN.sub(sub, IN.sub(lambda m: m.group(2) if page["section"] in m.group(1).split(",") else "", text))
         if new == text:
             break
         text = new
@@ -283,11 +336,13 @@ def llms_txt(pages):
         return f'- [{p["title"].split(" · ")[0]}]({p["url"]}): {p["description"]}'
     en = [p for p in pages if p["lang"] == "en"]
     apps = [p for p in en if str(p.get("jsonld", "")).startswith(("game:", "app:"))]
-    help_ = [p for p in en if p not in apps and p["out"] != "index.html"]
+    hubs = [p for p in en if p.get("hub")]
+    help_ = [p for p in en if p not in apps + hubs and p["out"] != "index.html"]
     home = next(p for p in en if p["out"] == "index.html")
     out = [f'# {site["studio"]}', "", f'> {home["description"]}', "",
-           f'{site["studio"]} is an independent studio in {site["city"]}, {site["region"]}, Canada. Contact: {site["email"]}.', "", "## Apps", ""]
-    out += [row(p) for p in apps]
+           f'{site["studio"]} is an independent studio in {site["city"]}, {site["region"]}, Canada. Contact: {site["email"]}.']
+    for h in hubs:
+        out += ["", f'## {t("en", "sec." + h["section"])}', "", row(h)] + [row(p) for p in apps if p["section"] == h["section"]]
     for p in apps:
         if p.get("facts"):
             out += ["", f'## About {games[p["jsonld"].split(":", 1)[1]]["name"]}', ""] + [f"- {f}" for f in p["facts"]]
@@ -295,6 +350,54 @@ def llms_txt(pages):
     out += ["", "## Optional", ""] + [row(p) for p in pages if p["lang"] != "en" and p["rel"] in {a["rel"] for a in apps}]
     (SITE_DIR / "llms.txt").write_text("\n".join(out) + "\n")
     print("  llms.txt")
+
+
+REDIRECT = """<!doctype html>
+<html lang="{lang}">
+<meta charset="utf-8">
+<title>{title}</title>
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={url}">
+<script>location.replace("{url}" + location.search + location.hash)</script>
+<p><a href="{url}">{title}</a></p>
+</html>
+"""
+
+
+def write_site(section, pages, by_rel):
+    """games.favalia.ca or educational.favalia.ca: the section's front page in each language. Pictures, styles and
+    every other page stay on favalia.ca; the same path here leads to the page there."""
+    sec, base = sections[section], site["domain"] + "/"
+    folder_ = SITE_DIR / "sites" / sec["host"]
+    files = {"CNAME": sec["host"] + "\n", ".nojekyll": ""}
+    group = by_rel[sec["path"] + "index.html"]
+    hosted = {l: {**p, "root": base, "hosted": section, "out": "index.html" if l == "en" else l + "/index.html"} for l, p in group.items()}
+    for p in hosted.values():
+        files[p["out"]] = render("{{partial:head}}{{partial:header}}" + p["body"].strip("\n") + "\n{{partial:footer}}", p, hosted)
+    for p in pages:
+        if p["section"] == section and not p.get("hub"):
+            files[p["out"]] = REDIRECT.format(lang=p["lang"], url=p["url"], title=html.escape(p["title"]))
+    files["404.html"] = ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<title>Favalia</title>\n'
+                         f'<script>location.replace("{site["domain"]}" + location.pathname + location.search + location.hash)</script>\n'
+                         f'<p><a href="{base}">favalia.ca</a></p>\n</html>\n')
+    files["robots.txt"] = f'User-agent: *\nAllow: /\n\nSitemap: https://{sec["host"]}/sitemap.xml\n'
+    files["sitemap.xml"] = sitemap([group])
+    for name, text in files.items():
+        (folder_ / name).parent.mkdir(parents=True, exist_ok=True)
+        (folder_ / name).write_text(text)
+    print(f'  sites/{sec["host"]}/ ({len(files)} files)')
+
+
+def sitemap(groups):
+    rows = []
+    for group in groups:
+        for lang, p in group.items():
+            alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{group[l]["url"]}"/>'
+                           for l in LANGS if l in group and len(group) > 1)
+            rows.append(f'  <url><loc>{p["url"]}</loc>{alts}\n  </url>\n')
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "".join(rows) + "</urlset>\n")
 
 
 def build():
@@ -308,6 +411,10 @@ def build():
             page["rel"] = page["out"]
             page["out"] = page["out"] if lang == "en" else f'{lang}/{page["out"]}'
             page["body"] = body
+            page["section"] = section_of(page["rel"])
+            page["hub"] = page["section"] != "studio" and page["rel"] == sections[page["section"]]["path"] + "index.html"
+            if page["hub"]:
+                page["url"] = hub_url(page["section"], lang)
             page.setdefault("root", "../" * page["out"].count("/"))
             page.setdefault("url", abs_url(page["out"]))
             page.setdefault("ogTitle", page["title"])
@@ -334,19 +441,12 @@ def build():
         target.write_text(render(doc, p, by_rel[p["rel"]]))
         print(f"  {p['out']}")
 
-    rows = []
-    for rel, group in by_rel.items():
-        for lang, p in group.items():
-            if p.get("noindex"):
-                continue
-            alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{abs_url(group[l]["out"])}"/>'
-                           for l in LANGS if l in group and len(group) > 1)
-            rows.append(f'  <url><loc>{abs_url(p["out"])}</loc>{alts}\n  </url>\n')
-    (SITE_DIR / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-        + "".join(rows) + "</urlset>\n")
-    print(f"  sitemap.xml ({len(rows)} pages)")
+    # A front page with its own address is listed in that address's sitemap.
+    listed = [g for g in by_rel.values() if not any(p.get("noindex") or (p["hub"] and sections[p["section"]]["live"]) for p in g.values())]
+    (SITE_DIR / "sitemap.xml").write_text(sitemap(listed))
+    print(f"  sitemap.xml ({sum(len(g) for g in listed)} pages)")
+    for section in sections:
+        write_site(section, pages, by_rel)
     llms_txt([p for p in pages if not p.get("noindex")])
     for w in sorted(set(warnings)):
         print("  ! " + w)

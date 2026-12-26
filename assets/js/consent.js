@@ -10,9 +10,9 @@
   const T = {
     en: {
       title: "Cookies: your call",
-      text: "We'd like to use Google Analytics to count visits and see which games people enjoy. It stays off unless you say yes, and you can change your mind any time with “Cookie settings” at the bottom of every page.",
+      text: "We'd like to use Google Analytics to count visits and see which pages people like. It stays off unless you say yes, and you can change your mind any time with “Cookie settings” at the bottom of every page.",
       policy: "Privacy policy",
-      necessary: ["Necessary", "Remember your theme, demo scores, language and this choice, in your browser only. Always on."],
+      necessary: ["Necessary", "Remember your theme, demo scores, language and this choice on Favalia's own sites. Always on."],
       analytics: ["Analytics", "Google Analytics: pages viewed, device type and approximate location. No ads."],
       marketing: ["Marketing", "Lets us measure our ad campaigns with Google. Off unless you turn it on."],
       reject: "Reject all", accept: "Accept all", choose: "Choose", save: "Save choices",
@@ -21,9 +21,9 @@
     },
     fr: {
       title: "Témoins\u00a0: à toi de choisir",
-      text: "Nous aimerions utiliser Google Analytics pour compter les visites et voir quels jeux te plaisent. C'est désactivé tant que tu ne dis pas oui, et tu peux changer d'avis en tout temps avec «\u00a0Paramètres des témoins\u00a0» au bas de chaque page.",
+      text: "Nous aimerions utiliser Google Analytics pour compter les visites et voir quelles pages plaisent. C'est désactivé tant que tu ne dis pas oui, et tu peux changer d'avis en tout temps avec «\u00a0Paramètres des témoins\u00a0» au bas de chaque page.",
       policy: "Politique de confidentialité",
-      necessary: ["Nécessaires", "Mémorisent ton thème, tes scores des démos, ta langue et ce choix, dans ton navigateur seulement. Toujours actifs."],
+      necessary: ["Nécessaires", "Mémorisent ton thème, tes scores des démos, ta langue et ce choix, sur les sites de Favalia seulement. Toujours actifs."],
       analytics: ["Mesure d'audience", "Google Analytics\u00a0: pages vues, type d'appareil et emplacement approximatif. Aucune publicité."],
       marketing: ["Marketing", "Nous permet de mesurer nos campagnes publicitaires avec Google. Désactivé sauf si tu l'actives."],
       reject: "Tout refuser", accept: "Tout accepter", choose: "Personnaliser", save: "Enregistrer mes choix",
@@ -32,9 +32,9 @@
     },
     es: {
       title: "Cookies: tú decides",
-      text: "Nos gustaría usar Google Analytics para contar las visitas y ver qué juegos gustan más. Está desactivado a menos que digas que sí, y puedes cambiar de opinión cuando quieras con «Configuración de cookies» al final de cada página.",
+      text: "Nos gustaría usar Google Analytics para contar las visitas y ver qué páginas gustan más. Está desactivado a menos que digas que sí, y puedes cambiar de opinión cuando quieras con «Configuración de cookies» al final de cada página.",
       policy: "Política de privacidad",
-      necessary: ["Necesarias", "Recuerdan tu tema, tus récords de las demos, tu idioma y esta elección, solo en tu navegador. Siempre activas."],
+      necessary: ["Necesarias", "Recuerdan tu tema, tus récords de las demos, tu idioma y esta elección, solo en los sitios de Favalia. Siempre activas."],
       analytics: ["Analítica", "Google Analytics: páginas vistas, tipo de dispositivo y ubicación aproximada. Sin anuncios."],
       marketing: ["Marketing", "Nos permite medir nuestras campañas publicitarias con Google. Desactivado a menos que lo actives."],
       reject: "Rechazar todo", accept: "Aceptar todo", choose: "Elegir", save: "Guardar mi elección",

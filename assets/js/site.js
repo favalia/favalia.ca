@@ -14,10 +14,7 @@
   const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 
   /* ---------- Day / Night ---------- */
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
-  };
+  const store = window.favaliaStore;
   const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : darkQuery.matches;
   const announceTheme = () => {
     const dark = isDark();
@@ -57,7 +54,7 @@
   menuBtn?.addEventListener("click", () => setMenu(menu.hidden));
   menu?.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && menu && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
-  matchMedia("(min-width: 1241px)").addEventListener?.("change", (e) => { if (e.matches) setMenu(false); });
+  matchMedia("(min-width: 1101px)").addEventListener?.("change", (e) => { if (e.matches) setMenu(false); });
 
   /* ---------- Reveal on scroll ---------- */
   const reveals = document.querySelectorAll("[data-reveal]");

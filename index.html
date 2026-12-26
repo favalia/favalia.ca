@@ -2,7 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>(function(){var A={fr:'fr/',es:'es/'},p=null;try{p=localStorage.getItem('favalia-lang')}catch(e){}if(p||document.referrer.indexOf(location.host)>-1)return;var n=navigator.languages||[navigator.language||''];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='en')return;if(A[c]){location.replace(A[c]+location.hash);return}}})();</script>
+<script>
+/* Small settings (cookie choice, language, theme) in one first-party cookie each, so favalia.ca, games.favalia.ca
+   and educational.favalia.ca all know them. Falls back to the browser's storage when cookies are blocked. */
+window.favaliaStore = (function (d) {
+  var site = /(^|\.)favalia\.ca$/.test(location.hostname) ? '; domain=favalia.ca; secure' : '';
+  function read(k) { var m = d.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; }
+  function set(k, v) {
+    d.cookie = k + '=' + encodeURIComponent(v) + '; path=/; max-age=31536000; samesite=lax' + site;
+    try { if (read(k) === v) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
+  }
+  function get(k) {
+    var v = read(k);
+    if (v === null) { try { v = localStorage.getItem(k); } catch (e) {} }
+    if (v !== null) set(k, v);
+    return v;
+  }
+  return { get: get, set: set };
+})(document);
+</script>
+<script>(function(){var A={fr:'fr/',es:'es/'},p=favaliaStore.get('favalia-lang');if(p||/^https?:\/\/([a-z]+\.)?favalia\.ca\//.test(document.referrer)||document.referrer.indexOf(location.host)>-1)return;var n=navigator.languages||[navigator.language||''];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='en')return;if(A[c]){location.replace(A[c]+location.hash);return}}})();</script>
 <!-- Consent first: Google Analytics 4 (G-HVNQKNVL5X) and Tag Manager (GTM-NFJ4XBCJ) only load after the visitor
      agrees (assets/js/consent.js shows the banner). Google Consent Mode v2 starts with everything denied. -->
 <script>
@@ -29,13 +48,13 @@ gtag('set', 'ads_data_redaction', true);
     if ((c.analytics || c.marketing) && !loaded.gtm) { loaded.gtm = 1; w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + GTM); }
     w.dataLayer.push({ event: 'favalia_consent', consent_analytics: !!c.analytics, consent_marketing: !!c.marketing });
   }
-  try { choice = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  try { choice = JSON.parse(w.favaliaStore.get(KEY)); } catch (e) {}
   if (!choice || choice.v !== VERSION || !(Date.now() - choice.t < MAX_AGE)) choice = null;
   w.favaliaConsent = {
     get: function () { return choice; },
     save: function (analytics, marketing) {
       choice = { v: VERSION, t: Date.now(), analytics: !!analytics, marketing: !!marketing };
-      try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) {}
+      w.favaliaStore.set(KEY, JSON.stringify(choice));
       apply(choice);
       return choice;
     }
@@ -48,8 +67,8 @@ gtag('set', 'ads_data_redaction', true);
 })(window, document);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Favalia · Games for iPhone and iPad: Word Duel, Inki Run, Inki Ace, Borij</title>
-<meta name="description" content="Favalia is an independent game studio. Spell it in Word Duel, draw it in Inki Run and Borij, fly it in Inki Ace. Free on iPhone and iPad, with playable demos right here.">
+<title>Favalia · Games and learning apps for iPhone and iPad</title>
+<meta name="description" content="Favalia is a small Montréal studio with two sides: free games for one thumb, and calm learning apps that show children why. For iPhone and iPad.">
 <link rel="canonical" href="https://favalia.ca/">
 <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
@@ -62,13 +81,13 @@ gtag('set', 'ads_data_redaction', true);
 <link rel="alternate" hreflang="x-default" href="https://favalia.ca/">
 <meta property="og:locale:alternate" content="fr_CA">
 <meta property="og:locale:alternate" content="es_ES">
-<meta property="og:title" content="Favalia: Spell it. Draw it. Fly it.">
-<meta property="og:description" content="Favalia is an independent game studio. Spell it in Word Duel, draw it in Inki Run and Borij, fly it in Inki Ace. Free on iPhone and iPad, with playable demos right here.">
+<meta property="og:title" content="Favalia: Play it. Learn it.">
+<meta property="og:description" content="Favalia is a small Montréal studio with two sides: free games for one thumb, and calm learning apps that show children why. For iPhone and iPad.">
 <meta property="og:url" content="https://favalia.ca/">
-<meta property="og:image" content="https://favalia.ca/assets/img/og/favalia.jpg">
+<meta property="og:image" content="https://favalia.ca/assets/img/og/studio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Favalia: Spell it. Draw it. Fly it.">
+<meta property="og:image:alt" content="Favalia: Play it. Learn it.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -78,21 +97,18 @@ gtag('set', 'ads_data_redaction', true);
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Nunito:wght@800;900&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=bd7327a4">
-<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('favalia-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Favalia", "url": "https://favalia.ca/", "logo": "https://favalia.ca/apple-touch-icon.png", "email": "supportwordduel@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Montréal", "addressRegion": "Québec", "addressCountry": "CA"}}</script>
+<link rel="stylesheet" href="assets/css/site.css?v=96e12dfc">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var t=favaliaStore.get('favalia-theme');if(t==='light'||t==='dark')d.dataset.theme=t;})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "Favalia", "url": "https://favalia.ca/", "logo": "https://favalia.ca/apple-touch-icon.png", "email": "supportwordduel@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Montréal", "addressRegion": "Québec", "addressCountry": "CA"}, "@id": "https://favalia.ca/#org"}, {"@type": "WebSite", "@id": "https://favalia.ca/#site", "name": "Favalia", "url": "https://favalia.ca/", "inLanguage": ["en", "fr", "es"], "publisher": {"@id": "https://favalia.ca/#org"}}]}</script>
 </head>
-<body class="">
+<body class="sec-studio">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="" aria-label="Favalia home"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span></a>
     <ul class="nav-links">
-      <li><a href="word-duel/"><img src="assets/img/word-duel/icon.webp" alt="" width="22" height="22">Word Duel</a></li>
-      <li><a href="inki-run/"><img src="assets/img/inki-run/icon.webp" alt="" width="22" height="22">Inki Run</a></li>
-      <li><a href="inki-ace/"><img src="assets/img/inki-ace/icon.webp" alt="" width="22" height="22">Inki Ace</a></li>
-      <li><a href="borij/"><img src="assets/img/borij/icon.webp" alt="" width="22" height="22">Borij</a></li>
-      <li><a href="ace-math-with-me/"><img src="assets/img/ace-math-with-me/icon.webp" alt="" width="22" height="22">Ace Math</a></li>
+      <li><a href="games/">Games</a></li>
+      <li><a href="educational/">Education</a></li>
       <li><a href="support/">Support</a></li>
     </ul>
     <div class="nav-tools">
@@ -107,331 +123,70 @@ gtag('set', 'ads_data_redaction', true);
   </nav>
 </header>
 <div class="mobile-menu" id="site-menu" hidden>
-  <a href="word-duel/"><img src="assets/img/word-duel/icon.webp" alt="" width="44" height="44"><span>Word Duel<small>Word game · On the App Store</small></span></a>
-  <a href="inki-run/"><img src="assets/img/inki-run/icon.webp" alt="" width="44" height="44"><span>Inki Run<small>Drawing runner · On the App Store</small></span></a>
-  <a href="inki-ace/"><img src="assets/img/inki-ace/icon.webp" alt="" width="44" height="44"><span>Inki Ace<small>Plane shooter · On the App Store</small></span></a>
-  <a href="borij/"><img src="assets/img/borij/icon.webp" alt="" width="44" height="44"><span>Borij<small>Draw and run · On the App Store</small></span></a>
-  <a href="ace-math-with-me/"><img src="assets/img/ace-math-with-me/icon.webp" alt="" width="44" height="44"><span>Ace Math with Me<small>K–6 math app · Coming soon</small></span></a>
+  <a href="games/"><span>Games<small>Four games for iPhone and iPad</small></span></a>
+  <a href="educational/"><span>Education<small>Learning apps for children</small></span></a>
   <a href="support/"><span>Support<small>Help, privacy and contact</small></span></a>
   <div class="mm-lang" role="group" aria-label="Language">
     <a href="./" hreflang="en" lang="en" data-lang-switch="en" aria-current="true">English</a>
     <a href="fr/" hreflang="fr" lang="fr" data-lang-switch="fr">Français</a>
     <a href="es/" hreflang="es" lang="es" data-lang-switch="es">Español</a>
   </div>
-  <p class="mm-foot">Games for iPhone and iPad · <a href="mailto:supportwordduel@gmail.com" style="all:unset;cursor:pointer;text-decoration:underline">supportwordduel@gmail.com</a></p>
+  <p class="mm-foot">Made in Montréal · <a href="mailto:supportwordduel@gmail.com" style="all:unset;cursor:pointer;text-decoration:underline">supportwordduel@gmail.com</a></p>
 </div>
 <main id="main">
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="tag">Independent game studio</span>
-        <h1 class="hero-title" aria-label="Spell it. Draw it. Fly it.">
-          <span class="ht-line ht-spell" aria-hidden="true"><span class="ht-tiles"><b style="--i:0">S</b><b style="--i:1">P</b><b style="--i:2">E</b><b style="--i:3">L</b><b style="--i:4">L</b></span>it.</span>
-          <span class="ht-line ht-draw" aria-hidden="true"><span class="ht-word">Draw<svg class="ht-ground" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6C18 3.5 36 7.5 56 5.2S88 4 100 5.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="ht-runner"><svg class="runner" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="5.6" r="3.5"/><path d="M11.4 3.4h8.6M14.2 9.4 11.6 19"/><g class="f1"><path d="M11.6 19l4 4.6-1.4 6.6M11.6 19 8 24l-4 1.4M13.2 12l3.8 3 3.6-2.6M13.2 12 9 14l-1.5 4"/></g><g class="f2"><path d="M11.6 19l-2 5.6 1 6M11.6 19l3.5 4 3.6-1.4M13.2 12l3.4 2.6 1.4 3.6M13.2 12l-3.7 3-3-2.6"/></g></svg></span></span>it.</span>
-          <span class="ht-line ht-fly" aria-hidden="true"><span class="ht-word">Fly</span>it.<svg class="ht-jet" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="trail" d="M2 84C40 80 70 66 98 46" stroke-width="3.4"/><path class="trail" d="M2 74C36 70 64 57 90 38" stroke-width="3.4"/><g class="plane"><g transform="translate(116 30) rotate(54) scale(1.5)" stroke-width="2"><polygon points="0,-21 2.6,-15 4,-6 16,4 16,8.5 4,6.5 3.6,11 9.5,16.5 9.5,19.5 0.8,17.5 -0.8,17.5 -9.5,19.5 -9.5,16.5 -3.6,11 -4,6.5 -16,8.5 -16,4 -4,-6 -2.6,-15" fill="var(--paper)"/><ellipse cx="0" cy="-9" rx="1.8" ry="4.4"/><path d="M-10 6h4M6 6h4"/></g></g></svg></span>
-        </h1>
-        <p class="lede">Favalia makes small, polished games for iPhone and iPad. One thumb to play, a minute to learn, and a long way to the top.</p>
-        <div class="hero-ctas">
-          <a class="btn" href="#games">Meet the games <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
-          <a class="btn btn--ghost" href="#arcade">Play in your browser</a>
-        </div>
-        <div class="hero-games">
-          <a href="word-duel/"><img src="assets/img/word-duel/icon.webp" alt="" width="44" height="44"><span><b>Word Duel</b><small>On the App Store</small></span></a>
-          <a href="inki-run/"><img src="assets/img/inki-run/icon.webp" alt="" width="44" height="44"><span><b>Inki Run</b><small>On the App Store</small></span></a>
-          <a href="inki-ace/"><img src="assets/img/inki-ace/icon.webp" alt="" width="44" height="44"><span><b>Inki Ace</b><small>On the App Store</small></span></a>
-          <a href="borij/"><img src="assets/img/borij/icon.webp" alt="" width="44" height="44"><span><b>Borij</b><small>On the App Store</small></span></a>
-          <a href="ace-math-with-me/"><img src="assets/img/ace-math-with-me/icon.webp" alt="" width="44" height="44"><span><b>Ace Math with Me</b><small>Coming soon</small></span></a>
-        </div>
-      </div>
-
-      <div class="hero-art" aria-hidden="true">
-        <svg class="doodle doodle--cloud" viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 44h108M16 44a13 13 0 0 1 15-17 19 19 0 0 1 36-7 15 15 0 0 1 29 9 11 11 0 0 1 11 15"/></svg>
-        <div class="device ha-ia"><div class="screen"><img src="assets/img/inki-ace/02-giant-bosses.webp" alt="" width="720" height="1565"></div></div>
-        <div class="device ha-wd"><div class="screen"><img src="assets/img/word-duel/3-perfect.webp" alt="" width="720" height="1564"></div></div>
-        <div class="device device--land ha-ir"><div class="screen"><img src="assets/img/inki-run/01-draw-the-way.webp" alt="" width="1434" height="660"></div></div>
-        <div class="sticker"><span><b>Free</b>on iPhone<br>&amp; iPad</span></div>
-        <svg class="doodle doodle--stars" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M20 6l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/><path d="M48 34l2.5 6 6 .5-4.6 4 1.6 6-5.5-3.5-5.5 3.5 1.6-6-4.6-4 6-.5z"/></svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- Marquee -->
-  <div class="marquee-band" aria-hidden="true">
-    <div class="marquee">
-      <div class="marquee-track">
-        <span>Word Duel <i>✦</i> Inki Run <i>✦</i> Inki Ace <i>✦</i> Borij <i>✦</i> Ace Math with Me <i>✦</i> 500 levels <i>✦</i> 120 stages <i>✦</i> 100 stages <i>✦</i> 10 bosses <i>✦</i> 25 aircraft <i>✦</i> 7 rides <i>✦</i> 8 places <i>✦</i> 3 languages <i>✦</i></span>
-        <span>Word Duel <i>✦</i> Inki Run <i>✦</i> Inki Ace <i>✦</i> Borij <i>✦</i> Ace Math with Me <i>✦</i> 500 levels <i>✦</i> 120 stages <i>✦</i> 100 stages <i>✦</i> 10 bosses <i>✦</i> 25 aircraft <i>✦</i> 7 rides <i>✦</i> 8 places <i>✦</i> 3 languages <i>✦</i></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Games -->
-  <section class="section" id="games">
+  <section class="front">
     <div class="wrap">
-      <div class="sec-head" data-reveal>
+      <div class="front-head">
         <div>
-          <span class="tag">The games</span>
-          <h2 class="h2">Four games.<br>One thumb.</h2>
+          <span class="tag">Independent app studio</span>
+          <h1 class="front-title"><span>Play it.</span> <span class="front-learn">Learn it.</span></h1>
         </div>
-        <p>Tap letters, draw lines, hold and drag. Every Favalia game is free on iPhone and iPad, teaches itself in a minute, and keeps getting harder in the best way.</p>
+        <p class="lede">Favalia is a small studio in Montréal. We make quick games with a surprising amount of depth, and calm learning apps that show children why something works.</p>
       </div>
 
-      <div class="games">
-        <!-- Word Duel -->
-        <article class="gp gp--wd" data-reveal aria-labelledby="gp-wd">
-          <div class="confetti-dots" aria-hidden="true"></div>
-          <span class="float-tile float-tile--r" style="--s:40px;right:5%;top:8%;--r:-10deg;--d:6.5s" aria-hidden="true">S</span>
-          <span class="float-tile" style="--s:52px;right:40%;bottom:9%;--r:-12deg;--d:7s" aria-hidden="true">W</span>
-          <span class="float-tile float-tile--o" style="--s:44px;right:6%;bottom:12%;--r:14deg;--d:8s" aria-hidden="true">A</span>
-          <span class="float-tile float-tile--g" style="--s:46px;right:41%;top:9%;--r:10deg;--d:6s" aria-hidden="true">D</span>
-          <div class="gp-copy">
-            <div class="gp-head">
-              <img class="gp-icon" src="assets/img/word-duel/icon.webp" alt="" width="76" height="76" loading="lazy">
-              <div><span class="gp-kicker">Word game · On the App Store</span><h3 id="gp-wd">Word Duel</h3></div>
-            </div>
-            <p class="gp-pitch">A hidden word. Six hearts. One letter at a time. Right letters fly onto their dashes; wrong ones drop into your misses and take a heart with them.</p>
-            <ul class="gp-points">
-              <li>Solo words with no clock, and a doubled score for perfect ones</li>
-              <li>Duel a friend or a random rival: best of 3, 5 or 7</li>
-              <li>500 levels, 71 avatars, in English, French or Spanish</li>
-            </ul>
-            <div class="gp-cta"><a class="appstore" href="https://apps.apple.com/app/word-duel-letter-battle/id6814167260" data-game="word-duel" aria-label="Download Word Duel on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="54" loading="lazy"></a><a class="arrow-link" href="word-duel/">Explore Word Duel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+      <div class="doors">
+        <article class="door door--games" id="games">
+          <div class="door-art" aria-hidden="true">
+            <div class="device da-ia"><div class="screen"><img src="assets/img/inki-ace/02-giant-bosses.webp" alt="" width="720" height="1565"></div></div>
+            <div class="device da-wd"><div class="screen"><img src="assets/img/word-duel/3-perfect.webp" alt="" width="720" height="1564"></div></div>
+            <div class="device device--land da-bj"><div class="screen"><img src="assets/img/borij/01-draw-the-way.webp" alt="" width="1434" height="660"></div></div>
           </div>
-          <div class="gp-media">
-            <div class="device"><div class="screen"><video data-autoplay muted loop playsinline preload="none" poster="assets/video/word-duel-poster.webp" aria-label="Word Duel gameplay"><source src="assets/video/word-duel.mp4" type="video/mp4"></video></div></div>
-          </div>
-        </article>
-
-        <!-- Inki Run -->
-        <article class="gp gp--ink gp--ir" data-reveal aria-labelledby="gp-ir">
-          <svg class="cloud" style="left:5%;top:7%;width:120px" viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 44h108M16 44a13 13 0 0 1 15-17 19 19 0 0 1 36-7 15 15 0 0 1 29 9 11 11 0 0 1 11 15"/></svg>
-          <svg class="cloud" style="right:9%;top:11%;width:86px" viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 44h108M16 44a13 13 0 0 1 15-17 19 19 0 0 1 36-7 15 15 0 0 1 29 9 11 11 0 0 1 11 15"/></svg>
-          <span class="gp-runner" aria-hidden="true"><svg class="runner" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="5.6" r="3.5"/><path d="M11.4 3.4h8.6M14.2 9.4 11.6 19"/><g class="f1"><path d="M11.6 19l4 4.6-1.4 6.6M11.6 19 8 24l-4 1.4M13.2 12l3.8 3 3.6-2.6M13.2 12 9 14l-1.5 4"/></g><g class="f2"><path d="M11.6 19l-2 5.6 1 6M11.6 19l3.5 4 3.6-1.4M13.2 12l3.4 2.6 1.4 3.6M13.2 12l-3.7 3-3-2.6"/></g></svg></span>
-          <div class="gp-copy">
-            <div class="gp-head">
-              <img class="gp-icon" src="assets/img/inki-run/icon.webp" alt="" width="76" height="76" loading="lazy">
-              <div><span class="gp-kicker">Drawing runner · On the App Store</span><h3 id="gp-ir">Inki Run</h3></div>
-            </div>
-            <p class="gp-pitch">Your runner never jumps. You draw the way: bridges over holes, ramps over rocks, roofs against falling stones and walls that stop cars.</p>
-            <ul class="gp-points">
-              <li>120 stages in 12 chapters, with hills, cliffs and tunnels to 8 places</li>
-              <li>7 rides, from bicycle to hoverboard, and each takes a hit for you</li>
-              <li>Endless mode: one life, faster and faster</li>
-            </ul>
-            <div class="gp-cta"><a class="appstore" href="https://apps.apple.com/app/inki-run/id6816118632" data-game="inki-run" aria-label="Download Inki Run on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="54" loading="lazy"></a><a class="arrow-link" href="inki-run/">Explore Inki Run <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-          </div>
-          <div class="gp-media">
-            <div class="device device--land"><div class="screen"><video data-autoplay muted loop playsinline preload="none" poster="assets/video/inki-run-poster.webp" aria-label="Inki Run gameplay"><source src="assets/video/inki-run.mp4" type="video/mp4"></video></div></div>
-          </div>
-        </article>
-
-        <!-- Inki Ace -->
-        <article class="gp gp--ink gp--ia" data-reveal aria-labelledby="gp-ia">
-          <svg class="contrail" viewBox="0 0 1200 600" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M-20 560C320 520 640 330 1220 70" vector-effect="non-scaling-stroke"/><path d="M-20 590C330 548 660 360 1220 100" vector-effect="non-scaling-stroke"/></svg>
-          <svg class="cloud" style="left:40%;top:6%;width:110px" viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 44h108M16 44a13 13 0 0 1 15-17 19 19 0 0 1 36-7 15 15 0 0 1 29 9 11 11 0 0 1 11 15"/></svg>
-          <div class="gp-copy">
-            <div class="gp-head">
-              <img class="gp-icon" src="assets/img/inki-ace/icon.webp" alt="" width="76" height="76" loading="lazy">
-              <div><span class="gp-kicker">Arcade plane shooter · On the App Store</span><h3 id="gp-ia">Inki Ace</h3></div>
-            </div>
-            <p class="gp-pitch">Hold and drag to fly. Your guns do the rest. Refuel at gas stations in the sky, grab weapons in the air and take on 10 bosses in 100 stages.</p>
-            <ul class="gp-points">
-              <li>10 worlds, from Harbor Bay to the Blot Citadel, with sandstorms, blizzards and lava</li>
-              <li>25 aircraft: classic planes, helicopters, jets and future craft</li>
-              <li>Special missions: rescues, bombing runs, escorts and recon</li>
-            </ul>
-            <div class="gp-cta"><a class="appstore" href="https://apps.apple.com/app/inki-ace/id6818669710" data-game="inki-ace" aria-label="Download Inki Ace on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="54" loading="lazy"></a><a class="arrow-link" href="inki-ace/">Explore Inki Ace <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-          </div>
-          <div class="gp-media">
-            <div class="device"><div class="screen"><video data-autoplay muted loop playsinline preload="none" poster="assets/video/inki-ace-poster.webp" aria-label="Inki Ace gameplay"><source src="assets/video/inki-ace.mp4" type="video/mp4"></video></div></div>
-          </div>
-        </article>
-
-        <!-- Borij -->
-        <article class="gp gp--bj" data-reveal aria-labelledby="gp-bj">
-          <div class="bj-stars" aria-hidden="true"></div>
-          <span class="bj-sun" style="right:5%;top:6%;width:84px" aria-hidden="true"></span>
-          <svg class="bj-cloud" style="left:64%;top:20%;width:110px;--d:9s" viewBox="0 0 120 60" aria-hidden="true"><path d="M22 52a15 15 0 0 1 2-30 22 22 0 0 1 40-9 18 18 0 0 1 31 11 14 14 0 0 1 3 28z"/></svg>
-          <svg class="bj-cloud" style="left:46%;top:12%;width:80px;--d:11s" viewBox="0 0 120 60" aria-hidden="true"><path d="M22 52a15 15 0 0 1 2-30 22 22 0 0 1 40-9 18 18 0 0 1 31 11 14 14 0 0 1 3 28z"/></svg>
-          <svg class="bj-hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 58C130 26 250 30 380 50S620 82 760 56 1000 18 1130 38 1340 68 1440 44V120H0z"/><path class="h2" d="M0 84C160 64 300 72 450 84S720 98 880 82 1190 62 1440 78V120H0z"/><rect class="soil" y="98" width="1440" height="22"/></svg>
-          <div class="gp-copy">
-            <div class="gp-head">
-              <img class="gp-icon" src="assets/img/borij/icon.webp" alt="" width="76" height="76" loading="lazy">
-              <div><span class="gp-kicker">Draw-and-run adventure · On the App Store</span><h3 id="gp-bj" class="bj-logo"><img src="assets/img/borij/logo.webp" alt="Borij" loading="lazy" width="1000" height="504"></h3></div>
-            </div>
-            <p class="gp-pitch">Your runner never jumps and only wants to get home to their puppy. Draw bridges, ramps, shields and walls, then enjoy the reunion at the end of every mission.</p>
-            <ul class="gp-points">
-              <li>120 missions in eight places, from a spring meadow to a crystal cave</li>
-              <li>A puppy to name, dress up and chase through Marathon</li>
-              <li>A new Daily Run, three quests and a streak every day</li>
-            </ul>
-            <div class="gp-cta"><a class="appstore" href="https://apps.apple.com/app/borij-draw-run/id6829098261" data-game="borij" aria-label="Download Borij on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="54" loading="lazy"></a><a class="arrow-link" href="borij/">Explore Borij <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-          </div>
-          <div class="gp-media">
-            <div class="device device--land"><div class="screen"><video data-autoplay muted loop playsinline preload="none" poster="assets/video/borij-poster.webp" aria-label="Borij gameplay"><source src="assets/video/borij.mp4" type="video/mp4"></video></div></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Ace Math with Me -->
-  <section class="section gp-after" id="learn">
-    <div class="wrap">
-      <article class="gp gp--am" data-reveal aria-labelledby="gp-am">
-        <div class="gp-copy">
-          <div class="gp-head">
-            <img class="gp-icon" src="assets/img/ace-math-with-me/icon.webp" alt="" width="76" height="76" loading="lazy">
-            <div><span class="gp-kicker">K–6 math app · Coming soon</span><h2 id="gp-am">Ace Math with Me</h2></div>
-          </div>
-          <p class="gp-pitch">Your child watches Pip explain an idea, tries it with their own hands, then practices at their own level. You get a clear report. No ads, no timers, no streaks.</p>
-          <ul class="gp-points">
-            <li>Video lessons, hands-on activities, flash cards and tests you build yourself</li>
-            <li>357 skills from kindergarten to Grade 6, following your school program</li>
-            <li>A garden that grows with every lesson</li>
+          <h2>Games</h2>
+          <p>Tap letters, draw lines, hold and drag. Four free games you learn in a minute.</p>
+          <div class="door-go"><a class="btn" href="games/">Go to the games <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="door-alt" id="arcade" href="games/#arcade">Or play a demo in your browser</a></div>
+          <ul class="door-apps">
+          <li><a href="word-duel/"><img src="assets/img/word-duel/icon.webp" alt="" width="44" height="44"><span><b>Word Duel</b><small>On the App Store</small></span></a></li>
+          <li><a href="inki-run/"><img src="assets/img/inki-run/icon.webp" alt="" width="44" height="44"><span><b>Inki Run</b><small>On the App Store</small></span></a></li>
+          <li><a href="inki-ace/"><img src="assets/img/inki-ace/icon.webp" alt="" width="44" height="44"><span><b>Inki Ace</b><small>On the App Store</small></span></a></li>
+          <li><a href="borij/"><img src="assets/img/borij/icon.webp" alt="" width="44" height="44"><span><b>Borij</b><small>On the App Store</small></span></a></li>
           </ul>
-          <div class="gp-cta"><a class="btn" href="ace-math-with-me/">Explore Ace Math with Me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
-        </div>
-        <div class="gp-media">
-          <img class="gp-pad" src="assets/img/ace-math-with-me/en/today.webp" alt="The Today page of Ace Math with Me on iPad, with Pip saying good morning" width="1360" height="1020" loading="lazy">
-          <img class="gp-pip" src="assets/img/ace-math-with-me/pip-cheer.webp" alt="" width="190" height="176" loading="lazy">
-        </div>
-      </article>
-    </div>
-  </section>
+        </article>
 
-  <!-- Arcade -->
-  <section class="section section--alt" id="arcade">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div>
-          <span class="tag">Try before you download</span>
-          <h2 class="h2">Play them<br>right here.</h2>
-        </div>
-        <p>Word Duel, Inki Run and Inki Ace each have a small playable demo on their page. No download, no sign-up: just your mouse, trackpad or finger.</p>
-      </div>
-      <div class="arcade">
-        <a class="arcade-card" href="word-duel/#play" data-reveal>
-          <div class="art art--wd" aria-hidden="true">
-            <svg viewBox="0 0 320 200">
-              <g font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="26" text-anchor="middle">
-                <g fill="#fff"><rect x="58" y="54" width="34" height="38" rx="8"/><rect x="100" y="54" width="34" height="38" rx="8"/><rect x="184" y="54" width="34" height="38" rx="8"/><rect x="226" y="54" width="34" height="38" rx="8"/></g>
-                <g fill="#2a1d5c"><text x="75" y="82">P</text><text x="117" y="82">L</text><text x="201" y="82">E</text><text x="243" y="82">T</text></g>
-                <g fill="#27c48b"><rect x="58" y="100" width="34" height="4" rx="2"/><rect x="100" y="100" width="34" height="4" rx="2"/><rect x="184" y="100" width="34" height="4" rx="2"/><rect x="226" y="100" width="34" height="4" rx="2"/></g>
-                <g fill="rgba(255,255,255,.45)"><rect x="142" y="100" width="34" height="4" rx="2"/></g>
-                <g fill="#ffc3ce"><rect x="118" y="128" width="24" height="26" rx="6"/><rect x="148" y="128" width="24" height="26" rx="6"/></g>
-                <g fill="#c3244a" font-size="15"><text x="130" y="147">Q</text><text x="160" y="147">Z</text></g>
-                <g fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-dasharray="4 4"><rect x="178" y="128" width="24" height="26" rx="6"/></g>
-              </g>
-              <g fill="#ff5a78"><path d="M26 30c0-6 8-8 10-2 2-6 10-4 10 2 0 6-10 11-10 11s-10-5-10-11z"/><path d="M52 30c0-6 8-8 10-2 2-6 10-4 10 2 0 6-10 11-10 11s-10-5-10-11z"/></g>
-            </svg>
+        <article class="door door--edu" id="learn">
+          <div class="door-art">
+            <img class="da-pad" src="assets/img/ace-math-with-me/en/today.webp" alt="The Today page of Ace Math with Me on iPad" width="1360" height="1020">
+            <img class="da-pip" src="assets/img/ace-math-with-me/pip-cheer.webp" alt="" width="190" height="176">
           </div>
-          <h3>Word Duel</h3>
-          <p>Guess the word letter by letter before your six hearts run out.</p>
-          <span class="go">Play the demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="arcade-card" href="inki-run/#play" data-reveal style="--delay:80ms">
-          <div class="art" aria-hidden="true">
-            <svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 140h100v22M210 140v22M210 140h100" stroke-width="3"/>
-              <path d="M96 138C140 132 176 134 226 138" stroke-width="5"/>
-              <circle cx="226" cy="138" r="3.5" fill="currentColor"/>
-              <g transform="translate(140 98) scale(1.25)" stroke-width="2.4"><circle cx="15" cy="5.6" r="3.5"/><path d="M11.4 3.4h8.6M14.2 9.4 11.6 19M11.6 19l4 4.6-1.4 6.6M11.6 19 8 24l-4 1.4M13.2 12l3.8 3 3.6-2.6M13.2 12 9 14l-1.5 4"/></g>
-              <path d="M40 170h10M70 178h16M240 172h12M270 180h20" stroke-width="2.4"/>
-              <path d="M210 60h70M218 60a9 9 0 0 1 10-12 13 13 0 0 1 25-5 10 10 0 0 1 20 6" stroke-width="2.4" opacity=".5"/>
-            </svg>
-          </div>
-          <h3>Inki Run</h3>
-          <p>Draw bridges and ramps for a runner who never jumps. Time slows while you draw.</p>
-          <span class="go">Play the demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="arcade-card" href="inki-ace/#play" data-reveal style="--delay:160ms">
-          <div class="art" aria-hidden="true">
-            <svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
-              <g transform="translate(160 150) scale(1.5)"><polygon points="0,-21 2.6,-15 4,-6 16,4 16,8.5 4,6.5 3.6,11 9.5,16.5 9.5,19.5 0.8,17.5 -0.8,17.5 -9.5,19.5 -9.5,16.5 -3.6,11 -4,6.5 -16,8.5 -16,4 -4,-6 -2.6,-15" fill="var(--paper)"/><ellipse cx="0" cy="-9" rx="1.8" ry="4.4"/></g>
-              <path d="M155 106v-8M165 106v-8M155 84v-8M165 84v-8M155 62v-8M165 62v-8" stroke-width="2.6"/>
-              <g transform="translate(110 40)"><ellipse rx="4.2" ry="13" fill="var(--paper)"/><path d="M-16-1h32l-1 6h-30z" fill="var(--paper)"/></g>
-              <g transform="translate(220 52)"><ellipse rx="4.2" ry="13" fill="var(--paper)"/><path d="M-16-1h32l-1 6h-30z" fill="var(--paper)"/></g>
-              <circle cx="200" cy="96" r="5.5"/><circle cx="200" cy="96" r="2" fill="currentColor"/>
-              <circle cx="96" cy="88" r="5.5"/><circle cx="96" cy="88" r="2" fill="currentColor"/>
-              <path d="M30 40h60M36 40a8 8 0 0 1 9-11 12 12 0 0 1 23-4 9 9 0 0 1 18 5" opacity=".5"/>
-              <path d="M250 140q4-4 8 0t8 0M40 160q4-4 8 0t8 0M270 180q4-4 8 0t8 0" opacity=".5"/>
-            </svg>
-          </div>
-          <h3>Inki Ace</h3>
-          <p>Hold and drag to fly, catch fuel before the tank runs dry, and dodge the ink.</p>
-          <span class="go">Play the demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
-        </a>
+          <h2>Education</h2>
+          <p>Our learning app for kindergarten to Grade 6: videos, hands-on activities, practice that adapts and a report for parents.</p>
+          <div class="door-go"><a class="btn" href="educational/">Go to education <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="door-alt" href="ace-math-with-me/#try">Or try a real lesson page</a></div>
+          <ul class="door-apps">
+          <li><a href="ace-math-with-me/"><img src="assets/img/ace-math-with-me/icon.webp" alt="" width="44" height="44"><span><b>Ace Math with Me</b><small>K–6 math · Coming soon</small></span></a></li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Principles -->
-  <section class="section">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div>
-          <span class="tag">How we make games</span>
-          <h2 class="h2">Simple to start.<br>Hard to put down.</h2>
-        </div>
-        <p>Every game starts with one idea you can explain in a sentence. Then we spend months making it feel fair, readable and quick, so the challenge is the game and never the controls.</p>
-      </div>
-      <div class="principles" data-reveal>
-        <div class="principle">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="3" width="22" height="42" rx="5"/><circle cx="24" cy="26" r="3.2" fill="currentColor"/><circle cx="24" cy="26" r="9" stroke-dasharray="3 4"/></svg>
-          <h3>One thumb</h3>
-          <p>Tap a letter, draw a line, hold and drag. If you can use a phone, you can play.</p>
-        </div>
-        <div class="principle">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="27" r="16"/><path d="M20 4h8M24 4v7M24 27V17M24 27l7 5"/></svg>
-          <h3>Learn in a minute</h3>
-          <p>Every game teaches itself: a guided first word, a practice run, a Flight School.</p>
-        </div>
-        <div class="principle">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 7a17 17 0 0 0 0 34z" fill="currentColor"/></svg>
-          <h3>Day or night</h3>
-          <p>Light and dark looks in every game, so late-night runs are easy on the eyes.</p>
-        </div>
-        <div class="principle">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V6h16l22 22-16 16z"/><circle cx="13.5" cy="14.5" r="3"/><path d="M22 30l8-8M26 34l8-8" opacity=".55"/></svg>
-          <h3>Free to play</h3>
-          <p>Free to download on iPhone and iPad, and no account needed to start playing.</p>
-        </div>
-      </div>
-      <div class="stats" data-reveal>
-        <div class="stat"><b>500</b><span>Levels to climb<br>in Word Duel</span></div>
-        <div class="stat"><b>120</b><span>Stages to draw<br>in Inki Run</span></div>
-        <div class="stat"><b>100</b><span>Stages to fly<br>in Inki Ace</span></div>
-        <div class="stat"><b>25</b><span>Aircraft in the<br>Inki Ace hangar</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Studio -->
   <section class="section section--tight section--alt" id="studio">
     <div class="wrap studio" data-reveal>
-      <blockquote>“If you lose, it should be because of your line. Never because of a cheap trick.”</blockquote>
+      <h2 class="front-studio">One small studio.<br>Two kinds of apps.</h2>
       <div class="studio-copy">
-        <span class="tag tag--line">The studio</span>
-        <p style="margin-top:18px">Favalia is a small independent studio in Montréal, Québec. We design, draw and build every game ourselves, and every stage is checked to be beatable before it ships.</p>
-        <p>We like games that are quick to pick up and hide a surprising amount of depth: duels decided by a single letter, ten bosses drawn in ink, and a runner who trusts you with every line.</p>
+        <p>Favalia is a small independent studio in Montréal, Québec. We design, draw and build everything ourselves, and we check every stage and every lesson before it ships.</p>
+        <p>Games and education live on separate pages. A family looking for math goes straight to math, and a player goes straight to the games.</p>
         <a class="btn btn--ghost" href="mailto:supportwordduel@gmail.com?subject=Hello%20Favalia">Say hello</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta-band">
-    <div class="wrap">
-      <div>
-        <h2>Pocket-sized. Free.<br>Ready when you are.</h2>
-        <p>Four games for iPhone and iPad, free to download. Start with a word, a line or a takeoff.</p>
-      </div>
-      <div class="actions">
-        <a class="appstore" href="https://apps.apple.com/app/word-duel-letter-battle/id6814167260" data-game="word-duel" aria-label="Download Word Duel on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" height="54" loading="lazy"></a>
-        <a class="btn btn--ghost" href="#games">See all games</a>
+        <p class="front-help"><b>Need help?</b> <a href="support/">Help with the games</a> · <a href="ace-math-with-me/support/">Help with Ace Math with Me</a></p>
       </div>
     </div>
   </section>
@@ -441,26 +196,20 @@ gtag('set', 'ads_data_redaction', true);
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href=""><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span></a>
-        <p>Small, polished games for iPhone and iPad. One thumb to play, a minute to learn.</p>
+        <p>Games for one thumb, and learning apps that start with why. For iPhone and iPad.</p>
       </div>
       <div class="foot-col">
-        <h4>Games</h4>
+        <h4>Explore</h4>
         <ul>
-          <li><a href="word-duel/">Word Duel</a></li>
-          <li><a href="inki-run/">Inki Run</a></li>
-          <li><a href="inki-ace/">Inki Ace</a></li>
-          <li><a href="borij/">Borij</a></li>
-          <li><a href="ace-math-with-me/">Ace Math with Me</a></li>
+          <li><a href="games/">Games</a></li>
+          <li><a href="educational/">Education</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Help</h4>
         <ul>
-          <li><a href="support/">Support</a></li>
-          <li><a href="word-duel/privacy/">Word Duel privacy</a></li>
-          <li><a href="inki-run/privacy/">Inki Run privacy</a></li>
-          <li><a href="inki-ace/privacy/">Inki Ace privacy</a></li>
-          <li><a href="borij/privacy/">Borij privacy</a></li>
+          <li><a href="support/">Game support</a></li>
+          <li><a href="ace-math-with-me/support/">Ace Math with Me support</a></li>
           <li><a href="privacy/">Website privacy</a></li>
           <li><button class="link-btn" type="button" data-consent-open>Cookie settings</button></li>
         </ul>
@@ -485,8 +234,8 @@ gtag('set', 'ads_data_redaction', true);
     <span>Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</span>
   </div>
 </footer>
-<script src="assets/js/consent.js?v=ab2a3d40" data-privacy="privacy/" defer></script>
-<script src="assets/js/site.js?v=5fdb218a" defer></script>
+<script src="assets/js/consent.js?v=adf8def5" data-privacy="privacy/" defer></script>
+<script src="assets/js/site.js?v=5bccbea6" defer></script>
 
 </body>
 </html>

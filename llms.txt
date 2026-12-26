@@ -1,12 +1,17 @@
 # Favalia
 
-> Favalia is an independent game studio. Spell it in Word Duel, draw it in Inki Run and Borij, fly it in Inki Ace. Free on iPhone and iPad, with playable demos right here.
+> Favalia is a small Montréal studio with two sides: free games for one thumb, and calm learning apps that show children why. For iPhone and iPad.
 
 Favalia is an independent studio in Montréal, Québec, Canada. Contact: supportwordduel@gmail.com.
 
-## Apps
+## Education
 
+- [Favalia Education](https://favalia.ca/educational/): Calm learning apps for children from Favalia. Meet Ace Math with Me, a K–6 math app with lesson videos, hands-on activities, custom tests and a clear report for parents.
 - [Ace Math with Me: K–6 Math App for iPad and iPhone](https://favalia.ca/ace-math-with-me/): A calm K–6 math app for iPad and iPhone: video lessons, hands-on activities, practice that adapts, custom tests, flash cards and a progress report for parents.
+
+## Games
+
+- [Favalia Games](https://favalia.ca/games/): Four free games for iPhone and iPad from a small Montréal studio. Spell it in Word Duel, draw it in Inki Run and Borij, fly it in Inki Ace, and play three demos right here.
 - [Borij](https://favalia.ca/borij/): Your runner never jumps. Draw bridges, ramps, shields and walls to get them home to their puppy: 120 missions in eight places, Marathon and a new Daily Run every day. For iPhone and iPad.
 - [Inki Ace](https://favalia.ca/inki-ace/): A black-and-white vertical plane shooter. Hold and drag to fly, refuel in the sky, grab weapons in the air and beat 10 bosses in 100 stages. For iPhone and iPad. Play the demo.
 - [Inki Run](https://favalia.ca/inki-run/): Your runner never jumps. You draw the way: bridges, ramps, roofs and walls in 120 stages through eight places, with 7 rides and Endless mode. For iPhone and iPad. Play the demo in your browser.
@@ -26,6 +31,7 @@ Favalia is an independent studio in Montréal, Québec, Canada. Contact: support
 
 ## Help and privacy
 
+- [Ace Math with Me Support](https://favalia.ca/ace-math-with-me/support/): Help with Ace Math with Me: changing the grade or program, adding a child, videos, progress, the subscription, refunds, deleting data and how to reach us.
 - [Borij Privacy Policy](https://favalia.ca/borij/privacy/): How Borij handles your information: what is saved on your device, game analytics and crash reports from Google Firebase, ads from Google AdMob, Game Center, purchases, notifications and your choices.
 - [Borij Support](https://favalia.ca/borij/support/): Help with Borij: how to play, ink, the puppy and treats, ads, BORIJ PLUS and purchases, progress, notifications and how to contact us.
 - [Inki Ace Privacy Policy](https://favalia.ca/inki-ace/privacy/): How Inki Ace handles your information: what is saved on your device, game analytics from Google Firebase, ads from Google AdMob, notifications and your choices.

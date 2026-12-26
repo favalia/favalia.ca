@@ -2,6 +2,25 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>
+/* Small settings (cookie choice, language, theme) in one first-party cookie each, so favalia.ca, games.favalia.ca
+   and educational.favalia.ca all know them. Falls back to the browser's storage when cookies are blocked. */
+window.favaliaStore = (function (d) {
+  var site = /(^|\.)favalia\.ca$/.test(location.hostname) ? '; domain=favalia.ca; secure' : '';
+  function read(k) { var m = d.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; }
+  function set(k, v) {
+    d.cookie = k + '=' + encodeURIComponent(v) + '; path=/; max-age=31536000; samesite=lax' + site;
+    try { if (read(k) === v) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
+  }
+  function get(k) {
+    var v = read(k);
+    if (v === null) { try { v = localStorage.getItem(k); } catch (e) {} }
+    if (v !== null) set(k, v);
+    return v;
+  }
+  return { get: get, set: set };
+})(document);
+</script>
 
 <!-- Consent first: Google Analytics 4 (G-HVNQKNVL5X) and Tag Manager (GTM-NFJ4XBCJ) only load after the visitor
      agrees (assets/js/consent.js shows the banner). Google Consent Mode v2 starts with everything denied. -->
@@ -29,13 +48,13 @@ gtag('set', 'ads_data_redaction', true);
     if ((c.analytics || c.marketing) && !loaded.gtm) { loaded.gtm = 1; w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + GTM); }
     w.dataLayer.push({ event: 'favalia_consent', consent_analytics: !!c.analytics, consent_marketing: !!c.marketing });
   }
-  try { choice = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  try { choice = JSON.parse(w.favaliaStore.get(KEY)); } catch (e) {}
   if (!choice || choice.v !== VERSION || !(Date.now() - choice.t < MAX_AGE)) choice = null;
   w.favaliaConsent = {
     get: function () { return choice; },
     save: function (analytics, marketing) {
       choice = { v: VERSION, t: Date.now(), analytics: !!analytics, marketing: !!marketing };
-      try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) {}
+      w.favaliaStore.set(KEY, JSON.stringify(choice));
       apply(choice);
       return choice;
     }
@@ -78,21 +97,18 @@ gtag('set', 'ads_data_redaction', true);
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Nunito:wght@800;900&display=swap">
-<link rel="stylesheet" href="../../assets/css/site.css?v=bd7327a4">
-<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('favalia-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css?v=96e12dfc">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var t=favaliaStore.get('favalia-theme');if(t==='light'||t==='dark')d.dataset.theme=t;})();</script>
 
 </head>
-<body class="">
+<body class="sec-studio">
 <a class="skip-link" href="#main">Aller au contenu</a>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Menu principal">
     <a class="brand" href="../../fr/" aria-label="Accueil Favalia"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span></a>
     <ul class="nav-links">
-      <li><a href="../../fr/word-duel/"><img src="../../assets/img/word-duel/icon.webp" alt="" width="22" height="22">Word Duel</a></li>
-      <li><a href="../../fr/inki-run/"><img src="../../assets/img/inki-run/icon.webp" alt="" width="22" height="22">Inki Run</a></li>
-      <li><a href="../../fr/inki-ace/"><img src="../../assets/img/inki-ace/icon.webp" alt="" width="22" height="22">Inki Ace</a></li>
-      <li><a href="../../fr/borij/"><img src="../../assets/img/borij/icon.webp" alt="" width="22" height="22">Borij</a></li>
-      <li><a href="../../fr/ace-math-with-me/"><img src="../../assets/img/ace-math-with-me/icon.webp" alt="" width="22" height="22">Ace Math</a></li>
+      <li><a href="../../fr/games/">Jeux</a></li>
+      <li><a href="../../fr/educational/">Éducation</a></li>
       <li><a href="../../fr/support/">Soutien</a></li>
     </ul>
     <div class="nav-tools">
@@ -107,18 +123,15 @@ gtag('set', 'ads_data_redaction', true);
   </nav>
 </header>
 <div class="mobile-menu" id="site-menu" hidden>
-  <a href="../../fr/word-duel/"><img src="../../assets/img/word-duel/icon.webp" alt="" width="44" height="44"><span>Word Duel<small>Jeu de mots · Sur l'App Store</small></span></a>
-  <a href="../../fr/inki-run/"><img src="../../assets/img/inki-run/icon.webp" alt="" width="44" height="44"><span>Inki Run<small>Course à dessiner · Sur l'App Store</small></span></a>
-  <a href="../../fr/inki-ace/"><img src="../../assets/img/inki-ace/icon.webp" alt="" width="44" height="44"><span>Inki Ace<small>Combat aérien · Sur l'App Store</small></span></a>
-  <a href="../../fr/borij/"><img src="../../assets/img/borij/icon.webp" alt="" width="44" height="44"><span>Borij<small>Dessine et cours · Sur l'App Store</small></span></a>
-  <a href="../../fr/ace-math-with-me/"><img src="../../assets/img/ace-math-with-me/icon.webp" alt="" width="44" height="44"><span>Ace Math with Me<small>Maths, maternelle à 6e année · Bientôt disponible</small></span></a>
+  <a href="../../fr/games/"><span>Jeux<small>Quatre jeux pour iPhone et iPad</small></span></a>
+  <a href="../../fr/educational/"><span>Éducation<small>Des apps pour apprendre</small></span></a>
   <a href="../../fr/support/"><span>Soutien<small>Aide, confidentialité et contact</small></span></a>
   <div class="mm-lang" role="group" aria-label="Langue">
     <a href="../../privacy/" hreflang="en" lang="en" data-lang-switch="en">English</a>
     <a href="./" hreflang="fr" lang="fr" data-lang-switch="fr" aria-current="true">Français</a>
     <a href="../../es/privacy/" hreflang="es" lang="es" data-lang-switch="es">Español</a>
   </div>
-  <p class="mm-foot">Jeux pour iPhone et iPad · <a href="mailto:supportwordduel@gmail.com" style="all:unset;cursor:pointer;text-decoration:underline">supportwordduel@gmail.com</a></p>
+  <p class="mm-foot">Conçu à Montréal · <a href="mailto:supportwordduel@gmail.com" style="all:unset;cursor:pointer;text-decoration:underline">supportwordduel@gmail.com</a></p>
 </div>
 <main id="main">
   <section class="doc-hero">
@@ -126,7 +139,7 @@ gtag('set', 'ads_data_redaction', true);
       <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">Favalia</a><span aria-hidden="true">/</span><span aria-current="page">Confidentialité du site</span></nav>
       <span class="tag">Politique de confidentialité</span>
       <h1 style="margin-top:18px">Confidentialité du site</h1>
-      <p class="meta">Dernière mise à jour : 22 novembre 2026</p>
+      <p class="meta">Dernière mise à jour : 26 décembre 2026</p>
     </div>
   </section>
 
@@ -149,12 +162,12 @@ gtag('set', 'ads_data_redaction', true);
         </div>
 
         <h2>1. Qui nous sommes</h2>
-        <p>Favalia est un studio de jeux indépendant situé à Montréal, au Québec (Canada). La présente politique s'applique au site <b>favalia.ca</b>. Nos jeux ont leurs propres politiques : <a href="../../fr/word-duel/privacy/">Word Duel</a>, <a href="../inki-run/privacy/">Inki Run</a>, <a href="../inki-ace/privacy/">Inki Ace</a> et <a href="../../fr/borij/privacy/">Borij</a>.</p>
+        <p>Favalia est un studio d'apps indépendant situé à Montréal, au Québec (Canada). La présente politique s'applique au site <b>favalia.ca</b>, y compris <b>games.favalia.ca</b> et <b>educational.favalia.ca</b>. Nos jeux ont leurs propres politiques : <a href="../../fr/word-duel/privacy/">Word Duel</a>, <a href="../inki-run/privacy/">Inki Run</a>, <a href="../inki-ace/privacy/">Inki Ace</a> et <a href="../../fr/borij/privacy/">Borij</a>.</p>
         <p><b>Personne responsable de la protection des renseignements personnels :</b> le fondateur de Favalia. Pour nous joindre : <a href="mailto:supportwordduel@gmail.com?subject=Confidentialit%C3%A9%20(favalia.ca)">supportwordduel@gmail.com</a>.</p>
 
         <h2>2. Ce que nous recueillons</h2>
         <h3>Sans votre consentement</h3>
-        <p>Rien qui permette de vous identifier. Le site mémorise quelques éléments <b>dans votre propre navigateur</b> (stockage local) : votre choix concernant les témoins, la langue et le thème jour/nuit choisis, et vos meilleurs scores dans les démos. Ces données ne quittent jamais votre appareil et vous pouvez les effacer dans les réglages de votre navigateur.</p>
+        <p>Rien qui permette de vous identifier. Le site mémorise quelques éléments <b>dans votre propre navigateur</b> : votre choix concernant les témoins, la langue et le thème jour/nuit choisis, et vos meilleurs scores dans les démos. Les trois premiers sont de petits témoins à nous, pour que favalia.ca, games.favalia.ca et educational.favalia.ca s'en souviennent tous; les scores restent dans le stockage de votre navigateur. Nous ne nous en servons pas pour vous reconnaître, et vous pouvez les effacer dans les réglages de votre navigateur.</p>
         <p>Comme pour tout site Web, certains services voient votre adresse IP lorsque votre navigateur charge la page : notre hébergeur <b>GitHub Pages</b> (qui conserve des journaux de serveur à des fins de sécurité), <b>Google Fonts</b> (les polices de caractères) et <b>Apple</b> (le badge « Télécharger dans l'App Store »). Consultez les politiques de confidentialité de <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, de <a href="https://policies.google.com/privacy?hl=fr-CA">Google</a> et d'<a href="https://www.apple.com/ca/fr/legal/privacy/">Apple</a>.</p>
         <h3>Avec votre consentement : mesure d'audience</h3>
         <p>Si vous acceptez la mesure d'audience, nous utilisons <b>Google Analytics 4</b> pour comprendre l'utilisation du site : pages consultées, temps passé, clics sur des liens (par exemple vers l'App Store), le lancement d'une démo de jeu du site et sa fin (score, raison de la fin et durée), site d'où vous venez, type d'appareil et de navigateur, taille de l'écran, langue et emplacement approximatif (ville et pays, déduits de votre adresse IP; Google Analytics ne conserve pas les adresses IP). Ces données servent uniquement à améliorer le site et à savoir quels jeux suscitent de l'intérêt.</p>
@@ -165,8 +178,9 @@ gtag('set', 'ads_data_redaction', true);
         <div class="table-wrap"><table>
           <thead><tr><th>Nom</th><th>Déposé par</th><th>Objectif</th><th>Durée</th><th>Catégorie</th></tr></thead>
           <tbody>
-            <tr><td><code>favalia-consent</code></td><td>favalia.ca (stockage du navigateur)</td><td>Mémorise votre choix concernant les témoins</td><td>12 mois, puis nous vous le redemandons</td><td>Nécessaire</td></tr>
-            <tr><td><code>favalia-lang</code>, <code>favalia-theme</code>, <code>favalia.*.best</code></td><td>favalia.ca (stockage du navigateur)</td><td>Votre langue, votre thème et vos meilleurs scores</td><td>Jusqu'à ce que vous les effaciez</td><td>Nécessaire</td></tr>
+            <tr><td><code>favalia-consent</code></td><td>favalia.ca (témoin)</td><td>Mémorise votre choix concernant les témoins</td><td>12 mois, puis nous vous le redemandons</td><td>Nécessaire</td></tr>
+            <tr><td><code>favalia-lang</code>, <code>favalia-theme</code></td><td>favalia.ca (témoin)</td><td>Votre langue et votre thème</td><td>12 mois après votre dernière visite</td><td>Nécessaire</td></tr>
+            <tr><td><code>favalia.*.best</code></td><td>favalia.ca (stockage du navigateur)</td><td>Vos meilleurs scores dans les démos</td><td>Jusqu'à ce que vous les effaciez</td><td>Nécessaire</td></tr>
             <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Distingue les visites d'un même navigateur</td><td>Jusqu'à 2 ans</td><td>Mesure d'audience</td></tr>
             <tr><td><code>_ga_HVNQKNVL5X</code></td><td>Google Analytics</td><td>Conserve l'état de votre visite</td><td>Jusqu'à 2 ans</td><td>Mesure d'audience</td></tr>
             <tr><td><code>_gcl_au</code></td><td>Google Ads (seulement si nous menons des campagnes)</td><td>Mesure si une publicité a mené à une visite</td><td>3 mois</td><td>Marketing</td></tr>
@@ -203,26 +217,20 @@ gtag('set', 'ads_data_redaction', true);
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="../../fr/"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span></a>
-        <p>De petits jeux soignés pour iPhone et iPad. Un pouce pour jouer, une minute pour apprendre.</p>
+        <p>Des jeux pour un pouce et des apps éducatives qui commencent par le pourquoi. Pour iPhone et iPad.</p>
       </div>
       <div class="foot-col">
-        <h4>Jeux</h4>
+        <h4>Explorer</h4>
         <ul>
-          <li><a href="../../fr/word-duel/">Word Duel</a></li>
-          <li><a href="../../fr/inki-run/">Inki Run</a></li>
-          <li><a href="../../fr/inki-ace/">Inki Ace</a></li>
-          <li><a href="../../fr/borij/">Borij</a></li>
-          <li><a href="../../fr/ace-math-with-me/">Ace Math with Me</a></li>
+          <li><a href="../../fr/games/">Jeux</a></li>
+          <li><a href="../../fr/educational/">Éducation</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Aide</h4>
         <ul>
-          <li><a href="../../fr/support/">Soutien</a></li>
-          <li><a href="../../fr/word-duel/privacy/">Confidentialité Word Duel</a></li>
-          <li><a href="../../fr/inki-run/privacy/">Confidentialité Inki Run</a></li>
-          <li><a href="../../fr/inki-ace/privacy/">Confidentialité Inki Ace</a></li>
-          <li><a href="../../fr/borij/privacy/">Confidentialité Borij</a></li>
+          <li><a href="../../fr/support/">Aide pour les jeux</a></li>
+          <li><a href="../../fr/ace-math-with-me/support/">Aide pour Ace Math with Me</a></li>
           <li><a href="../../fr/privacy/">Confidentialité du site</a></li>
           <li><button class="link-btn" type="button" data-consent-open>Paramètres des témoins</button></li>
         </ul>
@@ -247,8 +255,8 @@ gtag('set', 'ads_data_redaction', true);
     <span>Apple, le logo Apple, iPhone et iPad sont des marques d'Apple Inc., déposées aux États-Unis et dans d'autres pays. App Store est une marque de service d'Apple Inc.</span>
   </div>
 </footer>
-<script src="../../assets/js/consent.js?v=ab2a3d40" data-privacy="../../fr/privacy/" defer></script>
-<script src="../../assets/js/site.js?v=5fdb218a" defer></script>
+<script src="../../assets/js/consent.js?v=adf8def5" data-privacy="../../fr/privacy/" defer></script>
+<script src="../../assets/js/site.js?v=5bccbea6" defer></script>
 
 </body>
 </html>

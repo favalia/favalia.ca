@@ -2,7 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>(function(){var A={fr:'../fr/privacy/',es:'../es/privacy/'},p=null;try{p=localStorage.getItem('favalia-lang')}catch(e){}if(p||document.referrer.indexOf(location.host)>-1)return;var n=navigator.languages||[navigator.language||''];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='en')return;if(A[c]){location.replace(A[c]+location.hash);return}}})();</script>
+<script>
+/* Small settings (cookie choice, language, theme) in one first-party cookie each, so favalia.ca, games.favalia.ca
+   and educational.favalia.ca all know them. Falls back to the browser's storage when cookies are blocked. */
+window.favaliaStore = (function (d) {
+  var site = /(^|\.)favalia\.ca$/.test(location.hostname) ? '; domain=favalia.ca; secure' : '';
+  function read(k) { var m = d.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; }
+  function set(k, v) {
+    d.cookie = k + '=' + encodeURIComponent(v) + '; path=/; max-age=31536000; samesite=lax' + site;
+    try { if (read(k) === v) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
+  }
+  function get(k) {
+    var v = read(k);
+    if (v === null) { try { v = localStorage.getItem(k); } catch (e) {} }
+    if (v !== null) set(k, v);
+    return v;
+  }
+  return { get: get, set: set };
+})(document);
+</script>
+<script>(function(){var A={fr:'../fr/privacy/',es:'../es/privacy/'},p=favaliaStore.get('favalia-lang');if(p||/^https?:\/\/([a-z]+\.)?favalia\.ca\//.test(document.referrer)||document.referrer.indexOf(location.host)>-1)return;var n=navigator.languages||[navigator.language||''];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='en')return;if(A[c]){location.replace(A[c]+location.hash);return}}})();</script>
 <!-- Consent first: Google Analytics 4 (G-HVNQKNVL5X) and Tag Manager (GTM-NFJ4XBCJ) only load after the visitor
      agrees (assets/js/consent.js shows the banner). Google Consent Mode v2 starts with everything denied. -->
 <script>
@@ -29,13 +48,13 @@ gtag('set', 'ads_data_redaction', true);
     if ((c.analytics || c.marketing) && !loaded.gtm) { loaded.gtm = 1; w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + GTM); }
     w.dataLayer.push({ event: 'favalia_consent', consent_analytics: !!c.analytics, consent_marketing: !!c.marketing });
   }
-  try { choice = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  try { choice = JSON.parse(w.favaliaStore.get(KEY)); } catch (e) {}
   if (!choice || choice.v !== VERSION || !(Date.now() - choice.t < MAX_AGE)) choice = null;
   w.favaliaConsent = {
     get: function () { return choice; },
     save: function (analytics, marketing) {
       choice = { v: VERSION, t: Date.now(), analytics: !!analytics, marketing: !!marketing };
-      try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) {}
+      w.favaliaStore.set(KEY, JSON.stringify(choice));
       apply(choice);
       return choice;
     }
@@ -78,21 +97,18 @@ gtag('set', 'ads_data_redaction', true);
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Nunito:wght@800;900&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=bd7327a4">
-<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('favalia-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/css/site.css?v=96e12dfc">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var t=favaliaStore.get('favalia-theme');if(t==='light'||t==='dark')d.dataset.theme=t;})();</script>
 
 </head>
-<body class="">
+<body class="sec-studio">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="../" aria-label="Favalia home"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span></a>
     <ul class="nav-links">
-      <li><a href="../word-duel/"><img src="../assets/img/word-duel/icon.webp" alt="" width="22" height="22">Word Duel</a></li>
-      <li><a href="../inki-run/"><img src="../assets/img/inki-run/icon.webp" alt="" width="22" height="22">Inki Run</a></li>
-      <li><a href="../inki-ace/"><img src="../assets/img/inki-ace/icon.webp" alt="" width="22" height="22">Inki Ace</a></li>
-      <li><a href="../borij/"><img src="../assets/img/borij/icon.webp" alt="" width="22" height="22">Borij</a></li>
-      <li><a href="../ace-math-with-me/"><img src="../assets/img/ace-math-with-me/icon.webp" alt="" width="22" height="22">Ace Math</a></li>
+      <li><a href="../games/">Games</a></li>
+      <li><a href="../educational/">Education</a></li>
       <li><a href="../support/">Support</a></li>
     </ul>
     <div class="nav-tools">
@@ -107,18 +123,15 @@ gtag('set', 'ads_data_redaction', true);
   </nav>
 </header>
 <div class="mobile-menu" id="site-menu" hidden>
-  <a href="../word-duel/"><img src="../assets/img/word-duel/icon.webp" alt="" width="44" height="44"><span>Word Duel<small>Word game · On the App Store</small></span></a>
-  <a href="../inki-run/"><img src="../assets/img/inki-run/icon.webp" alt="" width="44" height="44"><span>Inki Run<small>Drawing runner · On the App Store</small></span></a>
-  <a href="../inki-ace/"><img src="../assets/img/inki-ace/icon.webp" alt="" width="44" height="44"><span>Inki Ace<small>Plane shooter · On the App Store</small></span></a>
-  <a href="../borij/"><img src="../assets/img/borij/icon.webp" alt="" width="44" height="44"><span>Borij<small>Draw and run · On the App Store</small></span></a>
-  <a href="../ace-math-with-me/"><img src="../assets/img/ace-math-with-me/icon.webp" alt="" width="44" height="44"><span>Ace Math with Me<small>K–6 math app · Coming soon</small></span></a>
+  <a href="../games/"><span>Games<small>Four games for iPhone and iPad</small></span></a>
+  <a href="../educational/"><span>Education<small>Learning apps for children</small></span></a>
   <a href="../support/"><span>Support<small>Help, privacy and contact</small></span></a>
   <div class="mm-lang" role="group" aria-label="Language">
     <a href="./" hreflang="en" lang="en" data-lang-switch="en" aria-current="true">English</a>
     <a href="../fr/privacy/" hreflang="fr" lang="fr" data-lang-switch="fr">Français</a>
     <a href="../es/privacy/" hreflang="es" lang="es" data-lang-switch="es">Español</a>
   </div>
-  <p class="mm-foot">Games for iPhone and iPad · <a href="mailto:supportwordduel@gmail.com" style="all:unset;cursor:pointer;text-decoration:underline">supportwordduel@gmail.com</a></p>
+  <p class="mm-foot">Made in Montréal · <a href="mailto:supportwordduel@gmail.com" style="all:unset;cursor:pointer;text-decoration:underline">supportwordduel@gmail.com</a></p>
 </div>
 <main id="main">
   <section class="doc-hero">
@@ -126,7 +139,7 @@ gtag('set', 'ads_data_redaction', true);
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Favalia</a><span aria-hidden="true">/</span><span aria-current="page">Website privacy</span></nav>
       <span class="tag">Privacy policy</span>
       <h1 style="margin-top:18px">Website privacy</h1>
-      <p class="meta">Last updated: 22 November 2026</p>
+      <p class="meta">Last updated: 26 December 2026</p>
     </div>
   </section>
 
@@ -149,12 +162,12 @@ gtag('set', 'ads_data_redaction', true);
         </div>
 
         <h2>1. Who we are</h2>
-        <p>Favalia is an independent game studio in Montréal, Québec, Canada. This policy covers the website <b>favalia.ca</b>. Our games have their own policies: <a href="../word-duel/privacy/">Word Duel</a>, <a href="../inki-run/privacy/">Inki Run</a>, <a href="../inki-ace/privacy/">Inki Ace</a> and <a href="../borij/privacy/">Borij</a>.</p>
+        <p>Favalia is an independent app studio in Montréal, Québec, Canada. This policy covers the website <b>favalia.ca</b>, including <b>games.favalia.ca</b> and <b>educational.favalia.ca</b>. Our games have their own policies: <a href="../word-duel/privacy/">Word Duel</a>, <a href="../inki-run/privacy/">Inki Run</a>, <a href="../inki-ace/privacy/">Inki Ace</a> and <a href="../borij/privacy/">Borij</a>.</p>
         <p><b>Person in charge of the protection of personal information:</b> the founder of Favalia. Contact: <a href="mailto:supportwordduel@gmail.com?subject=Privacy%20(favalia.ca)">supportwordduel@gmail.com</a>.</p>
 
         <h2>2. What we collect</h2>
         <h3>Without your consent</h3>
-        <p>Nothing that identifies you. The site remembers a few things <b>in your own browser</b> (local storage): your cookie choice, the language and day/night theme you picked and your best scores in the game demos. They never leave your device and you can clear them in your browser settings.</p>
+        <p>Nothing that identifies you. The site remembers a few things <b>in your own browser</b>: your cookie choice, the language and day/night theme you picked and your best scores in the game demos. The first three are small cookies of our own, so that favalia.ca, games.favalia.ca and educational.favalia.ca all remember them; the scores stay in your browser’s storage. We don’t use any of them to recognize you, and you can clear them in your browser settings.</p>
         <p>Like any website, some services see your IP address when your browser loads the page: our host <b>GitHub Pages</b> (which keeps server logs for security), <b>Google Fonts</b> (the typefaces) and <b>Apple</b> (the “Download on the App Store” badge). See the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://policies.google.com/privacy">Google</a> and <a href="https://www.apple.com/legal/privacy/">Apple</a> privacy policies.</p>
         <h3>With your consent: analytics</h3>
         <p>If you accept analytics, we use <b>Google Analytics 4</b> to understand how the site is used: pages viewed, time spent, clicks on links (for example to the App Store), when a game demo on the site is started and how it ends (score, why it ended and how long it lasted), the site you came from, device and browser type, screen size, language and approximate location (city and country, worked out from your IP address; Google Analytics doesn't store IP addresses). We use it only to improve the site and to see which games interest people.</p>
@@ -165,8 +178,9 @@ gtag('set', 'ads_data_redaction', true);
         <div class="table-wrap"><table>
           <thead><tr><th>Name</th><th>Set by</th><th>Purpose</th><th>Kept for</th><th>Category</th></tr></thead>
           <tbody>
-            <tr><td><code>favalia-consent</code></td><td>favalia.ca (browser storage)</td><td>Remembers your cookie choice</td><td>12 months, then we ask again</td><td>Necessary</td></tr>
-            <tr><td><code>favalia-lang</code>, <code>favalia-theme</code>, <code>favalia.*.best</code></td><td>favalia.ca (browser storage)</td><td>Your language, theme and demo best scores</td><td>Until you clear them</td><td>Necessary</td></tr>
+            <tr><td><code>favalia-consent</code></td><td>favalia.ca (cookie)</td><td>Remembers your cookie choice</td><td>12 months, then we ask again</td><td>Necessary</td></tr>
+            <tr><td><code>favalia-lang</code>, <code>favalia-theme</code></td><td>favalia.ca (cookie)</td><td>Your language and theme</td><td>12 months after your last visit</td><td>Necessary</td></tr>
+            <tr><td><code>favalia.*.best</code></td><td>favalia.ca (browser storage)</td><td>Your best scores in the demos</td><td>Until you clear them</td><td>Necessary</td></tr>
             <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Tells visits from the same browser apart</td><td>Up to 2 years</td><td>Analytics</td></tr>
             <tr><td><code>_ga_HVNQKNVL5X</code></td><td>Google Analytics</td><td>Keeps the state of your visit</td><td>Up to 2 years</td><td>Analytics</td></tr>
             <tr><td><code>_gcl_au</code></td><td>Google Ads (only if we run campaigns)</td><td>Measures whether an ad led to a visit</td><td>3 months</td><td>Marketing</td></tr>
@@ -203,26 +217,20 @@ gtag('set', 'ads_data_redaction', true);
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="../"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span></a>
-        <p>Small, polished games for iPhone and iPad. One thumb to play, a minute to learn.</p>
+        <p>Games for one thumb, and learning apps that start with why. For iPhone and iPad.</p>
       </div>
       <div class="foot-col">
-        <h4>Games</h4>
+        <h4>Explore</h4>
         <ul>
-          <li><a href="../word-duel/">Word Duel</a></li>
-          <li><a href="../inki-run/">Inki Run</a></li>
-          <li><a href="../inki-ace/">Inki Ace</a></li>
-          <li><a href="../borij/">Borij</a></li>
-          <li><a href="../ace-math-with-me/">Ace Math with Me</a></li>
+          <li><a href="../games/">Games</a></li>
+          <li><a href="../educational/">Education</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Help</h4>
         <ul>
-          <li><a href="../support/">Support</a></li>
-          <li><a href="../word-duel/privacy/">Word Duel privacy</a></li>
-          <li><a href="../inki-run/privacy/">Inki Run privacy</a></li>
-          <li><a href="../inki-ace/privacy/">Inki Ace privacy</a></li>
-          <li><a href="../borij/privacy/">Borij privacy</a></li>
+          <li><a href="../support/">Game support</a></li>
+          <li><a href="../ace-math-with-me/support/">Ace Math with Me support</a></li>
           <li><a href="../privacy/">Website privacy</a></li>
           <li><button class="link-btn" type="button" data-consent-open>Cookie settings</button></li>
         </ul>
@@ -247,8 +255,8 @@ gtag('set', 'ads_data_redaction', true);
     <span>Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</span>
   </div>
 </footer>
-<script src="../assets/js/consent.js?v=ab2a3d40" data-privacy="../privacy/" defer></script>
-<script src="../assets/js/site.js?v=5fdb218a" defer></script>
+<script src="../assets/js/consent.js?v=adf8def5" data-privacy="../privacy/" defer></script>
+<script src="../assets/js/site.js?v=5bccbea6" defer></script>
 
 </body>
 </html>

@@ -2,7 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>(function(){var A={fr:'../fr/inki-run/',es:'../es/inki-run/'},p=null;try{p=localStorage.getItem('favalia-lang')}catch(e){}if(p||document.referrer.indexOf(location.host)>-1)return;var n=navigator.languages||[navigator.language||''];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='en')return;if(A[c]){location.replace(A[c]+location.hash);return}}})();</script>
+<script>
+/* Small settings (cookie choice, language, theme) in one first-party cookie each, so favalia.ca, games.favalia.ca
+   and educational.favalia.ca all know them. Falls back to the browser's storage when cookies are blocked. */
+window.favaliaStore = (function (d) {
+  var site = /(^|\.)favalia\.ca$/.test(location.hostname) ? '; domain=favalia.ca; secure' : '';
+  function read(k) { var m = d.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; }
+  function set(k, v) {
+    d.cookie = k + '=' + encodeURIComponent(v) + '; path=/; max-age=31536000; samesite=lax' + site;
+    try { if (read(k) === v) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
+  }
+  function get(k) {
+    var v = read(k);
+    if (v === null) { try { v = localStorage.getItem(k); } catch (e) {} }
+    if (v !== null) set(k, v);
+    return v;
+  }
+  return { get: get, set: set };
+})(document);
+</script>
+<script>(function(){var A={fr:'../fr/inki-run/',es:'../es/inki-run/'},p=favaliaStore.get('favalia-lang');if(p||/^https?:\/\/([a-z]+\.)?favalia\.ca\//.test(document.referrer)||document.referrer.indexOf(location.host)>-1)return;var n=navigator.languages||[navigator.language||''];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==='en')return;if(A[c]){location.replace(A[c]+location.hash);return}}})();</script>
 <!-- Consent first: Google Analytics 4 (G-HVNQKNVL5X) and Tag Manager (GTM-NFJ4XBCJ) only load after the visitor
      agrees (assets/js/consent.js shows the banner). Google Consent Mode v2 starts with everything denied. -->
 <script>
@@ -29,13 +48,13 @@ gtag('set', 'ads_data_redaction', true);
     if ((c.analytics || c.marketing) && !loaded.gtm) { loaded.gtm = 1; w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + GTM); }
     w.dataLayer.push({ event: 'favalia_consent', consent_analytics: !!c.analytics, consent_marketing: !!c.marketing });
   }
-  try { choice = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  try { choice = JSON.parse(w.favaliaStore.get(KEY)); } catch (e) {}
   if (!choice || choice.v !== VERSION || !(Date.now() - choice.t < MAX_AGE)) choice = null;
   w.favaliaConsent = {
     get: function () { return choice; },
     save: function (analytics, marketing) {
       choice = { v: VERSION, t: Date.now(), analytics: !!analytics, marketing: !!marketing };
-      try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) {}
+      w.favaliaStore.set(KEY, JSON.stringify(choice));
       apply(choice);
       return choice;
     }
@@ -78,21 +97,20 @@ gtag('set', 'ads_data_redaction', true);
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Nunito:wght@800;900&display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=bd7327a4">
-<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('favalia-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/css/site.css?v=96e12dfc">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var t=favaliaStore.get('favalia-theme');if(t==='light'||t==='dark')d.dataset.theme=t;})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Inki Run", "alternateName": "Inki Run: Draw Lines. Save the Runner.", "description": "Your runner never jumps. You draw the way: bridges, ramps, roofs and walls in 120 stages through eight places, with 7 rides and Endless mode. For iPhone and iPad. Play the demo in your browser.", "url": "https://favalia.ca/inki-run/", "inLanguage": "en", "image": "https://favalia.ca/assets/img/inki-run/icon.png", "operatingSystem": "iOS, iPadOS", "applicationCategory": "GameApplication", "applicationSubCategory": "Drawing runner", "contentRating": "4+", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Favalia", "url": "https://favalia.ca/", "logo": "https://favalia.ca/apple-touch-icon.png", "email": "supportwordduel@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Montréal", "addressRegion": "Québec", "addressCountry": "CA"}}, "publisher": {"@type": "Organization", "name": "Favalia", "url": "https://favalia.ca/", "logo": "https://favalia.ca/apple-touch-icon.png", "email": "supportwordduel@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Montréal", "addressRegion": "Québec", "addressCountry": "CA"}}, "installUrl": "https://apps.apple.com/app/inki-run/id6816118632", "downloadUrl": "https://apps.apple.com/app/inki-run/id6816118632"}</script>
 </head>
-<body class="">
+<body class="sec-games">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="../" aria-label="Favalia home"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span></a>
+    <a class="brand" href="../games/" aria-label="Favalia Games home"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span><em>Games</em></a>
     <ul class="nav-links">
       <li><a href="../word-duel/"><img src="../assets/img/word-duel/icon.webp" alt="" width="22" height="22">Word Duel</a></li>
       <li><a href="../inki-run/" aria-current="page"><img src="../assets/img/inki-run/icon.webp" alt="" width="22" height="22">Inki Run</a></li>
       <li><a href="../inki-ace/"><img src="../assets/img/inki-ace/icon.webp" alt="" width="22" height="22">Inki Ace</a></li>
       <li><a href="../borij/"><img src="../assets/img/borij/icon.webp" alt="" width="22" height="22">Borij</a></li>
-      <li><a href="../ace-math-with-me/"><img src="../assets/img/ace-math-with-me/icon.webp" alt="" width="22" height="22">Ace Math</a></li>
       <li><a href="../support/">Support</a></li>
     </ul>
     <div class="nav-tools">
@@ -111,7 +129,6 @@ gtag('set', 'ads_data_redaction', true);
   <a href="../inki-run/"><img src="../assets/img/inki-run/icon.webp" alt="" width="44" height="44"><span>Inki Run<small>Drawing runner · On the App Store</small></span></a>
   <a href="../inki-ace/"><img src="../assets/img/inki-ace/icon.webp" alt="" width="44" height="44"><span>Inki Ace<small>Plane shooter · On the App Store</small></span></a>
   <a href="../borij/"><img src="../assets/img/borij/icon.webp" alt="" width="44" height="44"><span>Borij<small>Draw and run · On the App Store</small></span></a>
-  <a href="../ace-math-with-me/"><img src="../assets/img/ace-math-with-me/icon.webp" alt="" width="44" height="44"><span>Ace Math with Me<small>K–6 math app · Coming soon</small></span></a>
   <a href="../support/"><span>Support<small>Help, privacy and contact</small></span></a>
   <div class="mm-lang" role="group" aria-label="Language">
     <a href="./" hreflang="en" lang="en" data-lang-switch="en" aria-current="true">English</a>
@@ -131,7 +148,7 @@ gtag('set', 'ads_data_redaction', true);
     <div class="ground" aria-hidden="true"></div>
     <span class="gp-runner" aria-hidden="true"><svg class="runner" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="5.6" r="3.5"/><path d="M11.4 3.4h8.6M14.2 9.4 11.6 19"/><g class="f1"><path d="M11.6 19l4 4.6-1.4 6.6M11.6 19 8 24l-4 1.4M13.2 12l3.8 3 3.6-2.6M13.2 12 9 14l-1.5 4"/></g><g class="f2"><path d="M11.6 19l-2 5.6 1 6M11.6 19l3.5 4 3.6-1.4M13.2 12l3.4 2.6 1.4 3.6M13.2 12l-3.7 3-3-2.6"/></g></svg></span>
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Favalia</a><span aria-hidden="true">/</span><a href="../#games">Games</a><span aria-hidden="true">/</span><span aria-current="page">Inki Run</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Favalia</a><span aria-hidden="true">/</span><a href="../games/">Games</a><span aria-hidden="true">/</span><span aria-current="page">Inki Run</span></nav>
       <div class="g-hero-grid">
         <div>
           <h1 class="ink-word" aria-label="Inki Run">
@@ -329,7 +346,7 @@ gtag('set', 'ads_data_redaction', true);
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="../"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span></a>
+        <a class="brand" href="../games/"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span><em>Games</em></a>
         <p>Small, polished games for iPhone and iPad. One thumb to play, a minute to learn.</p>
       </div>
       <div class="foot-col">
@@ -339,7 +356,6 @@ gtag('set', 'ads_data_redaction', true);
           <li><a href="../inki-run/">Inki Run</a></li>
           <li><a href="../inki-ace/">Inki Ace</a></li>
           <li><a href="../borij/">Borij</a></li>
-          <li><a href="../ace-math-with-me/">Ace Math with Me</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -374,8 +390,8 @@ gtag('set', 'ads_data_redaction', true);
     <span>Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</span>
   </div>
 </footer>
-<script src="../assets/js/consent.js?v=ab2a3d40" data-privacy="../privacy/" defer></script>
-<script src="../assets/js/site.js?v=5fdb218a" defer></script>
+<script src="../assets/js/consent.js?v=adf8def5" data-privacy="../privacy/" defer></script>
+<script src="../assets/js/site.js?v=5bccbea6" defer></script>
 <script src="../assets/js/demo-inki-run.js?v=22660754" defer></script>
 </body>
 </html>

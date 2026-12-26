@@ -2,6 +2,18 @@
   "domain": "https://favalia.ca",
   "studio": "Favalia",
   "email": "supportwordduel@gmail.com",
+  "sections": {
+    "games": {
+      "path": "games/",
+      "host": "games.favalia.ca",
+      "live": false
+    },
+    "education": {
+      "path": "educational/",
+      "host": "educational.favalia.ca",
+      "live": false
+    }
+  },
   "games": {
     "word-duel": {
       "name": "Word Duel",
@@ -85,7 +97,7 @@
       },
       "appStoreId": null,
       "appStoreSlug": "ace-math-with-me",
-      "support": "support/",
+      "support": "ace-math-with-me/support/",
       "genre": {
         "en": "Math learning",
         "fr": "Apprentissage des maths",
@@ -126,7 +138,8 @@
           },
           "period": "P1Y"
         }
-      ]
+      ],
+      "section": "education"
     }
   },
   "city": "Montréal",

@@ -2,6 +2,25 @@
 <html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
+<script>
+/* Small settings (cookie choice, language, theme) in one first-party cookie each, so favalia.ca, games.favalia.ca
+   and educational.favalia.ca all know them. Falls back to the browser's storage when cookies are blocked. */
+window.favaliaStore = (function (d) {
+  var site = /(^|\.)favalia\.ca$/.test(location.hostname) ? '; domain=favalia.ca; secure' : '';
+  function read(k) { var m = d.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; }
+  function set(k, v) {
+    d.cookie = k + '=' + encodeURIComponent(v) + '; path=/; max-age=31536000; samesite=lax' + site;
+    try { if (read(k) === v) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
+  }
+  function get(k) {
+    var v = read(k);
+    if (v === null) { try { v = localStorage.getItem(k); } catch (e) {} }
+    if (v !== null) set(k, v);
+    return v;
+  }
+  return { get: get, set: set };
+})(document);
+</script>
 {{langredirect}}
 <!-- Consent first: Google Analytics 4 ({{site:ga4}}) and Tag Manager ({{site:gtm}}) only load after the visitor
      agrees (assets/js/consent.js shows the banner). Google Consent Mode v2 starts with everything denied. -->
@@ -29,13 +48,13 @@ gtag('set', 'ads_data_redaction', true);
     if ((c.analytics || c.marketing) && !loaded.gtm) { loaded.gtm = 1; w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + GTM); }
     w.dataLayer.push({ event: 'favalia_consent', consent_analytics: !!c.analytics, consent_marketing: !!c.marketing });
   }
-  try { choice = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  try { choice = JSON.parse(w.favaliaStore.get(KEY)); } catch (e) {}
   if (!choice || choice.v !== VERSION || !(Date.now() - choice.t < MAX_AGE)) choice = null;
   w.favaliaConsent = {
     get: function () { return choice; },
     save: function (analytics, marketing) {
       choice = { v: VERSION, t: Date.now(), analytics: !!analytics, marketing: !!marketing };
-      try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) {}
+      w.favaliaStore.set(KEY, JSON.stringify(choice));
       apply(choice);
       return choice;
     }
@@ -69,12 +88,12 @@ gtag('set', 'ads_data_redaction', true);
 <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{{root}}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{{root}}apple-touch-icon.png">
-<link rel="manifest" href="{{root}}site.webmanifest">
+{{manifest}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Nunito:wght@800;900&display=swap">
 <link rel="stylesheet" href="{{root}}assets/css/site.css?v={{v:assets/css/site.css}}">
-<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('favalia-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;d.classList.add('js');var t=favaliaStore.get('favalia-theme');if(t==='light'||t==='dark')d.dataset.theme=t;})();</script>
 {{jsonld}}
 </head>
-<body class="{{page:bodyClass}}">
+<body class="sec-{{section}}{{page:bodyClass}}">

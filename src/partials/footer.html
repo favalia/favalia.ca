@@ -2,28 +2,39 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="{{l}}">{{svg:logo}}<span>Favalia</span></a>
-        <p>{{t:foot.blurb}}</p>
+        <a class="brand" href="{{home}}">{{svg:logo}}<span>Favalia</span><!--in:games,education--><em>{{secname}}</em><!--/in--></a>
+        <p><!--in:studio-->{{t:foot.blurb.studio}}<!--/in--><!--in:games-->{{t:foot.blurb.games}}<!--/in--><!--in:education-->{{t:foot.blurb.education}}<!--/in--></p>
       </div>
       <div class="foot-col">
-        <h4>{{t:foot.games}}</h4>
+<!--in:studio-->        <h4>{{t:foot.explore}}</h4>
+        <ul>
+          <li><a href="{{hub:games}}">{{t:sec.games}}</a></li>
+          <li><a href="{{hub:education}}">{{t:sec.education}}</a></li>
+        </ul>
+<!--/in--><!--in:games-->        <h4>{{t:foot.games}}</h4>
         <ul>
           <li><a href="{{l}}word-duel/">Word Duel</a></li>
           <li><a href="{{l}}inki-run/">Inki Run</a></li>
           <li><a href="{{l}}inki-ace/">Inki Ace</a></li>
           <li><a href="{{l}}borij/">Borij</a></li>
+        </ul>
+<!--/in--><!--in:education-->        <h4>{{t:sec.education}}</h4>
+        <ul>
           <li><a href="{{l}}ace-math-with-me/">Ace Math with Me</a></li>
         </ul>
-      </div>
+<!--/in-->      </div>
       <div class="foot-col">
         <h4>{{t:foot.help}}</h4>
         <ul>
-          <li><a href="{{l}}support/">{{t:foot.support}}</a></li>
+<!--in:studio-->          <li><a href="{{l}}support/">{{t:foot.gamesupport}}</a></li>
+          <li><a href="{{game:ace-math-with-me:support}}">{{t:foot.amsupport}}</a></li>
+<!--/in--><!--in:games-->          <li><a href="{{l}}support/">{{t:foot.support}}</a></li>
           <li><a href="{{game:word-duel:privacy}}">{{t:foot.wdprivacy}}</a></li>
           <li><a href="{{l}}inki-run/privacy/">{{t:foot.irprivacy}}</a></li>
           <li><a href="{{l}}inki-ace/privacy/">{{t:foot.iaprivacy}}</a></li>
           <li><a href="{{game:borij:privacy}}">{{t:foot.bjprivacy}}</a></li>
-          <li><a href="{{l}}privacy/">{{t:foot.siteprivacy}}</a></li>
+<!--/in--><!--in:education-->          <li><a href="{{game:ace-math-with-me:support}}">{{t:foot.support}}</a></li>
+<!--/in-->          <li><a href="{{l}}privacy/">{{t:foot.siteprivacy}}</a></li>
           <li><button class="link-btn" type="button" data-consent-open>{{t:foot.cookies}}</button></li>
         </ul>
       </div>

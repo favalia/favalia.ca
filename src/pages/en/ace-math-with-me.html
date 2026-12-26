@@ -31,7 +31,7 @@
 
   <section class="g-hero am-hero">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Favalia</a><span aria-hidden="true">/</span><span aria-current="page">Ace Math with Me</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Favalia</a><span aria-hidden="true">/</span><a href="{{hub:education}}">{{t:sec.education}}</a><span aria-hidden="true">/</span><span aria-current="page">Ace Math with Me</span></nav>
       <div class="am-hero-grid">
         <div>
           <h1 class="am-h1"><img src="{{root}}assets/img/ace-math-with-me/icon.webp" alt="" width="84" height="84"><span>Ace Math with Me</span> <small>The K–6 math app for iPad and iPhone</small></h1>
@@ -43,7 +43,7 @@
           {{cta:ace-math-with-me}}
         </div>
 
-        <div class="am-demo" data-am-demo data-img="{{root}}assets/img/ace-math-with-me/" role="group" aria-label="Try a lesson page">
+        <div class="am-demo" id="try" data-am-demo data-img="{{root}}assets/img/ace-math-with-me/" role="group" aria-label="Try a lesson page">
           <div class="am-say"><img src="{{root}}assets/img/ace-math-with-me/pip-happy.webp" alt="Pip, the green sprout who teaches the lessons" width="96" height="89" data-pip><p data-say aria-live="polite">Here are 8 and 5. Tap the orange counters to fill the first box!</p></div>
           <div class="am-frames"><div class="am-frame" data-frame="a" aria-hidden="true"><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i></i><i></i></div><div class="am-frame" data-frame="b" aria-hidden="true"><i><span class="am-dot am-dot--o"></span></i><i><span class="am-dot am-dot--o"></span></i><i><span class="am-dot am-dot--o"></span></i><i><span class="am-dot am-dot--o"></span></i><i><span class="am-dot am-dot--o"></span></i><i></i><i></i><i></i><i></i><i></i></div></div>
           <p class="am-eq" data-eq>8 + 5</p>
@@ -300,13 +300,13 @@
         <caption class="sr-only">Topics, number of lessons and videos in Ace Math with Me, by grade</caption>
         <thead><tr><th scope="col">Grade</th><th scope="col">Main topics</th><th scope="col">Lessons</th><th scope="col">Lesson videos</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g0"/></svg><span>Kindergarten<small>ages 5–6</small></span></th><td data-th="Main topics">Counting to 10, numbers to 100, more or fewer, shapes, adding and taking away within 10, number partners, measuring, sorting, patterns</td><td data-th="Lessons">27</td><td data-th="Lesson videos">Not yet</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g1"/></svg><span>Grade 1<small>ages 6–7</small></span></th><td data-th="Main topics">Addition and subtraction strategies, story problems, the equal sign, tens and ones, length and time, data, shapes, equal parts, money, coding</td><td data-th="Lessons">35 to 41</td><td data-th="Lesson videos">English, French</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g2"/></svg><span>Grade 2<small>ages 7–8</small></span></th><td data-th="Main topics">Facts to 20, place value, adding and subtracting within 100 and beyond, word problems, equal groups, length, time and money, graphs, fractions</td><td data-th="Lessons">45 to 61</td><td data-th="Lesson videos">English</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g3"/></svg><span>Grade 3<small>ages 8–9</small></span></th><td data-th="Main topics">Times tables, division, rounding, fractions, time, mass and volume, graphs and line plots, area and perimeter, shapes, money</td><td data-th="Lessons">46 to 56</td><td data-th="Lesson videos">English</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g4"/></svg><span>Grade 4<small>ages 9–10</small></span></th><td data-th="Main topics">Big numbers, multi-digit multiplication and division, factors and multiples, equivalent fractions, fraction operations, decimals, angles, equations</td><td data-th="Lessons">47 to 52</td><td data-th="Lesson videos">Not yet</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g5"/></svg><span>Grade 5<small>ages 10–11</small></span></th><td data-th="Main topics">Expressions, decimal operations, adding and multiplying fractions, volume, measurement and data, the coordinate grid, area, money</td><td data-th="Lessons">31 to 46</td><td data-th="Lesson videos">Not yet</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g6"/></svg><span>Grade 6<small>ages 11–12</small></span></th><td data-th="Main topics">Ratios and rates, percents, dividing fractions, integers, expressions and equations, surface area and volume, statistics, probability</td><td data-th="Lessons">35 to 45</td><td data-th="Lesson videos">Not yet</td></tr>
+          <tr id="grade-0"><th scope="row"><svg aria-hidden="true"><use href="#am-g0"/></svg><span>Kindergarten<small>ages 5–6</small></span></th><td data-th="Main topics">Counting to 10, numbers to 100, more or fewer, shapes, adding and taking away within 10, number partners, measuring, sorting, patterns</td><td data-th="Lessons">27</td><td data-th="Lesson videos">Not yet</td></tr>
+          <tr id="grade-1"><th scope="row"><svg aria-hidden="true"><use href="#am-g1"/></svg><span>Grade 1<small>ages 6–7</small></span></th><td data-th="Main topics">Addition and subtraction strategies, story problems, the equal sign, tens and ones, length and time, data, shapes, equal parts, money, coding</td><td data-th="Lessons">35 to 41</td><td data-th="Lesson videos">English, French</td></tr>
+          <tr id="grade-2"><th scope="row"><svg aria-hidden="true"><use href="#am-g2"/></svg><span>Grade 2<small>ages 7–8</small></span></th><td data-th="Main topics">Facts to 20, place value, adding and subtracting within 100 and beyond, word problems, equal groups, length, time and money, graphs, fractions</td><td data-th="Lessons">45 to 61</td><td data-th="Lesson videos">English</td></tr>
+          <tr id="grade-3"><th scope="row"><svg aria-hidden="true"><use href="#am-g3"/></svg><span>Grade 3<small>ages 8–9</small></span></th><td data-th="Main topics">Times tables, division, rounding, fractions, time, mass and volume, graphs and line plots, area and perimeter, shapes, money</td><td data-th="Lessons">46 to 56</td><td data-th="Lesson videos">English</td></tr>
+          <tr id="grade-4"><th scope="row"><svg aria-hidden="true"><use href="#am-g4"/></svg><span>Grade 4<small>ages 9–10</small></span></th><td data-th="Main topics">Big numbers, multi-digit multiplication and division, factors and multiples, equivalent fractions, fraction operations, decimals, angles, equations</td><td data-th="Lessons">47 to 52</td><td data-th="Lesson videos">Not yet</td></tr>
+          <tr id="grade-5"><th scope="row"><svg aria-hidden="true"><use href="#am-g5"/></svg><span>Grade 5<small>ages 10–11</small></span></th><td data-th="Main topics">Expressions, decimal operations, adding and multiplying fractions, volume, measurement and data, the coordinate grid, area, money</td><td data-th="Lessons">31 to 46</td><td data-th="Lesson videos">Not yet</td></tr>
+          <tr id="grade-6"><th scope="row"><svg aria-hidden="true"><use href="#am-g6"/></svg><span>Grade 6<small>ages 11–12</small></span></th><td data-th="Main topics">Ratios and rates, percents, dividing fractions, integers, expressions and equations, surface area and volume, statistics, probability</td><td data-th="Lessons">35 to 45</td><td data-th="Lesson videos">Not yet</td></tr>
         </tbody>
       </table>
       <p class="am-note">For Grades 1 to 6, each of the 155 Common Core math standards and each of the 273 specific expectations in Ontario’s 2020 curriculum is taught by at least one lesson. This is our own check from December 2026. No school board or government has reviewed or approved the app.</p>
@@ -402,16 +402,6 @@
       <img src="{{root}}assets/img/ace-math-with-me/pip-cheer.webp" alt="" width="190" height="176" loading="lazy">
       <!--live:ace-math-with-me--><div><h2 class="h2">Pip is ready when you are.</h2><p>Download Ace Math with Me and try the first lesson of any grade for free.</p><div class="g-ctas">{{cta:ace-math-with-me}}</div></div>
       <!--else--><div><h2 class="h2">Coming soon to the App Store</h2><p>Want to know the day it is out? Send us a note and we will write back.</p><div class="g-ctas"><a class="btn" href="mailto:{{site:email}}?subject=Tell%20me%20when%20Ace%20Math%20with%20Me%20is%20out">Tell me at launch</a><a class="btn btn--ghost" href="#watch">Watch a lesson</a></div></div><!--/live-->
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap">
-      <h2 class="h3 am-more">More from Favalia</h2>
-      <div class="more">
-        <a href="../word-duel/"><img src="{{root}}assets/img/word-duel/icon.webp" alt="" width="76" height="76" loading="lazy"><span><b>Word Duel</b><small>Guess the word before your friend does</small></span>{{svg:arrow}}</a>
-        <a href="../borij/"><img src="{{root}}assets/img/borij/icon.webp" alt="" width="76" height="76" loading="lazy"><span><b>Borij</b><small>Draw the way home to your puppy</small></span>{{svg:arrow}}</a>
-      </div>
     </div>
   </section>
 </main>

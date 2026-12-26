@@ -42,12 +42,27 @@ python3 tools/build.py
 | Page content | `src/pages/en|fr|es/*.html`, one file per page and language (first line: the page's settings as JSON) |
 | Shared words (menu, footer, buttons) | `src/i18n.json` |
 | Header, menu, footer | `src/partials/` |
-| Studio details and per-game settings | `src/site.json` |
+| Studio details, per-app settings and the two sections | `src/site.json` |
 | Styles | `assets/css/site.css` |
 | Browser demos | `assets/js/demo-*.js` (their text and Word Duel's word lists are inside, per language) |
 | Lesson video, captions and cover | `assets/video/ace-math-lesson-{en,fr}.{mp4,vtt,webp}` (made with `tools/encode-lesson.swift`) |
 | Search data | `"jsonld": "app:<slug>"` in a page's settings: the app, video chapters, transcript and questions are read from the page itself |
 | `llms.txt` | written by the build from the English page descriptions and each page's `facts` |
+
+### Games and Education
+
+The site has two sides that don't mention each other. `favalia.ca` is the front door with a link to each.
+
+| Side | Front page | Its own address |
+| --- | --- | --- |
+| Games | `/games/` | `games.favalia.ca` |
+| Education | `/educational/` | `educational.favalia.ca` |
+
+- An app belongs to the side named in its `section` in `src/site.json`. App pages keep their address on `favalia.ca`.
+- In shared pieces, `<!--in:games,studio-->…<!--/in-->` shows a block only on those sides.
+- `{{hub:games}}` and `{{hub:education}}` are the links to the two front pages.
+- The build also writes `sites/<address>/` (not in this repo): the front page in three languages, plus redirects to `favalia.ca` for everything else.
+- `sections.<side>.live` in `src/site.json` says whether the separate address is on. When it is `true`, menus, search data and the sitemap use it.
 
 The build writes the pages for all three languages (`index.html`, `fr/`, `es/`, `word-duel/` ...), `404.html` and
 `sitemap.xml`; edit `src/` rather than those files. When you change a page, change it in all three languages;

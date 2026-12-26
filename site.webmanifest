@@ -1,7 +1,7 @@
 {
   "name": "Favalia",
   "short_name": "Favalia",
-  "description": "Games for iPhone and iPad: Word Duel, Inki Run and Inki Ace.",
+  "description": "Games and learning apps for iPhone and iPad.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f6f5f1",

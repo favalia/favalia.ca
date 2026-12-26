@@ -57,7 +57,7 @@
 
   <section class="g-hero am-hero">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Ruta de navegación"><a href="../">Favalia</a><span aria-hidden="true">/</span><span aria-current="page">Ace Math with Me</span></nav>
+      <nav class="crumbs" aria-label="Ruta de navegación"><a href="../">Favalia</a><span aria-hidden="true">/</span><a href="{{hub:education}}">{{t:sec.education}}</a><span aria-hidden="true">/</span><span aria-current="page">Ace Math with Me</span></nav>
       <div class="am-hero-grid">
         <div>
           <h1 class="am-h1"><img src="{{root}}assets/img/ace-math-with-me/icon.webp" alt="" width="84" height="84"><span>Ace Math with Me</span> <small>La app de matemáticas de kínder a 6.º grado para iPad y iPhone</small></h1>
@@ -69,7 +69,7 @@
           {{cta:ace-math-with-me}}
         </div>
 
-        <div class="am-demo" data-am-demo data-img="{{root}}assets/img/ace-math-with-me/" role="group" aria-label="Prueba una página de una lección">
+        <div class="am-demo" id="try" data-am-demo data-img="{{root}}assets/img/ace-math-with-me/" role="group" aria-label="Prueba una página de una lección">
           <div class="am-say"><img src="{{root}}assets/img/ace-math-with-me/pip-happy.webp" alt="Pip, el brote verde que enseña las lecciones" width="96" height="89" data-pip><p data-say aria-live="polite">Aquí hay 8 y 5. ¡Toca las fichas naranjas para llenar la primera caja!</p></div>
           <div class="am-frames"><div class="am-frame" data-frame="a" aria-hidden="true"><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i></i><i></i></div><div class="am-frame" data-frame="b" aria-hidden="true"><i><span class="am-dot am-dot--o"></span></i><i><span class="am-dot am-dot--o"></span></i><i><span class="am-dot am-dot--o"></span></i><i><span class="am-dot am-dot--o"></span></i><i><span class="am-dot am-dot--o"></span></i><i></i><i></i><i></i><i></i><i></i></div></div>
           <p class="am-eq" data-eq>8 + 5</p>
@@ -326,13 +326,13 @@
         <caption class="sr-only">Temas, número de lecciones y videos en Ace Math with Me, por grado</caption>
         <thead><tr><th scope="col">Grado</th><th scope="col">Temas principales</th><th scope="col">Lecciones</th><th scope="col">Videos de las lecciones</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g0"/></svg><span>Kínder<small>5–6 años</small></span></th><td data-th="Temas principales">Contar hasta 10, números hasta 100, más o menos, figuras, sumar y quitar hasta 10, parejas de números, medir, clasificar, patrones</td><td data-th="Lecciones">27</td><td data-th="Videos de las lecciones">Todavía no</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g1"/></svg><span>1.er grado<small>6–7 años</small></span></th><td data-th="Temas principales">Estrategias de suma y resta, problemas escritos, el signo igual, decenas y unidades, longitud y hora, datos, figuras, partes iguales, dinero, programación</td><td data-th="Lecciones">35 a 41</td><td data-th="Videos de las lecciones">Inglés, francés</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g2"/></svg><span>2.º grado<small>7–8 años</small></span></th><td data-th="Temas principales">Operaciones hasta 20, valor posicional, sumar y restar hasta 100 y más, problemas escritos, grupos iguales, longitud, hora y dinero, gráficas, fracciones</td><td data-th="Lecciones">45 a 61</td><td data-th="Videos de las lecciones">Inglés</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g3"/></svg><span>3.er grado<small>8–9 años</small></span></th><td data-th="Temas principales">Tablas de multiplicar, división, redondeo, fracciones, tiempo, masa y volumen, gráficas y diagramas de puntos, área y perímetro, figuras, dinero</td><td data-th="Lecciones">46 a 56</td><td data-th="Videos de las lecciones">Inglés</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g4"/></svg><span>4.º grado<small>9–10 años</small></span></th><td data-th="Temas principales">Números grandes, multiplicación y división de varias cifras, factores y múltiplos, fracciones equivalentes, operaciones con fracciones, decimales, ángulos, ecuaciones</td><td data-th="Lecciones">47 a 52</td><td data-th="Videos de las lecciones">Todavía no</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g5"/></svg><span>5.º grado<small>10–11 años</small></span></th><td data-th="Temas principales">Expresiones, operaciones con decimales, sumar y multiplicar fracciones, volumen, medición y datos, plano de coordenadas, área, dinero</td><td data-th="Lecciones">31 a 46</td><td data-th="Videos de las lecciones">Todavía no</td></tr>
-          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g6"/></svg><span>6.º grado<small>11–12 años</small></span></th><td data-th="Temas principales">Razones y tasas, porcentajes, dividir fracciones, números enteros, expresiones y ecuaciones, área de superficie y volumen, estadística, probabilidad</td><td data-th="Lecciones">35 a 45</td><td data-th="Videos de las lecciones">Todavía no</td></tr>
+          <tr id="grade-0"><th scope="row"><svg aria-hidden="true"><use href="#am-g0"/></svg><span>Kínder<small>5–6 años</small></span></th><td data-th="Temas principales">Contar hasta 10, números hasta 100, más o menos, figuras, sumar y quitar hasta 10, parejas de números, medir, clasificar, patrones</td><td data-th="Lecciones">27</td><td data-th="Videos de las lecciones">Todavía no</td></tr>
+          <tr id="grade-1"><th scope="row"><svg aria-hidden="true"><use href="#am-g1"/></svg><span>1.er grado<small>6–7 años</small></span></th><td data-th="Temas principales">Estrategias de suma y resta, problemas escritos, el signo igual, decenas y unidades, longitud y hora, datos, figuras, partes iguales, dinero, programación</td><td data-th="Lecciones">35 a 41</td><td data-th="Videos de las lecciones">Inglés, francés</td></tr>
+          <tr id="grade-2"><th scope="row"><svg aria-hidden="true"><use href="#am-g2"/></svg><span>2.º grado<small>7–8 años</small></span></th><td data-th="Temas principales">Operaciones hasta 20, valor posicional, sumar y restar hasta 100 y más, problemas escritos, grupos iguales, longitud, hora y dinero, gráficas, fracciones</td><td data-th="Lecciones">45 a 61</td><td data-th="Videos de las lecciones">Inglés</td></tr>
+          <tr id="grade-3"><th scope="row"><svg aria-hidden="true"><use href="#am-g3"/></svg><span>3.er grado<small>8–9 años</small></span></th><td data-th="Temas principales">Tablas de multiplicar, división, redondeo, fracciones, tiempo, masa y volumen, gráficas y diagramas de puntos, área y perímetro, figuras, dinero</td><td data-th="Lecciones">46 a 56</td><td data-th="Videos de las lecciones">Inglés</td></tr>
+          <tr id="grade-4"><th scope="row"><svg aria-hidden="true"><use href="#am-g4"/></svg><span>4.º grado<small>9–10 años</small></span></th><td data-th="Temas principales">Números grandes, multiplicación y división de varias cifras, factores y múltiplos, fracciones equivalentes, operaciones con fracciones, decimales, ángulos, ecuaciones</td><td data-th="Lecciones">47 a 52</td><td data-th="Videos de las lecciones">Todavía no</td></tr>
+          <tr id="grade-5"><th scope="row"><svg aria-hidden="true"><use href="#am-g5"/></svg><span>5.º grado<small>10–11 años</small></span></th><td data-th="Temas principales">Expresiones, operaciones con decimales, sumar y multiplicar fracciones, volumen, medición y datos, plano de coordenadas, área, dinero</td><td data-th="Lecciones">31 a 46</td><td data-th="Videos de las lecciones">Todavía no</td></tr>
+          <tr id="grade-6"><th scope="row"><svg aria-hidden="true"><use href="#am-g6"/></svg><span>6.º grado<small>11–12 años</small></span></th><td data-th="Temas principales">Razones y tasas, porcentajes, dividir fracciones, números enteros, expresiones y ecuaciones, área de superficie y volumen, estadística, probabilidad</td><td data-th="Lecciones">35 a 45</td><td data-th="Videos de las lecciones">Todavía no</td></tr>
         </tbody>
       </table>
       <p class="am-note">De 1.º a 6.º grado, cada uno de los 155 estándares de matemáticas del Common Core y cada una de las 273 expectativas específicas del programa de Ontario de 2020 se enseña en al menos una lección. Es nuestra propia revisión, de diciembre de 2026. Ningún distrito escolar ni gobierno ha evaluado o aprobado la app.</p>
@@ -428,16 +428,6 @@
       <img src="{{root}}assets/img/ace-math-with-me/pip-cheer.webp" alt="" width="190" height="176" loading="lazy">
       <!--live:ace-math-with-me--><div><h2 class="h2">Pip está listo cuando tú lo estés.</h2><p>Descarga Ace Math with Me y prueba gratis la primera lección de cualquier grado.</p><div class="g-ctas">{{cta:ace-math-with-me}}</div></div>
       <!--else--><div><h2 class="h2">Próximamente en el App Store</h2><p>¿Quieres saber qué día sale? Mándanos una nota y te respondemos.</p><div class="g-ctas"><a class="btn" href="mailto:{{site:email}}?subject=Av%C3%ADsenme%20cuando%20salga%20Ace%20Math%20with%20Me">Avísame cuando salga</a><a class="btn btn--ghost" href="#watch">Ver una lección</a></div></div><!--/live-->
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap">
-      <h2 class="h3 am-more">Más de Favalia</h2>
-      <div class="more">
-        <a href="../word-duel/"><img src="{{root}}assets/img/word-duel/icon.webp" alt="" width="76" height="76" loading="lazy"><span><b>Word Duel</b><small>Adivina la palabra antes que tu amigo</small></span>{{svg:arrow}}</a>
-        <a href="../borij/"><img src="{{root}}assets/img/borij/icon.webp" alt="" width="76" height="76" loading="lazy"><span><b>Borij</b><small>Dibuja el camino hasta tu perrito</small></span>{{svg:arrow}}</a>
-      </div>
     </div>
   </section>
 </main>

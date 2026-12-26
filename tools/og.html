@@ -56,6 +56,20 @@
   .og-am .am-frames { margin: 0 28px; gap: 20px; }
   .og-am .pip { position: absolute; left: 34px; bottom: -58px; width: 190px; }
   .og-am .ten { position: absolute; right: 40px; bottom: 40px; font: 900 42px/1 var(--f-round); }
+  /* Front door and education */
+  .og-front { background: #f6f5f1; }
+  .og-front h1 { position: absolute; left: 64px; top: 84px; margin: 0; font: 800 104px/1.06 var(--f-display); letter-spacing: -.05em; text-transform: uppercase; }
+  .og-front h1 span { display: block; }
+  .og-front h1 .front-learn { font: 900 112px/1.06 var(--f-round); letter-spacing: -.035em; text-transform: none; }
+  html[lang="fr"] .og-front h1 .front-learn, html[lang="es"] .og-front h1 .front-learn { font-size: 104px; }
+  .og-front .sub { position: absolute; left: 68px; top: 350px; width: 520px; margin: 0; font: 600 25px/1.4 var(--f-body); color: #3d3d42; }
+  .og-front .icons { position: absolute; right: 64px; top: 78px; width: 420px; height: 440px; }
+  .og-front .icons img { position: absolute; width: 142px; height: 142px; border-radius: 32px; box-shadow: 0 0 0 2px #1b1b1d, 7px 7px 0 #1b1b1d; }
+  .og-front .icons .big { width: 190px; height: 190px; border-radius: 43px; box-shadow: 0 24px 40px -20px rgba(28, 80, 50, .7); }
+  .og-edu { background: linear-gradient(#e3f1fd, #fff9ee 74%); color: #2b2342; }
+  .og-edu h1 { position: absolute; left: 64px; top: 62px; width: 1040px; margin: 0; font: 900 88px/1 var(--f-round); letter-spacing: -.035em; text-wrap: balance; }
+  .og-edu .row { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 64px 96px; box-sizing: border-box; background: linear-gradient(transparent 234px, #8fd18b 234px); }
+  .og-edu .foot, .og-edu .url { color: #17492c; bottom: 26px; }
 </style>
 </head>
 <body>
@@ -100,13 +114,25 @@
   <div class="foot"><svg viewBox="0 0 40 40"><g transform="rotate(-8 20 20)"><rect x="7.5" y="7.5" width="28" height="28" rx="7" fill="#1b1b1d"/><rect x="4.5" y="4.5" width="28" height="28" rx="7" fill="#ffd84a" stroke="#1b1b1d" stroke-width="2.6"/><path d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z" fill="#1b1b1d"/></g></svg>Favalia</div>
   <div class="url">favalia.ca/ace-math-with-me</div>
 </div>
+<div class="card og-front" id="studio" hidden>
+  <h1><span></span><span class="front-learn"></span></h1><p class="sub"></p>
+  <div class="icons"><img src="../assets/img/inki-ace/icon.png" alt="" style="left:0;top:6px;rotate:-8deg"><img src="../assets/img/word-duel/icon.png" alt="" style="left:184px;top:0;rotate:6deg"><img src="../assets/img/inki-run/icon.png" alt="" style="left:6px;top:176px;rotate:5deg"><img src="../assets/img/borij/icon.png" alt="" style="left:44px;top:338px;width:112px;height:112px;border-radius:25px;rotate:-6deg"><img class="big" src="../assets/img/ace-math-with-me/icon.png" alt="" style="left:206px;top:196px;rotate:4deg"></div>
+  <div class="foot"><svg viewBox="0 0 40 40"><g transform="rotate(-8 20 20)"><rect x="7.5" y="7.5" width="28" height="28" rx="7" fill="#1b1b1d"/><rect x="4.5" y="4.5" width="28" height="28" rx="7" fill="#ffd84a" stroke="#1b1b1d" stroke-width="2.6"/><path d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z" fill="#1b1b1d"/></g></svg>Favalia</div>
+  <div class="url">favalia.ca</div>
+</div>
+<div class="card og-edu am" id="education" hidden>
+  <h1></h1>
+  <div class="row"></div>
+  <div class="foot"><svg viewBox="0 0 40 40"><g transform="rotate(-8 20 20)"><rect x="7.5" y="7.5" width="28" height="28" rx="7" fill="#1b1b1d"/><rect x="4.5" y="4.5" width="28" height="28" rx="7" fill="#ffd84a" stroke="#1b1b1d" stroke-width="2.6"/><path d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z" fill="#1b1b1d"/></g></svg>Favalia</div>
+  <div class="url">favalia.ca/educational</div>
+</div>
 <script>
   var q = new URLSearchParams(location.search);
   var g = q.get("g") || "favalia", l = q.get("l") || "en";
   var T = {
-    en: { am: "The K–6 math app for iPad and iPhone", tag: "Independent game studio", tiles: "SPELL", lines: ["it.", "Draw it.", "Fly it."], wd: "Free on iPhone &amp; iPad", ia: "Arcade doodle plane shooter", ir: "Draw lines. Save the runner.", bj: "Draw lines. Reach your puppy.", url: "favalia.ca" },
-    fr: { am: "Les maths, de la maternelle à la 6e année", tag: "Studio de jeux indépendant", tiles: "DEVINE", lines: [".", "Dessine.", "Pilote."], wd: "Gratuit sur iPhone et iPad", ia: "Combat aérien d'arcade à l'encre", ir: "Trace la voie. Sauve le coureur.", bj: "Trace la voie. Retrouve ton chiot.", url: "favalia.ca/fr" },
-    es: { am: "Matemáticas de kínder a 6.º grado", tag: "Estudio de juegos independiente", tiles: "ADIVINA", lines: [".", "Dibuja.", "Vuela."], wd: "Gratis en iPhone y iPad", ia: "Combate aéreo arcade a tinta", ir: "Dibuja líneas. Salva al corredor.", bj: "Dibuja líneas. Llega a tu perrito.", url: "favalia.ca/es" }
+    en: { play: "Play it.", learn: "Learn it.", both: "Games and learning apps for iPhone and iPad", edu: "Learning apps that start with why", am: "The K–6 math app for iPad and iPhone", tag: "Independent game studio", tiles: "SPELL", lines: ["it.", "Draw it.", "Fly it."], wd: "Free on iPhone &amp; iPad", ia: "Arcade doodle plane shooter", ir: "Draw lines. Save the runner.", bj: "Draw lines. Reach your puppy.", url: "favalia.ca" },
+    fr: { play: "Jouer.", learn: "Apprendre.", both: "Jeux et apps éducatives pour iPhone et iPad", edu: "Des apps qui commencent par le pourquoi", am: "Les maths, de la maternelle à la 6e année", tag: "Studio de jeux indépendant", tiles: "DEVINE", lines: [".", "Dessine.", "Pilote."], wd: "Gratuit sur iPhone et iPad", ia: "Combat aérien d'arcade à l'encre", ir: "Trace la voie. Sauve le coureur.", bj: "Trace la voie. Retrouve ton chiot.", url: "favalia.ca/fr" },
+    es: { play: "Jugar.", learn: "Aprender.", both: "Juegos y apps educativas para iPhone y iPad", edu: "Apps que empiezan por el porqué", am: "Matemáticas de kínder a 6.º grado", tag: "Estudio de juegos independiente", tiles: "ADIVINA", lines: [".", "Dibuja.", "Vuela."], wd: "Gratis en iPhone y iPad", ia: "Combate aéreo arcade a tinta", ir: "Dibuja líneas. Salva al corredor.", bj: "Dibuja líneas. Llega a tu perrito.", url: "favalia.ca/es" }
   }[l];
   document.documentElement.lang = l;
   document.querySelector("#favalia .tag").textContent = T.tag;
@@ -122,6 +148,13 @@
   document.querySelector("#borij .url").textContent = T.url.replace(/\/(fr|es)$/, "") + (l === "en" ? "/borij" : "/" + l + "/borij");
   document.querySelector("#ace-math-with-me .sub").textContent = T.am;
   document.querySelector("#ace-math-with-me .url").textContent = "favalia.ca" + (l === "en" ? "" : "/" + l) + "/ace-math-with-me";
+  var fs = document.querySelectorAll("#studio h1 span"); fs[0].textContent = T.play; fs[1].textContent = T.learn;
+  document.querySelector("#studio .sub").textContent = T.both;
+  document.querySelector("#education h1").textContent = T.edu;
+  if (g === "education") fetch("../src/partials/am-art.html").then(function (r) { return r.text(); }).then(function (art) {
+    document.body.insertAdjacentHTML("afterbegin", art);
+    document.querySelector("#education .row").innerHTML = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<svg width="' + (84 + i * 14) + '" height="' + (91 + i * 15) + '"><use href="#am-g' + i + '"/></svg>'; }).join("");
+  });
   document.querySelectorAll(".card").forEach(function (c) { c.hidden = c.id !== g; });
 </script>
 </body>

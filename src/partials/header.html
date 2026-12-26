@@ -1,15 +1,18 @@
 <a class="skip-link" href="#main">{{t:skip}}</a>
 <header class="site-header">
   <nav class="wrap nav" aria-label="{{t:nav.main}}">
-    <a class="brand" href="{{l}}" aria-label="{{t:nav.home}}">{{svg:logo}}<span>Favalia</span></a>
+    <a class="brand" href="{{home}}" aria-label="{{homename}}">{{svg:logo}}<span>Favalia</span><!--in:games,education--><em>{{secname}}</em><!--/in--></a>
     <ul class="nav-links">
-      <li><a href="{{l}}word-duel/"{{cur:word-duel}}><img src="{{root}}assets/img/word-duel/icon.webp" alt="" width="22" height="22">Word Duel</a></li>
+<!--in:studio-->      <li><a href="{{hub:games}}">{{t:sec.games}}</a></li>
+      <li><a href="{{hub:education}}">{{t:sec.education}}</a></li>
+<!--/in--><!--in:games-->      <li><a href="{{l}}word-duel/"{{cur:word-duel}}><img src="{{root}}assets/img/word-duel/icon.webp" alt="" width="22" height="22">Word Duel</a></li>
       <li><a href="{{l}}inki-run/"{{cur:inki-run}}><img src="{{root}}assets/img/inki-run/icon.webp" alt="" width="22" height="22">Inki Run</a></li>
       <li><a href="{{l}}inki-ace/"{{cur:inki-ace}}><img src="{{root}}assets/img/inki-ace/icon.webp" alt="" width="22" height="22">Inki Ace</a></li>
       <li><a href="{{l}}borij/"{{cur:borij}}><img src="{{root}}assets/img/borij/icon.webp" alt="" width="22" height="22">Borij</a></li>
-      <li><a href="{{l}}ace-math-with-me/"{{cur:ace-math-with-me}}><img src="{{root}}assets/img/ace-math-with-me/icon.webp" alt="" width="22" height="22">Ace Math</a></li>
-      <li><a href="{{l}}support/"{{cur:support}}>{{t:nav.support}}</a></li>
-    </ul>
+<!--/in--><!--in:education-->      <li><a href="{{l}}ace-math-with-me/"{{cur:ace-math-with-me}}><img src="{{root}}assets/img/ace-math-with-me/icon.webp" alt="" width="22" height="22">Ace Math with Me</a></li>
+      <li><a href="{{game:ace-math-with-me:support}}"{{cur:ace-math-with-me-support}}>{{t:nav.support}}</a></li>
+<!--/in--><!--in:studio,games-->      <li><a href="{{l}}support/"{{cur:support}}>{{t:nav.support}}</a></li>
+<!--/in-->    </ul>
     <div class="nav-tools">
       <div class="lang-nav" role="group" aria-label="{{t:lang.label}}">
         <a href="{{alt:en}}" hreflang="en" lang="en" title="English" data-lang-switch="en"{{curlang:en}}>EN</a>
@@ -22,16 +25,19 @@
   </nav>
 </header>
 <div class="mobile-menu" id="site-menu" hidden>
-  <a href="{{l}}word-duel/"><img src="{{root}}assets/img/word-duel/icon.webp" alt="" width="44" height="44"><span>Word Duel<small>{{t:menu.wd}} · {{status:word-duel}}</small></span></a>
+<!--in:studio-->  <a href="{{hub:games}}"><span>{{t:sec.games}}<small>{{t:menu.games}}</small></span></a>
+  <a href="{{hub:education}}"><span>{{t:sec.education}}<small>{{t:menu.education}}</small></span></a>
+<!--/in--><!--in:games-->  <a href="{{l}}word-duel/"><img src="{{root}}assets/img/word-duel/icon.webp" alt="" width="44" height="44"><span>Word Duel<small>{{t:menu.wd}} · {{status:word-duel}}</small></span></a>
   <a href="{{l}}inki-run/"><img src="{{root}}assets/img/inki-run/icon.webp" alt="" width="44" height="44"><span>Inki Run<small>{{t:menu.ir}} · {{status:inki-run}}</small></span></a>
   <a href="{{l}}inki-ace/"><img src="{{root}}assets/img/inki-ace/icon.webp" alt="" width="44" height="44"><span>Inki Ace<small>{{t:menu.ia}} · {{status:inki-ace}}</small></span></a>
   <a href="{{l}}borij/"><img src="{{root}}assets/img/borij/icon.webp" alt="" width="44" height="44"><span>Borij<small>{{t:menu.bj}} · {{status:borij}}</small></span></a>
-  <a href="{{l}}ace-math-with-me/"><img src="{{root}}assets/img/ace-math-with-me/icon.webp" alt="" width="44" height="44"><span>Ace Math with Me<small>{{t:menu.am}} · {{status:ace-math-with-me}}</small></span></a>
-  <a href="{{l}}support/"><span>{{t:nav.support}}<small>{{t:menu.support}}</small></span></a>
-  <div class="mm-lang" role="group" aria-label="{{t:lang.label}}">
+<!--/in--><!--in:education-->  <a href="{{l}}ace-math-with-me/"><img src="{{root}}assets/img/ace-math-with-me/icon.webp" alt="" width="44" height="44"><span>Ace Math with Me<small>{{t:menu.am}} · {{status:ace-math-with-me}}</small></span></a>
+  <a href="{{game:ace-math-with-me:support}}"><span>{{t:nav.support}}<small>{{t:menu.support.am}}</small></span></a>
+<!--/in--><!--in:studio,games-->  <a href="{{l}}support/"><span>{{t:nav.support}}<small>{{t:menu.support}}</small></span></a>
+<!--/in-->  <div class="mm-lang" role="group" aria-label="{{t:lang.label}}">
     <a href="{{alt:en}}" hreflang="en" lang="en" data-lang-switch="en"{{curlang:en}}>English</a>
     <a href="{{alt:fr}}" hreflang="fr" lang="fr" data-lang-switch="fr"{{curlang:fr}}>Français</a>
     <a href="{{alt:es}}" hreflang="es" lang="es" data-lang-switch="es"{{curlang:es}}>Español</a>
   </div>
-  <p class="mm-foot">{{t:menu.foot}} · <a href="mailto:{{site:email}}" style="all:unset;cursor:pointer;text-decoration:underline">{{site:email}}</a></p>
+  <p class="mm-foot"><!--in:studio-->{{t:menu.foot}}<!--/in--><!--in:games-->{{t:menu.foot.games}}<!--/in--><!--in:education-->{{t:menu.foot.education}}<!--/in--> · <a href="mailto:{{site:email}}" style="all:unset;cursor:pointer;text-decoration:underline">{{site:email}}</a></p>
 </div>

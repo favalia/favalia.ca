@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://favalia.ca/ace-math-with-me/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favalia.ca/ace-math-with-me/support/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/ace-math-with-me/support/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favalia.ca/es/ace-math-with-me/support/"/>
+  </url>
+  <url><loc>https://favalia.ca/fr/ace-math-with-me/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favalia.ca/ace-math-with-me/support/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/ace-math-with-me/support/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favalia.ca/es/ace-math-with-me/support/"/>
+  </url>
+  <url><loc>https://favalia.ca/es/ace-math-with-me/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favalia.ca/ace-math-with-me/support/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/ace-math-with-me/support/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favalia.ca/es/ace-math-with-me/support/"/>
+  </url>
   <url><loc>https://favalia.ca/ace-math-with-me/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://favalia.ca/ace-math-with-me/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/ace-math-with-me/"/>
@@ -59,6 +74,36 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://favalia.ca/borij/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/borij/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://favalia.ca/es/borij/"/>
+  </url>
+  <url><loc>https://favalia.ca/educational/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favalia.ca/educational/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/educational/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favalia.ca/es/educational/"/>
+  </url>
+  <url><loc>https://favalia.ca/fr/educational/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favalia.ca/educational/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/educational/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favalia.ca/es/educational/"/>
+  </url>
+  <url><loc>https://favalia.ca/es/educational/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favalia.ca/educational/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/educational/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favalia.ca/es/educational/"/>
+  </url>
+  <url><loc>https://favalia.ca/games/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favalia.ca/games/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/games/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favalia.ca/es/games/"/>
+  </url>
+  <url><loc>https://favalia.ca/fr/games/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favalia.ca/games/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/games/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favalia.ca/es/games/"/>
+  </url>
+  <url><loc>https://favalia.ca/es/games/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favalia.ca/games/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/games/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favalia.ca/es/games/"/>
   </url>
   <url><loc>https://favalia.ca/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://favalia.ca/"/>
