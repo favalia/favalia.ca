@@ -45,6 +45,9 @@ python3 tools/build.py
 | Studio details and per-game settings | `src/site.json` |
 | Styles | `assets/css/site.css` |
 | Browser demos | `assets/js/demo-*.js` (their text and Word Duel's word lists are inside, per language) |
+| Lesson video, captions and cover | `assets/video/ace-math-lesson-{en,fr}.{mp4,vtt,webp}` (made with `tools/encode-lesson.swift`) |
+| Search data | `"jsonld": "app:<slug>"` in a page's settings: the app, video chapters, transcript and questions are read from the page itself |
+| `llms.txt` | written by the build from the English page descriptions and each page's `facts` |
 
 The build writes the pages for all three languages (`index.html`, `fr/`, `es/`, `word-duel/` ...), `404.html` and
 `sitemap.xml`; edit `src/` rather than those files. When you change a page, change it in all three languages;

@@ -1,0 +1,52 @@
+# Favalia
+
+> Favalia is an independent game studio. Spell it in Word Duel, draw it in Inki Run and Borij, fly it in Inki Ace. Free on iPhone and iPad, with playable demos right here.
+
+Favalia is an independent studio in Montréal, Québec, Canada. Contact: supportwordduel@gmail.com.
+
+## Apps
+
+- [Ace Math with Me: K–6 Math App for iPad and iPhone](https://favalia.ca/ace-math-with-me/): A calm K–6 math app for iPad and iPhone: video lessons, hands-on activities, practice that adapts, custom tests, flash cards and a progress report for parents.
+- [Borij](https://favalia.ca/borij/): Your runner never jumps. Draw bridges, ramps, shields and walls to get them home to their puppy: 120 missions in eight places, Marathon and a new Daily Run every day. For iPhone and iPad.
+- [Inki Ace](https://favalia.ca/inki-ace/): A black-and-white vertical plane shooter. Hold and drag to fly, refuel in the sky, grab weapons in the air and beat 10 bosses in 100 stages. For iPhone and iPad. Play the demo.
+- [Inki Run](https://favalia.ca/inki-run/): Your runner never jumps. You draw the way: bridges, ramps, roofs and walls in 120 stages through eight places, with 7 rides and Endless mode. For iPhone and iPad. Play the demo in your browser.
+- [Word Duel: Letter Battle](https://favalia.ca/word-duel/): A hidden word. Six hearts. One letter at a time. Play solo or duel friends on the same words, in English, French or Spanish. Free on iPhone and iPad. Play the demo here.
+
+## About Ace Math with Me
+
+- What it is: a math learning app for children in kindergarten to Grade 6, about ages 5 to 12, on iPad and iPhone (iOS 17 or later).
+- Status: coming soon to the App Store (December 2026).
+- Content: 357 skills in 80 chapters, following the Common Core (United States), Ontario (most of Canada) and Québec programs.
+- Languages: English and French.
+- Lesson videos: every lesson in Grades 1 to 3 in English, every Grade 1 lesson in French. Kindergarten and Grades 4 to 6 have lessons and practice, without videos for now.
+- Tests: families choose the grade, chapters or lessons, 5 to 20 questions and the difficulty; results come by lesson with worked solutions.
+- Price: free to download, with the first lesson of every grade free. Everything else needs a subscription: US$9.99 a month or US$79.99 a year.
+- No ads, timers, streaks, leaderboards or random rewards. Progress stays on the device.
+- The app itself has not been tested in a study; the page lists the research behind its teaching methods.
+
+## Help and privacy
+
+- [Borij Privacy Policy](https://favalia.ca/borij/privacy/): How Borij handles your information: what is saved on your device, game analytics and crash reports from Google Firebase, ads from Google AdMob, Game Center, purchases, notifications and your choices.
+- [Borij Support](https://favalia.ca/borij/support/): Help with Borij: how to play, ink, the puppy and treats, ads, BORIJ PLUS and purchases, progress, notifications and how to contact us.
+- [Inki Ace Privacy Policy](https://favalia.ca/inki-ace/privacy/): How Inki Ace handles your information: what is saved on your device, game analytics from Google Firebase, ads from Google AdMob, notifications and your choices.
+- [Inki Ace Support](https://favalia.ca/inki-ace/support/): Help with Inki Ace: how to play, ads, progress, notifications and how to contact us.
+- [Inki Run Privacy Policy](https://favalia.ca/inki-run/privacy/): How Inki Run handles your information: what is saved on your device, game analytics and crash reports from Google Firebase, ads from Google AdMob, Game Center, purchases, notifications and your choices.
+- [Inki Run Support](https://favalia.ca/inki-run/support/): Help with Inki Run: how to play, ads, progress, notifications and how to contact us.
+- [Website privacy policy](https://favalia.ca/privacy/): How favalia.ca handles your information: analytics only with your consent, the cookies we use, how long data is kept, and your rights.
+- [Support](https://favalia.ca/support/): Help with Word Duel, Inki Run, Inki Ace and Borij: support questions, privacy policies and how to reach us.
+- [Word Duel Privacy Policy](https://favalia.ca/word-duel/privacy/): How Word Duel handles your information: your player and progress, duels and friends, purchases, ads from Google AdMob, notifications and how to delete everything.
+- [Word Duel Support](https://favalia.ca/word-duel/support/): Help with Word Duel: how to play, duels and friends, coins and ad-free, refunds, notifications, deleting your account and how to reach us.
+- [Word Duel Terms of Use](https://favalia.ca/word-duel/terms/): The rules for using Word Duel: playing fairly, your player, coins, ads and going ad-free, and the game changing.
+
+## Optional
+
+- [Ace Math with Me : maths de la maternelle à la 6e année](https://favalia.ca/fr/ace-math-with-me/): App de maths calme, de la maternelle à la 6e année : leçons vidéo, activités, exercices qui s’adaptent, tests sur mesure, cartes éclair et rapport aux parents.
+- [Borij](https://favalia.ca/fr/borij/): Ton coureur ne saute jamais. Trace ponts, rampes, boucliers et murs pour le ramener à son chiot : 120 missions dans huit lieux, le Marathon et une nouvelle Course du jour chaque jour. Pour iPhone et iPad.
+- [Inki Ace](https://favalia.ca/fr/inki-ace/): Un jeu de tir aérien vertical en noir et blanc. Maintiens et glisse pour voler, fais le plein dans le ciel, attrape des armes en plein vol et bats 10 boss en 100 étapes. Pour iPhone et iPad. Essaie la démo.
+- [Inki Run](https://favalia.ca/fr/inki-run/): Ton coureur ne saute jamais. C'est toi qui traces la voie : ponts, rampes, toits et murs, en 120 étapes à travers huit lieux, avec 7 véhicules et un mode Infini. Pour iPhone et iPad. Essaie la démo dans ton navigateur.
+- [Word Duel : Bataille de lettres](https://favalia.ca/fr/word-duel/): Un mot caché. Six cœurs. Une lettre à la fois. Joue en solo ou défie tes amis sur les mêmes mots, en français, en anglais ou en espagnol. Gratuit sur iPhone et iPad. Essaie la démo ici.
+- [Ace Math with Me: matemáticas de kínder a 6.º grado](https://favalia.ca/es/ace-math-with-me/): App tranquila de matemáticas de kínder a 6.º, en inglés y francés: videos, actividades, práctica que se adapta, exámenes a medida e informes para padres.
+- [Borij](https://favalia.ca/es/borij/): Tu corredor nunca salta. Dibuja puentes, rampas, escudos y muros para llevarlo hasta su perrito: 120 misiones en ocho lugares, el Maratón y una nueva Carrera del día cada día. Para iPhone y iPad.
+- [Inki Ace](https://favalia.ca/es/inki-ace/): Un juego de disparos aéreo vertical en blanco y negro. Mantén y arrastra para volar, reposta en el cielo, atrapa armas en pleno vuelo y vence a 10 jefes en 100 etapas. Para iPhone y iPad. Prueba la demo.
+- [Inki Run](https://favalia.ca/es/inki-run/): Tu corredor nunca salta. Tú dibujas el camino: puentes, rampas, techos y muros en 120 etapas por ocho lugares, con 7 vehículos y un modo Infinito. Para iPhone y iPad. Prueba la demo en tu navegador.
+- [Word Duel: Batalla de letras](https://favalia.ca/es/word-duel/): Una palabra oculta. Seis corazones. Una letra cada vez. Juega en solitario o reta a tus amigos con las mismas palabras, en español, inglés o francés. Gratis en iPhone y iPad. Prueba la demo aquí.

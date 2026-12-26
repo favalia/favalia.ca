@@ -92,7 +92,67 @@ def abs_url(out):
     return f'{site["domain"]}/{out.removesuffix("index.html")}'
 
 
-def json_ld(page):
+def plain(fragment):
+    """The words of a piece of rendered HTML, on one line."""
+    fragment = re.sub(r"</(p|li|h\d)>", " ", fragment)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+
+def app_graph(page, org, words):
+    """Structured data for a page about a learning app ("jsonld": "app:<slug>"). The questions, the video's
+    chapters and its words are read from the visible page, so the two can never say different things."""
+    slug = page["jsonld"].split(":", 1)[1]
+    g, lang, url, domain = games[slug], page["lang"], page["url"], site["domain"]
+    body = words(page["body"])
+    offers = []
+    for o in g["offers"]:
+        offer = {"@type": "Offer", "name": localized(o["name"], lang), "price": o["price"], "priceCurrency": "USD"}
+        if o.get("period"):
+            offer["priceSpecification"] = {"@type": "UnitPriceSpecification", "price": o["price"], "priceCurrency": "USD", "billingDuration": o["period"]}
+        offers.append(offer)
+    app = {
+        "@type": "MobileApplication", "@id": url + "#app", "name": g["name"],
+        "alternateName": f'{g["name"]}: {localized(g["subtitle"], lang)}',
+        "description": page["description"], "url": url, "inLanguage": g["languages"],
+        "image": f"{domain}/assets/img/{slug}/icon.png",
+        "screenshot": [f"{domain}/assets/img/{slug}/{s}" for s in page.get("screenshots", [])],
+        "operatingSystem": g["os"], "applicationCategory": g["category"],
+        "applicationSubCategory": localized(g["genre"], lang), "contentRating": g["age"],
+        "typicalAgeRange": g["ages"], "audience": {"@type": "PeopleAudience", "suggestedMinAge": int(g["ages"].split("-")[0]), "suggestedMaxAge": int(g["ages"].split("-")[1])},
+        "teaches": page.get("teaches", []), "featureList": page.get("features", []),
+        "isAccessibleForFree": False, "offers": offers,
+        "author": {"@id": domain + "/#org"}, "publisher": {"@id": domain + "/#org"},
+    }
+    if app_url(slug):
+        app["installUrl"] = app["downloadUrl"] = app_url(slug)
+    graph = [
+        {"@type": "WebPage", "@id": url + "#page", "url": url, "name": page["title"], "description": page["description"], "inLanguage": lang,
+         "datePublished": page["published"], "dateModified": page["updated"], "about": {"@id": url + "#app"}, "publisher": {"@id": domain + "/#org"}},
+        app,
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": site["studio"], "item": abs_url("index.html" if lang == "en" else lang + "/index.html")},
+            {"@type": "ListItem", "position": 2, "name": g["name"], "item": url}]},
+        {**org, "@id": domain + "/#org"},
+    ]
+    v = page.get("video")
+    if v:
+        clips = [(int(m[1]), plain(m[2])) for m in re.finditer(r'<a[^>]*data-seek="(\d+)"[^>]*>.*?<b>(.*?)</b>', body, re.S)]
+        said = re.search(r"<div[^>]*data-transcript[^>]*>(.*?)</div>", body, re.S)
+        graph.append({
+            "@type": "VideoObject", "@id": url + "#video", "name": v["name"], "description": v["description"], "inLanguage": v["lang"],
+            "thumbnailUrl": f'{domain}/assets/video/{v["file"]}.webp', "contentUrl": f'{domain}/assets/video/{v["file"]}.mp4',
+            "uploadDate": page["published"] + "T12:00:00-05:00", "duration": f'PT{v["seconds"] // 60}M{v["seconds"] % 60}S',
+            "transcript": re.sub(r"\b\d+:\d\d ", "", plain(said[1])) if said else None,
+            "hasPart": [{"@type": "Clip", "name": n, "startOffset": s, "endOffset": clips[i + 1][0] if i + 1 < len(clips) else v["seconds"], "url": f"{url}?t={s}"}
+                        for i, (s, n) in enumerate(clips)]})
+    asked = re.findall(r"<summary>(.*?)</summary>\s*<div class=\"answer\">(.*?)</div>", body, re.S)
+    if asked:
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+            {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in asked]})
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+def json_ld(page, words):
     kind = page.get("jsonld")
     if not kind:
         return ""
@@ -102,6 +162,8 @@ def json_ld(page):
                        "addressRegion": site["region"], "addressCountry": "CA"}}
     if kind == "org":
         data = {"@context": "https://schema.org", **org}
+    elif kind.startswith("app:"):
+        data = app_graph(page, org, words)
     else:
         slug = kind.split(":", 1)[1]
         g = games[slug]
@@ -125,7 +187,7 @@ def json_ld(page):
         if app_url(slug):
             data["installUrl"] = app_url(slug)
             data["downloadUrl"] = app_url(slug)
-    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
 def render(text, page, siblings):
@@ -198,7 +260,7 @@ def render(text, page, siblings):
         if key == "partial":
             return partials[arg]
         if key == "jsonld":
-            return json_ld(page)
+            return json_ld(page, lambda text: render(text, page, siblings))
         if key == "scripts":
             return "\n".join(
                 f'<script src="{root}assets/js/{s}?v={version("assets/js/" + s)}" defer></script>'
@@ -212,6 +274,27 @@ def render(text, page, siblings):
             break
         text = new
     return text
+
+
+def llms_txt(pages):
+    """/llms.txt: a plain summary of the site for AI assistants that look for one (https://llmstxt.org).
+    Google Search does not use it, and nothing here is missing from the pages themselves."""
+    def row(p):
+        return f'- [{p["title"].split(" · ")[0]}]({p["url"]}): {p["description"]}'
+    en = [p for p in pages if p["lang"] == "en"]
+    apps = [p for p in en if str(p.get("jsonld", "")).startswith(("game:", "app:"))]
+    help_ = [p for p in en if p not in apps and p["out"] != "index.html"]
+    home = next(p for p in en if p["out"] == "index.html")
+    out = [f'# {site["studio"]}', "", f'> {home["description"]}', "",
+           f'{site["studio"]} is an independent studio in {site["city"]}, {site["region"]}, Canada. Contact: {site["email"]}.', "", "## Apps", ""]
+    out += [row(p) for p in apps]
+    for p in apps:
+        if p.get("facts"):
+            out += ["", f'## About {games[p["jsonld"].split(":", 1)[1]]["name"]}', ""] + [f"- {f}" for f in p["facts"]]
+    out += ["", "## Help and privacy", ""] + [row(p) for p in help_]
+    out += ["", "## Optional", ""] + [row(p) for p in pages if p["lang"] != "en" and p["rel"] in {a["rel"] for a in apps}]
+    (SITE_DIR / "llms.txt").write_text("\n".join(out) + "\n")
+    print("  llms.txt")
 
 
 def build():
@@ -264,6 +347,7 @@ def build():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "".join(rows) + "</urlset>\n")
     print(f"  sitemap.xml ({len(rows)} pages)")
+    llms_txt([p for p in pages if not p.get("noindex")])
     for w in sorted(set(warnings)):
         print("  ! " + w)
 

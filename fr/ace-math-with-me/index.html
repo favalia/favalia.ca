@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+
+<!-- Consent first: Google Analytics 4 (G-HVNQKNVL5X) and Tag Manager (GTM-NFJ4XBCJ) only load after the visitor
+     agrees (assets/js/consent.js shows the banner). Google Consent Mode v2 starts with everything denied. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  analytics_storage: 'denied', personalization_storage: 'denied',
+  functionality_storage: 'granted', security_storage: 'granted'
+});
+gtag('set', 'ads_data_redaction', true);
+(function (w, d) {
+  var GA = 'G-HVNQKNVL5X', GTM = 'GTM-NFJ4XBCJ', KEY = 'favalia-consent', VERSION = 1, MAX_AGE = 365 * 864e5;
+  var loaded = {}, choice = null;
+  function add(src) { var s = d.createElement('script'); s.async = true; s.src = src; d.head.appendChild(s); }
+  function apply(c) {
+    gtag('consent', 'update', {
+      analytics_storage: c.analytics ? 'granted' : 'denied',
+      ad_storage: c.marketing ? 'granted' : 'denied',
+      ad_user_data: c.marketing ? 'granted' : 'denied',
+      ad_personalization: c.marketing ? 'granted' : 'denied'
+    });
+    if (c.analytics && !loaded.ga) { loaded.ga = 1; add('https://www.googletagmanager.com/gtag/js?id=' + GA); gtag('js', new Date()); gtag('config', GA); }
+    if ((c.analytics || c.marketing) && !loaded.gtm) { loaded.gtm = 1; w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + GTM); }
+    w.dataLayer.push({ event: 'favalia_consent', consent_analytics: !!c.analytics, consent_marketing: !!c.marketing });
+  }
+  try { choice = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!choice || choice.v !== VERSION || !(Date.now() - choice.t < MAX_AGE)) choice = null;
+  w.favaliaConsent = {
+    get: function () { return choice; },
+    save: function (analytics, marketing) {
+      choice = { v: VERSION, t: Date.now(), analytics: !!analytics, marketing: !!marketing };
+      try { localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) {}
+      apply(choice);
+      return choice;
+    }
+  };
+  // Game events (App Store clicks, demo plays): sent only once the visitor has said yes to analytics.
+  w.favaliaTrack = function (name, params) {
+    if (choice && choice.analytics) gtag('event', name, params || {});
+  };
+  if (choice) apply(choice);
+})(window, document);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ace Math with Me : maths de la maternelle à la 6e année · Favalia</title>
+<meta name="description" content="App de maths calme, de la maternelle à la 6e année : leçons vidéo, activités, exercices qui s’adaptent, tests sur mesure, cartes éclair et rapport aux parents.">
+<link rel="canonical" href="https://favalia.ca/fr/ace-math-with-me/">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Favalia">
+<meta property="og:locale" content="fr_CA">
+<link rel="alternate" hreflang="en" href="https://favalia.ca/ace-math-with-me/">
+<link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/ace-math-with-me/">
+<link rel="alternate" hreflang="es" href="https://favalia.ca/es/ace-math-with-me/">
+<link rel="alternate" hreflang="x-default" href="https://favalia.ca/ace-math-with-me/">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:title" content="Ace Math with Me : l’app de maths qui commence par le pourquoi.">
+<meta property="og:description" content="App de maths calme, de la maternelle à la 6e année : leçons vidéo, activités, exercices qui s’adaptent, tests sur mesure, cartes éclair et rapport aux parents.">
+<meta property="og:url" content="https://favalia.ca/fr/ace-math-with-me/">
+<meta property="og:image" content="https://favalia.ca/assets/img/og/ace-math-with-me-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ace Math with Me : l’app de maths qui commence par le pourquoi.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Nunito:wght@800;900&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css?v=bd7327a4">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('favalia-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://favalia.ca/fr/ace-math-with-me/#page", "url": "https://favalia.ca/fr/ace-math-with-me/", "name": "Ace Math with Me : maths de la maternelle à la 6e année · Favalia", "description": "App de maths calme, de la maternelle à la 6e année : leçons vidéo, activités, exercices qui s’adaptent, tests sur mesure, cartes éclair et rapport aux parents.", "inLanguage": "fr", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "about": {"@id": "https://favalia.ca/fr/ace-math-with-me/#app"}, "publisher": {"@id": "https://favalia.ca/#org"}}, {"@type": "MobileApplication", "@id": "https://favalia.ca/fr/ace-math-with-me/#app", "name": "Ace Math with Me", "alternateName": "Ace Math with Me: Maths de la maternelle à la 6e année", "description": "App de maths calme, de la maternelle à la 6e année : leçons vidéo, activités, exercices qui s’adaptent, tests sur mesure, cartes éclair et rapport aux parents.", "url": "https://favalia.ca/fr/ace-math-with-me/", "inLanguage": ["en", "fr"], "image": "https://favalia.ca/assets/img/ace-math-with-me/icon.png", "screenshot": ["https://favalia.ca/assets/img/ace-math-with-me/fr/today.webp", "https://favalia.ca/assets/img/ace-math-with-me/fr/start.webp", "https://favalia.ca/assets/img/ace-math-with-me/fr/prac.webp", "https://favalia.ca/assets/img/ace-math-with-me/fr/builder1.webp", "https://favalia.ca/assets/img/ace-math-with-me/fr/result.webp", "https://favalia.ca/assets/img/ace-math-with-me/fr/progress.webp", "https://favalia.ca/assets/img/ace-math-with-me/fr/parents1.webp", "https://favalia.ca/assets/img/ace-math-with-me/fr/grove.webp"], "operatingSystem": "iOS 17 or later, iPadOS 17 or later", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Apprentissage des maths", "contentRating": "4+", "typicalAgeRange": "5-12", "audience": {"@type": "PeopleAudience", "suggestedMinAge": 5, "suggestedMaxAge": 12}, "teaches": ["Compter et numération", "Addition et soustraction", "Multiplication et division", "Fractions, nombres décimaux et pourcentages", "Mesure, temps et argent", "Géométrie", "Statistique et probabilité", "Suites, algèbre et codage"], "featureList": ["Vidéos de leçon avec narration et sous-titres", "Activités à manipuler : cadres à dix cases, blocs, droites numériques, horloges et pièces", "Brouillon et lecture à voix haute", "Exercices qui s’adaptent, avec indices et solutions", "Une aventure du jour d’environ dix minutes", "Révision espacée après 2, 5, 10, 21 et 45 jours", "Cartes éclair", "Tests sur mesure par année, chapitre et leçon", "Page de progrès pour l’enfant et rapport pour les parents", "La Forêt, un jardin qui pousse à chaque leçon"], "isAccessibleForFree": false, "offers": [{"@type": "Offer", "name": "Gratuit : la première leçon de chaque année", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Abonnement mensuel", "price": "9.99", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "9.99", "priceCurrency": "USD", "billingDuration": "P1M"}}, {"@type": "Offer", "name": "Abonnement annuel", "price": "79.99", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "79.99", "priceCurrency": "USD", "billingDuration": "P1Y"}}], "author": {"@id": "https://favalia.ca/#org"}, "publisher": {"@id": "https://favalia.ca/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Favalia", "item": "https://favalia.ca/fr/"}, {"@type": "ListItem", "position": 2, "name": "Ace Math with Me", "item": "https://favalia.ca/fr/ace-math-with-me/"}]}, {"@type": "Organization", "name": "Favalia", "url": "https://favalia.ca/", "logo": "https://favalia.ca/apple-touch-icon.png", "email": "supportwordduel@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Montréal", "addressRegion": "Québec", "addressCountry": "CA"}, "@id": "https://favalia.ca/#org"}, {"@type": "VideoObject", "@id": "https://favalia.ca/fr/ace-math-with-me/#video", "name": "Faire une dizaine : une leçon d’addition de 1re année avec Pip", "description": "Une leçon vidéo complète de l’app Ace Math with Me. Pip montre comment additionner 8 + 5 en faisant une dizaine, avec un cadre à dix cases, trois étapes simples et une question.", "inLanguage": "fr", "thumbnailUrl": "https://favalia.ca/assets/video/ace-math-lesson-fr.webp", "contentUrl": "https://favalia.ca/assets/video/ace-math-lesson-fr.mp4", "uploadDate": "2026-12-26T12:00:00-05:00", "duration": "PT3M33S", "transcript": "Salut, moi, c’est Pip. Salut ! Moi, c’est Pip. Aujourd’hui, je vais te montrer un super truc pour additionner. Ça s’appelle : faire une dizaine ! 8 glands et 5 de plus. Ce matin, j’ai trouvé 8 glands. Puis mon ami Mo l’écureuil m’en a donné 5 de plus. Combien de glands est-ce que j’ai maintenant ? Je pourrais tous les compter, un par un. Un, deux, trois, quatre... Ouf ! C’est long. Il y a une façon plus rapide, et elle commence avec une boîte spéciale. Le cadre à dix cases. Voici un cadre à dix cases. Il a deux rangées de cinq cases. Quand toutes les cases sont pleines, il y en a exactement dix. Dix ! Dix, c’est un nombre ami. Dix et encore trois, ça fait treize. Facile ! Les amis de dix. Deux nombres qui font dix ensemble s’appellent des amis de dix. 8 et 2. 9 et 1. 7 et 3. Vite ! Quel est l’ami de 6 ? Réfléchis... C’est 4 ! 6 et 4 font 10. Résoudre 8 + 5 avec une dizaine. Maintenant, utilisons une dizaine pour résoudre 8 plus 5. D’abord, je mets mes 8 glands dans le cadre à dix cases. Regarde ! Il reste deux cases vides. Les 5 glands de Mo vont dans un deuxième cadre. Le premier cadre a besoin de 2 de plus pour être plein. Alors, je déplace 2 glands. Maintenant, le premier cadre est plein. Ça fait 10 ! Et combien en reste-t-il dans le deuxième cadre ? 3. Donc, 8 plus 5, c’est pareil que 10 plus 3. Et 10 plus 3, ça fait 13 ! J’ai 13 glands. Le truc en trois étapes. Voici le truc en trois étapes. Un : commence par le plus grand nombre. Si tu vois 5 plus 8, inverse-les : 8 plus 5. C’est la même réponse ! Deux : donne-lui ce qu’il lui faut pour faire 10. Trois : ajoute ce qui reste. Un autre ensemble : 9 + 4. Essayons-en un autre, un peu plus vite. 9 plus 4. 9 a besoin de juste 1 de plus pour faire 10. Il en reste 3. Et 10 plus 3, ça fait 13. À ton tour : 7 + 6. À ton tour, maintenant ! Combien font 7 plus 6 ? Un indice : 7 a besoin de 3 pour faire 10. Touche ta réponse. Oui ! Bravo ! 7 et 3 font 10. 6 moins 3, il reste 3. Donc 10 plus 3, ça fait 13. Cherche la dizaine. Rappelle-toi : quand tu additionnes, cherche la dizaine ! Fais une dizaine, puis ajoute ce qui reste. Tu as été super. On se retrouve dans les exercices !", "hasPart": [{"@type": "Clip", "name": "Salut, moi, c’est Pip", "startOffset": 0, "endOffset": 12, "url": "https://favalia.ca/fr/ace-math-with-me/?t=0"}, {"@type": "Clip", "name": "8 glands et 5 de plus", "startOffset": 12, "endOffset": 39, "url": "https://favalia.ca/fr/ace-math-with-me/?t=12"}, {"@type": "Clip", "name": "Le cadre à dix cases", "startOffset": 39, "endOffset": 58, "url": "https://favalia.ca/fr/ace-math-with-me/?t=39"}, {"@type": "Clip", "name": "Les amis de dix", "startOffset": 58, "endOffset": 80, "url": "https://favalia.ca/fr/ace-math-with-me/?t=58"}, {"@type": "Clip", "name": "Résoudre 8 + 5 avec une dizaine", "startOffset": 80, "endOffset": 131, "url": "https://favalia.ca/fr/ace-math-with-me/?t=80"}, {"@type": "Clip", "name": "Le truc en trois étapes", "startOffset": 131, "endOffset": 155, "url": "https://favalia.ca/fr/ace-math-with-me/?t=131"}, {"@type": "Clip", "name": "Un autre ensemble : 9 + 4", "startOffset": 155, "endOffset": 172, "url": "https://favalia.ca/fr/ace-math-with-me/?t=155"}, {"@type": "Clip", "name": "À ton tour : 7 + 6", "startOffset": 172, "endOffset": 198, "url": "https://favalia.ca/fr/ace-math-with-me/?t=172"}, {"@type": "Clip", "name": "Cherche la dizaine", "startOffset": 198, "endOffset": 213, "url": "https://favalia.ca/fr/ace-math-with-me/?t=198"}]}, {"@type": "FAQPage", "@id": "https://favalia.ca/fr/ace-math-with-me/#faq", "mainEntity": [{"@type": "Question", "name": "Lire les paroles de cette vidéo 0:00 Salut, moi, c’est Pip. Salut ! Moi, c’est Pip. Aujourd’hui, je vais te montrer un super truc pour additionner. Ça s’appelle : faire une dizaine ! 0:12 8 glands et 5 de plus. Ce matin, j’ai trouvé 8 glands. Puis mon ami Mo l’écureuil m’en a donné 5 de plus. Combien de glands est-ce que j’ai maintenant ? Je pourrais tous les compter, un par un. Un, deux, trois, quatre... Ouf ! C’est long. Il y a une façon plus rapide, et elle commence avec une boîte spéciale. 0:39 Le cadre à dix cases. Voici un cadre à dix cases. Il a deux rangées de cinq cases. Quand toutes les cases sont pleines, il y en a exactement dix. Dix ! Dix, c’est un nombre ami. Dix et encore trois, ça fait treize. Facile ! 0:58 Les amis de dix. Deux nombres qui font dix ensemble s’appellent des amis de dix. 8 et 2. 9 et 1. 7 et 3. Vite ! Quel est l’ami de 6 ? Réfléchis... C’est 4 ! 6 et 4 font 10. 1:20 Résoudre 8 + 5 avec une dizaine. Maintenant, utilisons une dizaine pour résoudre 8 plus 5. D’abord, je mets mes 8 glands dans le cadre à dix cases. Regarde ! Il reste deux cases vides. Les 5 glands de Mo vont dans un deuxième cadre. Le premier cadre a besoin de 2 de plus pour être plein. Alors, je déplace 2 glands. Maintenant, le premier cadre est plein. Ça fait 10 ! Et combien en reste-t-il dans le deuxième cadre ? 3. Donc, 8 plus 5, c’est pareil que 10 plus 3. Et 10 plus 3, ça fait 13 ! J’ai 13 glands. 2:11 Le truc en trois étapes. Voici le truc en trois étapes. Un : commence par le plus grand nombre. Si tu vois 5 plus 8, inverse-les : 8 plus 5. C’est la même réponse ! Deux : donne-lui ce qu’il lui faut pour faire 10. Trois : ajoute ce qui reste. 2:35 Un autre ensemble : 9 + 4. Essayons-en un autre, un peu plus vite. 9 plus 4. 9 a besoin de juste 1 de plus pour faire 10. Il en reste 3. Et 10 plus 3, ça fait 13. 2:52 À ton tour : 7 + 6. À ton tour, maintenant ! Combien font 7 plus 6 ? Un indice : 7 a besoin de 3 pour faire 10. Touche ta réponse. Oui ! Bravo ! 7 et 3 font 10. 6 moins 3, il reste 3. Donc 10 plus 3, ça fait 13. 3:18 Cherche la dizaine. Rappelle-toi : quand tu additionnes, cherche la dizaine ! Fais une dizaine, puis ajoute ce qui reste. Tu as été super. On se retrouve dans les exercices ! Vers la fin, Pip pose une question et attend la réponse. Une bonne réponse est applaudie, une erreur est expliquée avec douceur, et votre enfant peut revenir en arrière ou regarder encore quand il veut. Toutes les leçons de 1re année ont leur vidéo en français. En anglais, toutes celles de la 1re à la 3e année en ont une. En quoi ça aide Voir un exemple résolu du début à la fin laisse à votre enfant l’esprit libre pour l’idée. Ceux qui lisent lentement peuvent regarder et écouter. Ensuite, votre enfant le fait, de ses propres mains Activités à manipuler Après la vidéo, votre enfant fait la même chose à l’écran : il remplit un cadre à dix cases, enlève des blocs, saute sur une droite numérique, règle une horloge, paie avec des pièces, équilibre une balance, colorie une fraction. Les images s’effacent à mesure que le niveau monte, jusqu’à ce que les nombres suffisent. En quoi ça aide Déplacer de vraies quantités montre ce que veut dire un signe comme + ou ÷. La règle a du sens avant d’être apprise par cœur. Brouillon et lecture à voix haute Un papier quadrillé s’ouvre à côté de la question pour calculer au doigt ou à l’Apple Pencil. Une touche sur le haut-parleur lit la question à voix haute. Une ampoule donne un indice. L’app fonctionne aussi avec VoiceOver et en mode sombre. En quoi ça aide Écrire garde un long calcul sous les yeux, et écouter enlève l’obstacle de la lecture pour les enfants qui apprennent encore à lire. Des exercices qui s’adaptent à votre enfant Chaque habileté a cinq niveaux et crée de nouveaux nombres à chaque fois : impossible d’apprendre les réponses par cœur. Trois réussites de suite du premier coup font monter votre enfant. Deux erreurs le font redescendre d’un niveau. Le but est de rester autour de 75 à 85 % de bonnes réponses : assez de réussite pour être fier, assez de défi pour apprendre. Avec de l’aide Images et indices dès le départ Juste bien Le niveau suit votre enfant Défi Nombres plus difficiles et problèmes écrits En quoi ça aide Après une erreur, il y a un indice, un deuxième essai, puis la solution étape par étape. Votre enfant apprend de son erreur pendant qu’elle est encore fraîche. L’aventure du jour Un grand bouton lance 8 à 12 questions choisies pour votre enfant, avec du nouveau et du déjà vu. Cela prend environ dix minutes. Un défi de la semaine mélange 15 questions sur tout ce qui a été appris. En quoi ça aide Rien à choisir, rien à négocier. Les questions variées apprennent aussi à trouver soi-même la bonne méthode. 25102145jours entre les révisions La révision au bon moment Une leçon terminée revient après 2, 5, 10, 21 et 45 jours, juste assez pour devoir réfléchir un peu. Dans l’app, les plantes demandent de l’eau quand une révision est prête. Une habileté n’est maîtrisée que si votre enfant la réussit deux jours différents. En quoi ça aide De courtes révisions étalées sur des semaines gardent les maths du mois dernier prêtes pour le chapitre suivant. Cartes éclair Dix cartes à la fois : regarder, réfléchir, retourner. Votre enfant dit « Je savais » ou « Pas encore », et les cartes « Pas encore » reviennent un peu plus tard. Chaque paquet a ses propres exercices. En quoi ça aide C’est en cherchant la réponse dans sa mémoire qu’on devient rapide, et des calculs rapides libèrent l’esprit pour les problèmes plus difficiles. Des tests de maths sur mesure, prêts en quelques secondes Vous ou votre enfant choisissez exactement ce qu’il y a dedans. Pas de minuterie, et les réponses arrivent à la fin. 1. Choisir les sujets N’importe quelle année, des chapitres entiers ou de simples leçons, mélangés comme vous voulez. 2. Régler la longueur et le niveau 5, 10, 15 ou 20 questions, au niveau de votre enfant ou en facile, standard ou défi. 3. Apprendre du résultat Une note pour chaque leçon, chaque question avec sa solution, et un bouton Pratiquer à côté de ce qui a été manqué. Trois tests sont aussi prêts d’avance : un chapitre, toute l’année, ou les leçons que votre enfant trouve difficiles. Les anciens résultats restent dans une liste, et un test peut être refait avec de nouvelles questions. En quoi ça aide Votre enfant découvre ce qu’il ne sait pas encore pendant qu’il est encore temps de s’exercer, avant un test à l’école ou au début d’une nouvelle année. Des progrès que votre enfant voit, et un rapport pour vous Pour votre enfant Leçons maîtrisées, étoiles, jours de la semaine et une barre pour chaque sujet. « Mes superpouvoirs » montre ce qui est réussi. « Pratiquons encore » montre la suite, à une touche. Pour les parents Jours, minutes, questions et réussites du premier coup, résultats par sujet, graphiques par semaine et derniers tests. C’est aussi là que vous réglez l’année scolaire, le programme, la langue, une limite de temps par jour, une pause étirement et un objectif de la semaine. En quoi ça aide Une minute suffit pour voir où votre enfant a besoin d’un coup de main. Vous pouvez aussi féliciter pour quelque chose de vrai : les jours où il est revenu, la leçon enfin comprise. La Forêt : une raison de revenir demain Chaque leçon fait pousser une plante. Les étoiles ouvrent cinq mondes, d’un pré ensoleillé à un ciel de nuit. Les glands gagnés en apprenant servent à choisir des décorations à placer et des accessoires pour Pip, toujours à prix fixe. Chaque enfant choisit son personnage, et plusieurs enfants peuvent partager un appareil, chacun avec ses leçons. En quoi ça aide Le jardin rend l’effort visible. Il donne aux enfants quelque chose à eux dont prendre soin, et il ne pousse que lorsqu’ils apprennent. Ce que nous avons laissé de côté, exprès Pas de publicité ni de clavardage Pas de minuterie, même dans les tests Pas de série à perdre : une journée manquée ne coûte rien Pas de classement : votre enfant n’est pas comparé aux autres Pas de boîtes surprises ni de récompenses au hasard Pas de suivi : les progrès restent sur l’appareil Quels sujets de maths voit-on chaque année ? Le nombre de leçons dépend du programme scolaire, car chacun enseigne certains sujets à une année différente. Sujets, nombre de leçons et vidéos dans Ace Math with Me, par année scolaire AnnéeSujets principauxLeçonsVidéos des leçons Maternelle5–6 ansCompter jusqu’à 10, les nombres jusqu’à 100, plus ou moins, les formes, additionner et enlever jusqu’à 10, les amis des nombres, mesurer, trier, les suites27Pas encore 1re année6–7 ansStratégies d’addition et de soustraction, problèmes écrits, le signe égal, dizaines et unités, longueur et heure, statistique, formes, parties égales, argent, codage35 à 41Français, anglais 2e année7–8 ansFaits jusqu’à 20, numération, additionner et soustraire jusqu’à 100 et au-delà, problèmes écrits, groupes égaux, longueurs, heure et argent, diagrammes, fractions45 à 61Français 3e année8–9 ansTables de multiplication, division, arrondissement, fractions, temps, masse et capacité, diagrammes, aire et périmètre, figures, argent46 à 56Français 4e année9–10 ansGrands nombres, multiplication et division à plusieurs chiffres, diviseurs et multiples, fractions équivalentes, opérations sur les fractions, nombres décimaux, angles, équations47 à 52Pas encore 5e année10–11 ansExpressions, opérations sur les décimaux, additionner et multiplier des fractions, volume, mesure et statistique, plan cartésien, aire, argent31 à 46Pas encore 6e année11–12 ansRapports et taux, pourcentages, diviser des fractions, nombres entiers, expressions et équations, aire totale et volume, statistique, probabilité35 à 45Pas encore De la 1re à la 6e année, chacune des 155 normes de maths du Common Core et chacun des 273 contenus d’apprentissage du programme de l’Ontario de 2020 est enseigné par au moins une leçon. C’est notre propre vérification, faite en décembre 2026. Aucun centre de services scolaire ni gouvernement n’a évalué ou approuvé l’app. Que dit la recherche ? Les études ci-dessous portent sur les méthodes d’enseignement utilisées dans l’app. Ace Math with Me n’a pas été testée dans une étude. Méthodes d’enseignement de l’app et recherches qui les appuient Dans l’appCe que les études ont trouvéSource Un exemple résolu d’abord, dans la vidéo et la leçonLes exemples résolus ont eu un effet positif moyen sur les résultats en maths (g = 0,48) dans 55 études.Barbieri et coll., 2023 Des jetons et des blocs avant les symbolesEnseigner avec des objets à déplacer a eu des bienfaits petits à moyens par rapport aux symboles seuls, dans 55 études auprès de 7 237 élèves.Carbonneau et coll., 2013 Des révisions après 2, 5, 10, 21 et 45 joursUne synthèse de 317 expériences sur la pratique espacée montre que le meilleur écart entre les séances s’allonge quand on veut retenir plus longtemps.Cepeda et coll., 2006 Des cartes éclair et des tests qui demandent la réponse de mémoireLes étudiants qui se testaient sur un texte s’en souvenaient nettement mieux, lors de tests plus tardifs, que ceux qui le relisaient.Roediger et Karpicke, 2006 Des questions variées dans l’aventure du jour et le défi de la semaineAprès trois mois, 126 élèves de 7e année ayant fait des problèmes variés ont mieux réussi qu’avec un seul type à la fois, un jour et 30 jours plus tard.Rohrer et coll., 2015 Des félicitations pour l’effort, pas pour être « intelligent »Dans six études, des élèves de 5e année félicités pour leur intelligence persévéraient moins après un échec que ceux félicités pour leurs efforts.Mueller et Dweck, 1998 Combien ça coûte ? Le téléchargement est gratuit, et la première leçon de chaque année aussi. Un abonnement ouvre tout le reste. Essayer Gratuit La première leçon de chaque année, avec ses activités et ses exercices Un an 79,99 $ US Environ 6,67 $ US par mois : 33 % de moins qu’en payant chaque mois Un mois 9,99 $ US Toutes les leçons de toutes les années, mois par mois Un seul abonnement couvre tous les enfants sur l’appareil. Il se renouvelle jusqu’à ce que vous l’annuliez, ce que vous pouvez faire à tout moment dans les réglages de votre compte Apple. L’App Store affiche le prix dans votre devise avant l’achat. Les questions des parents Pour quel âge et quelles années est Ace Math with Me ?", "acceptedAnswer": {"@type": "Answer", "text": "L’app va de la maternelle à la 6e année, soit de 5 à 12 ans environ. Vous choisissez l’année, et vous pouvez en changer à tout moment, par exemple pour rattraper l’an dernier ou prendre de l’avance."}}, {"@type": "Question", "name": "Suit-elle le programme de l’école ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Vous choisissez un programme et les leçons le suivent : le Programme de formation de l’école québécoise, en français ou en anglais, le programme-cadre de mathématiques de l’Ontario (2020) pour le reste du Canada, ou le Common Core aux États-Unis. Cette correspondance est notre propre travail et n’a été certifiée par aucun organisme scolaire."}}, {"@type": "Question", "name": "Est-ce que chaque leçon a une vidéo ?", "acceptedAnswer": {"@type": "Answer", "text": "En français, toutes les leçons de 1re année ont une vidéo. En anglais, toutes celles de 1re, 2e et 3e année en ont une. Les autres années ont des leçons, des activités et des exercices, mais pas encore de vidéos."}}, {"@type": "Question", "name": "Puis-je créer un test pour mon enfant ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Choisissez une année, cochez des chapitres ou de simples leçons, prenez 5, 10, 15 ou 20 questions et une difficulté, puis commencez. Il n’y a pas de minuterie. À la fin, vous voyez une note pour chaque leçon et la solution de chaque question."}}, {"@type": "Question", "name": "Combien de temps par jour un enfant devrait-il y passer ?", "acceptedAnswer": {"@type": "Answer", "text": "L’aventure du jour prend environ dix minutes. Les parents peuvent fixer une limite de 15 à 60 minutes par jour et une pause étirement, et l’app ne punit pas une journée manquée."}}, {"@type": "Question", "name": "Les frères et sœurs peuvent-ils la partager ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Plusieurs enfants peuvent utiliser le même appareil, chacun avec son personnage, son année, ses leçons et ses progrès. Un seul abonnement les couvre tous sur cet appareil."}}, {"@type": "Question", "name": "Est-elle sécuritaire pour les enfants ?", "acceptedAnswer": {"@type": "Answer", "text": "Il n’y a ni publicité, ni clavardage, ni outil d’analyse dans l’app. Les progrès sont enregistrés sur l’appareil, et la connexion avec Apple est facultative. L’espace des parents et la page d’abonnement sont protégés par une question pour adultes."}}, {"@type": "Question", "name": "Fonctionne-t-elle sans Internet ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les leçons, les vidéos et les exercices font partie de l’app : ils fonctionnent en voiture ou en avion. Il faut une connexion pour télécharger l’app et pour s’abonner."}}, {"@type": "Question", "name": "Existe-t-elle sur Android ou dans un navigateur ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, elle est faite pour iPad et iPhone avec iOS 17 ou plus récent. Vous pouvez essayer une page de leçon dans votre navigateur, en haut de cette page."}}, {"@type": "Question", "name": "Quand pourrai-je la télécharger ?", "acceptedAnswer": {"@type": "Answer", "text": "Ace Math with Me arrive bientôt sur l’App Store. Écrivez-nous à supportwordduel@gmail.com et nous vous préviendrons le jour de sa sortie."}}]}]}</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Menu principal">
+    <a class="brand" href="../../fr/" aria-label="Accueil Favalia"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span></a>
+    <ul class="nav-links">
+      <li><a href="../../fr/word-duel/"><img src="../../assets/img/word-duel/icon.webp" alt="" width="22" height="22">Word Duel</a></li>
+      <li><a href="../../fr/inki-run/"><img src="../../assets/img/inki-run/icon.webp" alt="" width="22" height="22">Inki Run</a></li>
+      <li><a href="../../fr/inki-ace/"><img src="../../assets/img/inki-ace/icon.webp" alt="" width="22" height="22">Inki Ace</a></li>
+      <li><a href="../../fr/borij/"><img src="../../assets/img/borij/icon.webp" alt="" width="22" height="22">Borij</a></li>
+      <li><a href="../../fr/ace-math-with-me/" aria-current="page"><img src="../../assets/img/ace-math-with-me/icon.webp" alt="" width="22" height="22">Ace Math</a></li>
+      <li><a href="../../fr/support/">Soutien</a></li>
+    </ul>
+    <div class="nav-tools">
+      <div class="lang-nav" role="group" aria-label="Langue">
+        <a href="../../ace-math-with-me/" hreflang="en" lang="en" title="English" data-lang-switch="en">EN</a>
+        <a href="./" hreflang="fr" lang="fr" title="Français" data-lang-switch="fr" aria-current="true">FR</a>
+        <a href="../../es/ace-math-with-me/" hreflang="es" lang="es" title="Español" data-lang-switch="es">ES</a>
+      </div>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Changer de thème"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6z"/><path d="M16.5 3.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z" fill="currentColor" stroke-width="1"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="site-menu" hidden>
+  <a href="../../fr/word-duel/"><img src="../../assets/img/word-duel/icon.webp" alt="" width="44" height="44"><span>Word Duel<small>Jeu de mots · Sur l'App Store</small></span></a>
+  <a href="../../fr/inki-run/"><img src="../../assets/img/inki-run/icon.webp" alt="" width="44" height="44"><span>Inki Run<small>Course à dessiner · Sur l'App Store</small></span></a>
+  <a href="../../fr/inki-ace/"><img src="../../assets/img/inki-ace/icon.webp" alt="" width="44" height="44"><span>Inki Ace<small>Combat aérien · Sur l'App Store</small></span></a>
+  <a href="../../fr/borij/"><img src="../../assets/img/borij/icon.webp" alt="" width="44" height="44"><span>Borij<small>Dessine et cours · Sur l'App Store</small></span></a>
+  <a href="../../fr/ace-math-with-me/"><img src="../../assets/img/ace-math-with-me/icon.webp" alt="" width="44" height="44"><span>Ace Math with Me<small>Maths, maternelle à 6e année · Bientôt disponible</small></span></a>
+  <a href="../../fr/support/"><span>Soutien<small>Aide, confidentialité et contact</small></span></a>
+  <div class="mm-lang" role="group" aria-label="Langue">
+    <a href="../../ace-math-with-me/" hreflang="en" lang="en" data-lang-switch="en">English</a>
+    <a href="./" hreflang="fr" lang="fr" data-lang-switch="fr" aria-current="true">Français</a>
+    <a href="../../es/ace-math-with-me/" hreflang="es" lang="es" data-lang-switch="es">Español</a>
+  </div>
+  <p class="mm-foot">Jeux pour iPhone et iPad · <a href="mailto:supportwordduel@gmail.com" style="all:unset;cursor:pointer;text-decoration:underline">supportwordduel@gmail.com</a></p>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="am-i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8.5 5.6v12.8L18.6 12z"/></symbol>
+  <symbol id="am-i-blocks" viewBox="0 0 24 24"><rect x="4" y="12.5" width="7" height="7" rx="1.4"/><rect x="13" y="12.5" width="7" height="7" rx="1.4"/><rect x="8.5" y="3.5" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="am-i-pencil" viewBox="0 0 24 24"><path d="M4.5 19.5l1-4.2L15.8 5a2.2 2.2 0 0 1 3.2 3.2L8.7 18.5zM13.8 7l3.2 3.2"/></symbol>
+  <symbol id="am-i-steps" viewBox="0 0 24 24"><path d="M4 19h4.5v-4.5H13V10h4.5V5.500H21"/></symbol>
+  <symbol id="am-i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.7 5.700l1.4 1.400M16.9 16.900l1.4 1.400M18.3 5.700l-1.4 1.400M7.1 16.900l-1.4 1.4"/></symbol>
+  <symbol id="am-i-drop" viewBox="0 0 24 24"><path d="M12 3.500c3.6 4.3 6 7.2 6 10.200a6 6 0 0 1-12 0c0-3 2.4-5.9 6-10.200z"/></symbol>
+  <symbol id="am-i-cards" viewBox="0 0 24 24"><rect x="8" y="7.5" width="12" height="12" rx="2.2"/><path d="M16 4.500H6.200A2.2 2.2 0 0 0 4 6.700V16"/></symbol>
+  <symbol id="am-i-check" viewBox="0 0 24 24"><path d="M4 6.500l1.6 1.600L8.5 5M4 13l1.6 1.6 2.9-3.100M4 19.500l1.6 1.6 2.9-3.100M12.5 6.700H20M12.5 13.200H20M12.5 19.700H20"/></symbol>
+  <symbol id="am-i-chart" viewBox="0 0 24 24"><path d="M5 19.500v-6M12 19.500v-10M19 19.500V5"/></symbol>
+  <symbol id="am-i-tree" viewBox="0 0 24 24"><path d="M12 20.500V11M12 15.500l3-2.5"/><path d="M12 3.500a6 6 0 0 1 4.7 9.7 5 5 0 0 1-2.2.8h-5a5 5 0 0 1-2.2-.8A6 6 0 0 1 12 3.500z"/></symbol>
+  <symbol id="am-g0" viewBox="0 0 48 52"><ellipse cx="24" cy="47" rx="17" ry="4" fill="#a87a4d"/><path d="M24 34c5 0 8 3.5 8 7.500S28.5 48 24 48s-8-2.5-8-6.5 3-7.5 8-7.500z" fill="#8a5a33"/><path d="M24 35c0-4 1-7 4-9" stroke="#2fa866" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="am-g1" viewBox="0 0 48 52"><ellipse cx="24" cy="47" rx="17" ry="4" fill="#a87a4d"/><path d="M24 46V33" stroke="#1c7a4c" stroke-width="2.6" stroke-linecap="round"/><path d="M24 34c-6 1-9-2-9-7 6-1 9 2 9 7zM24 34c6 1 9-2 9-7-6-1-9 2-9 7z" fill="#4fc27c"/></symbol>
+  <symbol id="am-g2" viewBox="0 0 48 52"><ellipse cx="24" cy="47" rx="17" ry="4" fill="#a87a4d"/><path d="M24 46V24" stroke="#1c7a4c" stroke-width="2.6" stroke-linecap="round"/><path d="M24 26c-7 1-11-3-11-9 7-1 11 3 11 9zM24 26c7 1 11-3 11-9-7-1-11 3-11 9z" fill="#4fc27c"/><path d="M24 38c-4 .6-6.5-1.4-6.5-5 4-.6 6.5 1.4 6.5 5z" fill="#2fa866"/></symbol>
+  <symbol id="am-g3" viewBox="0 0 48 52"><ellipse cx="24" cy="47" rx="17" ry="4" fill="#a87a4d"/><path d="M24 46V16" stroke="#1c7a4c" stroke-width="2.8" stroke-linecap="round"/><path d="M24 18c-7 1-11-3-11-9 7-1 11 3 11 9zM24 18c7 1 11-3 11-9-7-1-11 3-11 9z" fill="#4fc27c"/><path d="M24 30c-7 1-10-2-10-7 6-1 10 2 10 7zM24 34c7 1 10-2 10-7-6-1-10 2-10 7z" fill="#2fa866"/></symbol>
+  <symbol id="am-g4" viewBox="0 0 48 52"><ellipse cx="24" cy="47" rx="17" ry="4" fill="#a87a4d"/><path d="M24 47V26" stroke="#8a5a33" stroke-width="3.6" stroke-linecap="round"/><circle cx="24" cy="18" r="11" fill="#2fa866"/><circle cx="20.5" cy="14.5" r="5.5" fill="#4fc27c"/></symbol>
+  <symbol id="am-g5" viewBox="0 0 48 52"><ellipse cx="24" cy="47" rx="17" ry="4" fill="#a87a4d"/><path d="M24 47V26M24 34l6-5" stroke="#8a5a33" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="20" r="9.5" fill="#23935a"/><circle cx="32" cy="20" r="9.5" fill="#23935a"/><circle cx="24" cy="14" r="11" fill="#2fa866"/><circle cx="20.5" cy="10.5" r="5" fill="#4fc27c"/></symbol>
+  <symbol id="am-g6" viewBox="0 0 48 52"><ellipse cx="24" cy="47" rx="17" ry="4" fill="#a87a4d"/><path d="M24 47V24M24 35l7-6M24 38l-7-6" stroke="#8a5a33" stroke-width="4.4" stroke-linecap="round"/><circle cx="13" cy="21" r="10" fill="#23935a"/><circle cx="35" cy="21" r="10" fill="#23935a"/><circle cx="24" cy="13" r="12" fill="#2fa866"/><circle cx="20" cy="9" r="5.5" fill="#4fc27c"/><g fill="#ffc52e"><circle cx="13" cy="22" r="2.4"/><circle cx="26" cy="16" r="2.4"/><circle cx="35" cy="23" r="2.4"/><circle cx="31" cy="9" r="2"/></g></symbol>
+</svg>
+
+<main id="main" class="am">
+
+  <section class="g-hero am-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../">Favalia</a><span aria-hidden="true">/</span><span aria-current="page">Ace Math with Me</span></nav>
+      <div class="am-hero-grid">
+        <div>
+          <h1 class="am-h1"><img src="../../assets/img/ace-math-with-me/icon.webp" alt="" width="84" height="84"><span>Ace Math with Me</span> <small>L’app de maths de la maternelle à la 6e année, pour iPad et iPhone</small></h1>
+          <p class="am-pitch">Votre enfant voit pourquoi un truc fonctionne, l’essaie de ses propres mains, puis s’exerce à son niveau. Vous voyez ce qui va bien et ce qu’il faut revoir.</p>
+          <div class="g-ctas">
+            <a class="btn" href="#watch">Voir une vraie leçon</a>
+            <a class="btn btn--ghost" href="#inside">Voir ce qu’elle contient</a>
+          </div>
+          <span class="soon">Bientôt sur l'App Store</span>
+        </div>
+
+        <div class="am-demo" data-am-demo data-img="../../assets/img/ace-math-with-me/" role="group" aria-label="Essayer une page de leçon">
+          <div class="am-say"><img src="../../assets/img/ace-math-with-me/pip-happy.webp" alt="Pip, la petite pousse verte qui enseigne les leçons" width="96" height="89" data-pip><p data-say aria-live="polite">Voici 8 et 5. Touche les jetons orange pour remplir la première boîte !</p></div>
+          <div class="am-frames"><div class="am-frame" data-frame="a" aria-hidden="true"><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i><span class="am-dot am-dot--b"></span></i><i></i><i></i></div><div class="am-frame" data-frame="b" aria-hidden="true"><i><span class="am-dot am-dot--o"></span></i><i><span class="am-dot am-dot--o"></span></i><i><span class="am-dot am-dot--o"></span></i><i><span class="am-dot am-dot--o"></span></i><i><span class="am-dot am-dot--o"></span></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <p class="am-eq" data-eq>8 + 5</p>
+          <div class="am-choices" data-choices></div>
+          <p class="am-demo-foot">Une page de la leçon « Faire une dizaine » de 1re année. Essayez-la ici.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="am-what">
+    <div class="wrap am-what">
+      <div>
+        <h2 class="h2" id="am-what">Qu’est-ce que Ace Math with Me ?</h2>
+        <p class="lede">Ace Math with Me est une app pour apprendre les maths, de la maternelle à la 6e année, soit de 5 à 12 ans environ. Elle enseigne 357 habiletés en 80 chapitres avec de courtes leçons, des vidéos, des activités à manipuler et des exercices qui s’ajustent à chaque enfant.</p>
+        <p>Les leçons suivent le programme que votre enfant a déjà à l’école : le programme québécois (PFEQ), en français ou en anglais, celui de l’Ontario pour le reste du Canada, ou le Common Core aux États-Unis. L’app est créée par Favalia, un petit studio indépendant de Montréal.</p>
+        <p class="am-date">Dernière mise à jour : <time datetime="2026-12-26">26 décembre 2026</time></p>
+      </div>
+      <dl class="am-facts">
+        <div><dt>Pour</dt><dd>De la maternelle à la 6e année, de 5 à 12 ans environ</dd></div>
+        <div><dt>Appareils</dt><dd>iPad et iPhone avec iOS 17 ou plus récent</dd></div>
+        <div><dt>Langues</dt><dd>Français et anglais</dd></div>
+        <div><dt>Programmes scolaires</dt><dd>Québec, Ontario, Common Core</dd></div>
+        <div><dt>Vidéos des leçons</dt><dd>Toute la 1re année en français ; de la 1re à la 3e année en anglais</dd></div>
+        <div><dt>Durée</dt><dd>Environ 10 minutes par jour</dd></div>
+        <div><dt>Prix</dt><dd>Première leçon de chaque année gratuite, puis 9,99 $ US par mois ou 79,99 $ US par an</dd></div>
+        <div><dt>Publicité</dt><dd>Aucune</dd></div>
+        <div><dt>App Store</dt><dd>Bientôt disponible</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section am-mint" id="inside" aria-labelledby="am-inside">
+    <div class="wrap">
+      <div class="am-head">
+        <h2 class="h2" id="am-inside">Que contient l’app ?</h2>
+        <p class="lede">Dix parties qui travaillent ensemble. Huit aident votre enfant à apprendre, et deux l’aident à continuer.</p>
+      </div>
+      <ol class="am-ten" data-reveal>
+        <li><a href="#videos"><span class="am-dot am-dot--b" style="--i:0"><svg><use href="#am-i-play"/></svg></span><b>Vidéos des leçons</b><small>Pip explique une idée à la fois</small></a></li>
+        <li><a href="#activities"><span class="am-dot am-dot--b" style="--i:1"><svg><use href="#am-i-blocks"/></svg></span><b>Activités à manipuler</b><small>Déplacer, construire, voir</small></a></li>
+        <li><a href="#scratchpad"><span class="am-dot am-dot--b" style="--i:2"><svg><use href="#am-i-pencil"/></svg></span><b>Brouillon et lecture à voix haute</b><small>De l’aide toujours à portée</small></a></li>
+        <li><a href="#practice"><span class="am-dot am-dot--b" style="--i:3"><svg><use href="#am-i-steps"/></svg></span><b>Exercices qui s’adaptent</b><small>Ni trop faciles, ni trop difficiles</small></a></li>
+        <li><a href="#daily"><span class="am-dot am-dot--b" style="--i:4"><svg><use href="#am-i-sun"/></svg></span><b>L’aventure du jour</b><small>Environ dix minutes</small></a></li>
+        <li><a href="#review"><span class="am-dot am-dot--b" style="--i:5"><svg><use href="#am-i-drop"/></svg></span><b>Révision</b><small>Avant que ça s’oublie</small></a></li>
+        <li><a href="#flash-cards"><span class="am-dot am-dot--b" style="--i:6"><svg><use href="#am-i-cards"/></svg></span><b>Cartes éclair</b><small>Des faits qui restent</small></a></li>
+        <li><a href="#tests"><span class="am-dot am-dot--b" style="--i:7"><svg><use href="#am-i-check"/></svg></span><b>Tests sur mesure</b><small>Vous choisissez le contenu</small></a></li>
+        <li><a href="#progress"><span class="am-dot am-dot--o" style="--i:8"><svg><use href="#am-i-chart"/></svg></span><b>Rapports de progrès</b><small>Pour votre enfant et pour vous</small></a></li>
+        <li><a href="#grove"><span class="am-dot am-dot--o" style="--i:9"><svg><use href="#am-i-tree"/></svg></span><b>La Forêt</b><small>Un jardin qui pousse avec les maths</small></a></li>
+      </ol>
+      <p class="am-sum" aria-hidden="true"><b class="b">8</b> + <b class="o">2</b> = <b class="g">10</b></p>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-helps" aria-labelledby="am-helps">
+    <div class="wrap">
+      <div class="am-head">
+        <h2 class="h2" id="am-helps">Comment l’app aide-t-elle mon enfant ?</h2>
+        <p class="lede">Trouvez la phrase qui ressemble à la maison.</p>
+      </div>
+      <dl class="am-needs">
+        <div><dt>« Mon enfant bloque et abandonne. »</dt><dd>D’abord un indice, puis un deuxième essai, puis la solution complète, étape par étape. Une erreur n’est jamais la fin du chemin. <a href="#practice">Exercices qui s’adaptent</a></dd></div>
+        <div><dt>« Il oublie ce qu’il a appris le mois dernier. »</dt><dd>Les leçons terminées reviennent pour une courte révision après 2, 5, 10, 21 et 45 jours. <a href="#review">Révision</a></dd></div>
+        <div><dt>« Elle suit les étapes, mais ne sait pas dire pourquoi. »</dt><dd>Les enfants déplacent d’abord des jetons, des blocs et des morceaux de fraction. Les nombres et les signes viennent ensuite. <a href="#activities">Activités à manipuler</a></dd></div>
+        <div><dt>« Les exercices sont trop faciles, ou bien trop durs. »</dt><dd>Les questions deviennent plus difficiles après trois réussites de suite du premier coup, et plus faciles après deux erreurs. <a href="#practice">Exercices qui s’adaptent</a></dd></div>
+        <div><dt>« Il y a un test vendredi. »</dt><dd>Choisissez les chapitres, le nombre de questions et la difficulté, et faites un test d’entraînement ce soir. <a href="#tests">Tests sur mesure</a></dd></div>
+        <div><dt>« Mon enfant ne lit pas encore bien. »</dt><dd>Une touche sur le haut-parleur lit la question à voix haute, et les vidéos ont la voix d’un narrateur. <a href="#scratchpad">Lecture à voix haute</a></dd></div>
+        <div><dt>« Il décroche après cinq minutes. »</dt><dd>Les leçons sont courtes, le travail du jour prend environ dix minutes, et chaque leçon fait pousser une plante dans la Forêt. <a href="#grove">La Forêt</a></dd></div>
+        <div><dt>« Je ne sais pas vraiment où il en est. »</dt><dd>Le rapport montre les jours, les minutes, les réussites du premier coup et les sujets à travailler. <a href="#progress">Rapports de progrès</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section am-sky" id="videos" aria-labelledby="am-videos">
+    <div class="wrap">
+      <div class="am-head">
+        <h2 class="h2" id="am-videos">Des vidéos de maths qui enseignent une idée à la fois</h2>
+        <p class="lede">Pip, une petite pousse joyeuse, enseigne chaque leçon dans un dessin animé d’environ deux à trois minutes. Les images bougent avec les mots : des glands remplissent un cadre à dix cases, une horloge tourne, une forme se partage en parties égales.</p>
+      </div>
+      <div class="am-film" id="watch">
+        <figure>
+          <video data-am-video controls playsinline preload="none" width="960" height="720" poster="../../assets/video/ace-math-lesson-fr.webp" aria-label="Vidéo de leçon : Faire une dizaine, 1re année">
+            <source src="../../assets/video/ace-math-lesson-fr.mp4" type="video/mp4">
+            <track kind="captions" srclang="fr" label="Français" src="../../assets/video/ace-math-lesson-fr.vtt">
+          </video>
+          <figcaption>Une leçon complète de l’app : « Faire une dizaine », addition de 1re année (3:33).</figcaption>
+        </figure>
+        <div>
+          <h3>Dans cette leçon</h3>
+          <ol class="am-chapters">
+          <li><a href="?t=0#watch" data-seek="0"><span>0:00</span><b>Salut, moi, c’est Pip</b></a></li>
+          <li><a href="?t=12#watch" data-seek="12"><span>0:12</span><b>8 glands et 5 de plus</b></a></li>
+          <li><a href="?t=39#watch" data-seek="39"><span>0:39</span><b>Le cadre à dix cases</b></a></li>
+          <li><a href="?t=58#watch" data-seek="58"><span>0:58</span><b>Les amis de dix</b></a></li>
+          <li><a href="?t=80#watch" data-seek="80"><span>1:20</span><b>Résoudre 8 + 5 avec une dizaine</b></a></li>
+          <li><a href="?t=131#watch" data-seek="131"><span>2:11</span><b>Le truc en trois étapes</b></a></li>
+          <li><a href="?t=155#watch" data-seek="155"><span>2:35</span><b>Un autre ensemble : 9 + 4</b></a></li>
+          <li><a href="?t=172#watch" data-seek="172"><span>2:52</span><b>À ton tour : 7 + 6</b></a></li>
+          <li><a href="?t=198#watch" data-seek="198"><span>3:18</span><b>Cherche la dizaine</b></a></li>
+          </ol>
+        </div>
+      </div>
+      <details class="am-script">
+        <summary>Lire les paroles de cette vidéo</summary>
+        <div data-transcript>
+            <p><b>0:00 Salut, moi, c’est Pip.</b> Salut ! Moi, c’est Pip. Aujourd’hui, je vais te montrer un super truc pour additionner. Ça s’appelle : faire une dizaine !</p>
+            <p><b>0:12 8 glands et 5 de plus.</b> Ce matin, j’ai trouvé 8 glands. Puis mon ami Mo l’écureuil m’en a donné 5 de plus. Combien de glands est-ce que j’ai maintenant ? Je pourrais tous les compter, un par un. Un, deux, trois, quatre... Ouf ! C’est long. Il y a une façon plus rapide, et elle commence avec une boîte spéciale.</p>
+            <p><b>0:39 Le cadre à dix cases.</b> Voici un cadre à dix cases. Il a deux rangées de cinq cases. Quand toutes les cases sont pleines, il y en a exactement dix. Dix ! Dix, c’est un nombre ami. Dix et encore trois, ça fait treize. Facile !</p>
+            <p><b>0:58 Les amis de dix.</b> Deux nombres qui font dix ensemble s’appellent des amis de dix. 8 et 2. 9 et 1. 7 et 3. Vite ! Quel est l’ami de 6 ? Réfléchis... C’est 4 ! 6 et 4 font 10.</p>
+            <p><b>1:20 Résoudre 8 + 5 avec une dizaine.</b> Maintenant, utilisons une dizaine pour résoudre 8 plus 5. D’abord, je mets mes 8 glands dans le cadre à dix cases. Regarde ! Il reste deux cases vides. Les 5 glands de Mo vont dans un deuxième cadre. Le premier cadre a besoin de 2 de plus pour être plein. Alors, je déplace 2 glands. Maintenant, le premier cadre est plein. Ça fait 10 ! Et combien en reste-t-il dans le deuxième cadre ? 3. Donc, 8 plus 5, c’est pareil que 10 plus 3. Et 10 plus 3, ça fait 13 ! J’ai 13 glands.</p>
+            <p><b>2:11 Le truc en trois étapes.</b> Voici le truc en trois étapes. Un : commence par le plus grand nombre. Si tu vois 5 plus 8, inverse-les : 8 plus 5. C’est la même réponse ! Deux : donne-lui ce qu’il lui faut pour faire 10. Trois : ajoute ce qui reste.</p>
+            <p><b>2:35 Un autre ensemble : 9 + 4.</b> Essayons-en un autre, un peu plus vite. 9 plus 4. 9 a besoin de juste 1 de plus pour faire 10. Il en reste 3. Et 10 plus 3, ça fait 13.</p>
+            <p><b>2:52 À ton tour : 7 + 6.</b> À ton tour, maintenant ! Combien font 7 plus 6 ? Un indice : 7 a besoin de 3 pour faire 10. Touche ta réponse. Oui ! Bravo ! 7 et 3 font 10. 6 moins 3, il reste 3. Donc 10 plus 3, ça fait 13.</p>
+            <p><b>3:18 Cherche la dizaine.</b> Rappelle-toi : quand tu additionnes, cherche la dizaine ! Fais une dizaine, puis ajoute ce qui reste. Tu as été super. On se retrouve dans les exercices !</p>
+        </div>
+      </details>
+      <div class="am-two">
+        <p>Vers la fin, Pip pose une question et attend la réponse. Une bonne réponse est applaudie, une erreur est expliquée avec douceur, et votre enfant peut revenir en arrière ou regarder encore quand il veut. Toutes les leçons de 1re année ont leur vidéo en français. En anglais, toutes celles de la 1re à la 3e année en ont une.</p>
+        <p class="am-help"><b>En quoi ça aide</b> Voir un exemple résolu du début à la fin laisse à votre enfant l’esprit libre pour l’idée. Ceux qui lisent lentement peuvent regarder et écouter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="am-learn">
+    <div class="wrap">
+      <div class="am-head"><h2 class="h2" id="am-learn">Ensuite, votre enfant le fait, de ses propres mains</h2></div>
+      <div class="am-duo">
+        <article id="activities">
+          <div class="am-both"><button class="am-pic" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/act.webp"><img src="../../assets/img/ace-math-with-me/fr/act.webp" alt="Une leçon de 1re année sur iPad : deux boîtes de dix cases montrent 7 et 5, et l’enfant déplace des points pour remplir la première" width="1360" height="1020" loading="lazy"></button><button class="am-phone" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/phone-act.webp"><img src="../../assets/img/ace-math-with-me/fr/phone-act.webp" alt="La leçon Faire une dizaine sur iPhone, avec les deux boîtes l’une sous l’autre" width="640" height="1391" loading="lazy"></button></div>
+          <h3>Activités à manipuler</h3>
+          <p>Après la vidéo, votre enfant fait la même chose à l’écran : il remplit un cadre à dix cases, enlève des blocs, saute sur une droite numérique, règle une horloge, paie avec des pièces, équilibre une balance, colorie une fraction. Les images s’effacent à mesure que le niveau monte, jusqu’à ce que les nombres suffisent.</p>
+          <p class="am-help"><b>En quoi ça aide</b> Déplacer de vraies quantités montre ce que veut dire un signe comme + ou ÷. La règle a du sens avant d’être apprise par cœur.</p>
+        </article>
+        <article id="scratchpad">
+          <button class="am-pic" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/exam.webp"><img src="../../assets/img/ace-math-with-me/fr/exam.webp" alt="Une question de 5e année avec un brouillon quadrillé, pour écrire au doigt ou à l’Apple Pencil, et quatre réponses à côté" width="1360" height="878" loading="lazy"></button>
+          <h3>Brouillon et lecture à voix haute</h3>
+          <p>Un papier quadrillé s’ouvre à côté de la question pour calculer au doigt ou à l’Apple Pencil. Une touche sur le haut-parleur lit la question à voix haute. Une ampoule donne un indice. L’app fonctionne aussi avec VoiceOver et en mode sombre.</p>
+          <p class="am-help"><b>En quoi ça aide</b> Écrire garde un long calcul sous les yeux, et écouter enlève l’obstacle de la lecture pour les enfants qui apprennent encore à lire.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section am-mint" id="practice" aria-labelledby="am-practice">
+    <div class="wrap">
+      <div class="am-split">
+        <button class="am-pic" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/prac.webp"><img src="../../assets/img/ace-math-with-me/fr/prac.webp" alt="Un exercice sur iPad : 7 plus 9, avec les réponses de 11 à 20 et une ampoule pour l’indice" width="1360" height="1020" loading="lazy"></button>
+        <div>
+          <h2 class="h2" id="am-practice">Des exercices qui s’adaptent à votre enfant</h2>
+          <p>Chaque habileté a cinq niveaux et crée de nouveaux nombres à chaque fois : impossible d’apprendre les réponses par cœur. Trois réussites de suite du premier coup font monter votre enfant. Deux erreurs le font redescendre d’un niveau. Le but est de rester autour de 75 à 85 % de bonnes réponses : assez de réussite pour être fier, assez de défi pour apprendre.</p>
+          <ul class="am-modes">
+            <li><b>Avec de l’aide</b> Images et indices dès le départ</li>
+            <li><b>Juste bien</b> Le niveau suit votre enfant</li>
+            <li><b>Défi</b> Nombres plus difficiles et problèmes écrits</li>
+          </ul>
+          <p class="am-help"><b>En quoi ça aide</b> Après une erreur, il y a un indice, un deuxième essai, puis la solution étape par étape. Votre enfant apprend de son erreur pendant qu’elle est encore fraîche.</p>
+        </div>
+      </div>
+
+      <div class="am-trio">
+        <article id="daily">
+          <button class="am-pic" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/today.webp"><img src="../../assets/img/ace-math-with-me/fr/today.webp" alt="La page Aujourd’hui : Pip dit bonjour au-dessus d’un grand bouton, Commencer l’aventure, environ 10 minutes" width="1360" height="1020" loading="lazy"></button>
+          <h3>L’aventure du jour</h3>
+          <p>Un grand bouton lance 8 à 12 questions choisies pour votre enfant, avec du nouveau et du déjà vu. Cela prend environ dix minutes. Un défi de la semaine mélange 15 questions sur tout ce qui a été appris.</p>
+          <p class="am-help"><b>En quoi ça aide</b> Rien à choisir, rien à négocier. Les questions variées apprennent aussi à trouver soi-même la bonne méthode.</p>
+        </article>
+        <article id="review">
+          <div class="am-days" role="img" aria-label="Les révisions reviennent après 2, 5, 10, 21 et 45 jours"><span><svg><use href="#am-g1"/></svg>2</span><span><svg><use href="#am-g2"/></svg>5</span><span><svg><use href="#am-g3"/></svg>10</span><span><svg><use href="#am-g4"/></svg>21</span><span><svg><use href="#am-g6"/></svg>45</span><small>jours entre les révisions</small></div>
+          <h3>La révision au bon moment</h3>
+          <p>Une leçon terminée revient après 2, 5, 10, 21 et 45 jours, juste assez pour devoir réfléchir un peu. Dans l’app, les plantes demandent de l’eau quand une révision est prête. Une habileté n’est maîtrisée que si votre enfant la réussit deux jours différents.</p>
+          <p class="am-help"><b>En quoi ça aide</b> De courtes révisions étalées sur des semaines gardent les maths du mois dernier prêtes pour le chapitre suivant.</p>
+        </article>
+        <article id="flash-cards">
+          <button class="am-pic" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/cards.webp"><img src="../../assets/img/ace-math-with-me/fr/cards.webp" alt="La page des cartes éclair de 3e année, avec des paquets pour les tables, les divisions, l’aire et les fractions" width="1360" height="1020" loading="lazy"></button>
+          <h3>Cartes éclair</h3>
+          <p>Dix cartes à la fois : regarder, réfléchir, retourner. Votre enfant dit « Je savais » ou « Pas encore », et les cartes « Pas encore » reviennent un peu plus tard. Chaque paquet a ses propres exercices.</p>
+          <p class="am-help"><b>En quoi ça aide</b> C’est en cherchant la réponse dans sa mémoire qu’on devient rapide, et des calculs rapides libèrent l’esprit pour les problèmes plus difficiles.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tests" aria-labelledby="am-tests">
+    <div class="wrap">
+      <div class="am-head">
+        <h2 class="h2" id="am-tests">Des tests de maths sur mesure, prêts en quelques secondes</h2>
+        <p class="lede">Vous ou votre enfant choisissez exactement ce qu’il y a dedans. Pas de minuterie, et les réponses arrivent à la fin.</p>
+      </div>
+      <ol class="am-sheets">
+        <li><button class="am-sheet" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/builder1.webp"><img src="../../assets/img/ace-math-with-me/fr/builder1.webp" alt="Mon propre test : la liste des chapitres de 3e année, avec Les tables de multiplication et Les fractions cochés" width="760" height="864" loading="lazy"></button><h3>1. Choisir les sujets</h3><p>N’importe quelle année, des chapitres entiers ou de simples leçons, mélangés comme vous voulez.</p></li>
+        <li><button class="am-sheet" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/builder2.webp"><img src="../../assets/img/ace-math-with-me/fr/builder2.webp" alt="La même page, plus bas : 5, 10, 15 ou 20 questions, et Mon niveau, Facile, Standard ou Défi" width="760" height="864" loading="lazy"></button><h3>2. Régler la longueur et le niveau</h3><p>5, 10, 15 ou 20 questions, au niveau de votre enfant ou en facile, standard ou défi.</p></li>
+        <li><button class="am-sheet" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/result.webp"><img src="../../assets/img/ace-math-with-me/fr/result.webp" alt="Résultats de l’examen : 8 sur 10, avec une barre pour chaque leçon et un bouton Pratiquer à côté des plus faibles" width="760" height="864" loading="lazy"></button><h3>3. Apprendre du résultat</h3><p>Une note pour chaque leçon, chaque question avec sa solution, et un bouton Pratiquer à côté de ce qui a été manqué.</p></li>
+      </ol>
+      <div class="am-two">
+        <p>Trois tests sont aussi prêts d’avance : un chapitre, toute l’année, ou les leçons que votre enfant trouve difficiles. Les anciens résultats restent dans une liste, et un test peut être refait avec de nouvelles questions.</p>
+        <p class="am-help"><b>En quoi ça aide</b> Votre enfant découvre ce qu’il ne sait pas encore pendant qu’il est encore temps de s’exercer, avant un test à l’école ou au début d’une nouvelle année.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section am-lilac" id="progress" aria-labelledby="am-progress">
+    <div class="wrap">
+      <div class="am-head">
+        <h2 class="h2" id="am-progress">Des progrès que votre enfant voit, et un rapport pour vous</h2>
+      </div>
+      <div class="am-report">
+        <article>
+          <button class="am-pic" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/progress.webp"><img src="../../assets/img/ace-math-with-me/fr/progress.webp" alt="Mon progrès : 7 leçons maîtrisées, 29 étoiles, 5 jours cette semaine, huit sujets, Mes superpouvoirs et Pratiquons encore" width="1360" height="1020" loading="lazy"></button>
+          <h3>Pour votre enfant</h3>
+          <p>Leçons maîtrisées, étoiles, jours de la semaine et une barre pour chaque sujet. « Mes superpouvoirs » montre ce qui est réussi. « Pratiquons encore » montre la suite, à une touche.</p>
+        </article>
+        <article>
+          <div class="am-pair"><button class="am-sheet" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/parents1.webp"><img src="../../assets/img/ace-math-with-me/fr/parents1.webp" alt="La page Parents : 5 jours cette semaine, 34 minutes, 70 questions, 82 % du premier coup, et chaque sujet avec son résultat" width="760" height="864" loading="lazy"></button><button class="am-sheet" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/parents2.webp"><img src="../../assets/img/ace-math-with-me/fr/parents2.webp" alt="Graphiques pour les parents : minutes par jour et leçons maîtrisées au fil du temps" width="760" height="864" loading="lazy"></button></div>
+          <h3>Pour les parents</h3>
+          <p>Jours, minutes, questions et réussites du premier coup, résultats par sujet, graphiques par semaine et derniers tests. C’est aussi là que vous réglez l’année scolaire, le programme, la langue, une limite de temps par jour, une pause étirement et un objectif de la semaine.</p>
+        </article>
+      </div>
+      <p class="am-help am-help--wide"><b>En quoi ça aide</b> Une minute suffit pour voir où votre enfant a besoin d’un coup de main. Vous pouvez aussi féliciter pour quelque chose de vrai : les jours où il est revenu, la leçon enfin comprise.</p>
+    </div>
+  </section>
+
+  <section class="section" id="grove" aria-labelledby="am-grove">
+    <div class="wrap">
+      <div class="am-split am-split--grove">
+        <div>
+          <h2 class="h2" id="am-grove">La Forêt : une raison de revenir demain</h2>
+          <p>Chaque leçon fait pousser une plante. Les étoiles ouvrent cinq mondes, d’un pré ensoleillé à un ciel de nuit. Les glands gagnés en apprenant servent à choisir des décorations à placer et des accessoires pour Pip, toujours à prix fixe. Chaque enfant choisit son personnage, et plusieurs enfants peuvent partager un appareil, chacun avec ses leçons.</p>
+          <p class="am-help"><b>En quoi ça aide</b> Le jardin rend l’effort visible. Il donne aux enfants quelque chose à eux dont prendre soin, et il ne pousse que lorsqu’ils apprennent.</p>
+        </div>
+        <button class="am-pic" type="button" data-lightbox="../../assets/img/ace-math-with-me/fr/grove.webp"><img src="../../assets/img/ace-math-with-me/fr/grove.webp" alt="La forêt de Maya : un pré avec une maison, un arc-en-ciel, des arbres souriants, un renard, un étang et Pip avec une couronne et une cape" width="1360" height="1020" loading="lazy"></button>
+      </div>
+      <img class="am-friends" src="../../assets/img/ace-math-with-me/friends.webp" alt="Six des seize personnages au choix, dont une astronaute, une joueuse de soccer, un artiste et une scientifique" width="1100" height="168" loading="lazy">
+      <div class="am-calm">
+        <h3>Ce que nous avons laissé de côté, exprès</h3>
+        <ul>
+          <li><b>Pas de publicité</b> ni de clavardage</li>
+          <li><b>Pas de minuterie,</b> même dans les tests</li>
+          <li><b>Pas de série à perdre :</b> une journée manquée ne coûte rien</li>
+          <li><b>Pas de classement :</b> votre enfant n’est pas comparé aux autres</li>
+          <li><b>Pas de boîtes surprises</b> ni de récompenses au hasard</li>
+          <li><b>Pas de suivi :</b> les progrès restent sur l’appareil</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section am-mint" id="grades" aria-labelledby="am-grades">
+    <div class="wrap">
+      <div class="am-head">
+        <h2 class="h2" id="am-grades">Quels sujets de maths voit-on chaque année ?</h2>
+        <p class="lede">Le nombre de leçons dépend du programme scolaire, car chacun enseigne certains sujets à une année différente.</p>
+      </div>
+      <table class="am-table am-table--grades">
+        <caption class="sr-only">Sujets, nombre de leçons et vidéos dans Ace Math with Me, par année scolaire</caption>
+        <thead><tr><th scope="col">Année</th><th scope="col">Sujets principaux</th><th scope="col">Leçons</th><th scope="col">Vidéos des leçons</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g0"/></svg><span>Maternelle<small>5–6 ans</small></span></th><td data-th="Sujets principaux">Compter jusqu’à 10, les nombres jusqu’à 100, plus ou moins, les formes, additionner et enlever jusqu’à 10, les amis des nombres, mesurer, trier, les suites</td><td data-th="Leçons">27</td><td data-th="Vidéos des leçons">Pas encore</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g1"/></svg><span>1re année<small>6–7 ans</small></span></th><td data-th="Sujets principaux">Stratégies d’addition et de soustraction, problèmes écrits, le signe égal, dizaines et unités, longueur et heure, statistique, formes, parties égales, argent, codage</td><td data-th="Leçons">35 à 41</td><td data-th="Vidéos des leçons">Français, anglais</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g2"/></svg><span>2e année<small>7–8 ans</small></span></th><td data-th="Sujets principaux">Faits jusqu’à 20, numération, additionner et soustraire jusqu’à 100 et au-delà, problèmes écrits, groupes égaux, longueurs, heure et argent, diagrammes, fractions</td><td data-th="Leçons">45 à 61</td><td data-th="Vidéos des leçons">Français</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g3"/></svg><span>3e année<small>8–9 ans</small></span></th><td data-th="Sujets principaux">Tables de multiplication, division, arrondissement, fractions, temps, masse et capacité, diagrammes, aire et périmètre, figures, argent</td><td data-th="Leçons">46 à 56</td><td data-th="Vidéos des leçons">Français</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g4"/></svg><span>4e année<small>9–10 ans</small></span></th><td data-th="Sujets principaux">Grands nombres, multiplication et division à plusieurs chiffres, diviseurs et multiples, fractions équivalentes, opérations sur les fractions, nombres décimaux, angles, équations</td><td data-th="Leçons">47 à 52</td><td data-th="Vidéos des leçons">Pas encore</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g5"/></svg><span>5e année<small>10–11 ans</small></span></th><td data-th="Sujets principaux">Expressions, opérations sur les décimaux, additionner et multiplier des fractions, volume, mesure et statistique, plan cartésien, aire, argent</td><td data-th="Leçons">31 à 46</td><td data-th="Vidéos des leçons">Pas encore</td></tr>
+          <tr><th scope="row"><svg aria-hidden="true"><use href="#am-g6"/></svg><span>6e année<small>11–12 ans</small></span></th><td data-th="Sujets principaux">Rapports et taux, pourcentages, diviser des fractions, nombres entiers, expressions et équations, aire totale et volume, statistique, probabilité</td><td data-th="Leçons">35 à 45</td><td data-th="Vidéos des leçons">Pas encore</td></tr>
+        </tbody>
+      </table>
+      <p class="am-note">De la 1re à la 6e année, chacune des 155 normes de maths du Common Core et chacun des 273 contenus d’apprentissage du programme de l’Ontario de 2020 est enseigné par au moins une leçon. C’est notre propre vérification, faite en décembre 2026. Aucun centre de services scolaire ni gouvernement n’a évalué ou approuvé l’app.</p>
+    </div>
+  </section>
+
+  <section class="section" id="research" aria-labelledby="am-research">
+    <div class="wrap">
+      <div class="am-head">
+        <h2 class="h2" id="am-research">Que dit la recherche ?</h2>
+        <p class="lede">Les études ci-dessous portent sur les méthodes d’enseignement utilisées dans l’app. Ace Math with Me n’a pas été testée dans une étude.</p>
+      </div>
+      <table class="am-table am-table--research">
+        <caption class="sr-only">Méthodes d’enseignement de l’app et recherches qui les appuient</caption>
+        <thead><tr><th scope="col">Dans l’app</th><th scope="col">Ce que les études ont trouvé</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Un exemple résolu d’abord, dans la vidéo et la leçon</th><td data-th="Ce que les études ont trouvé">Les exemples résolus ont eu un effet positif moyen sur les résultats en maths (g = 0,48) dans 55 études.</td><td data-th="Source"><a href="https://doi.org/10.1007/s10648-023-09745-1">Barbieri et coll., 2023</a></td></tr>
+          <tr><th scope="row">Des jetons et des blocs avant les symboles</th><td data-th="Ce que les études ont trouvé">Enseigner avec des objets à déplacer a eu des bienfaits petits à moyens par rapport aux symboles seuls, dans 55 études auprès de 7 237 élèves.</td><td data-th="Source"><a href="https://doi.org/10.1037/a0031084">Carbonneau et coll., 2013</a></td></tr>
+          <tr><th scope="row">Des révisions après 2, 5, 10, 21 et 45 jours</th><td data-th="Ce que les études ont trouvé">Une synthèse de 317 expériences sur la pratique espacée montre que le meilleur écart entre les séances s’allonge quand on veut retenir plus longtemps.</td><td data-th="Source"><a href="https://doi.org/10.1037/0033-2909.132.3.354">Cepeda et coll., 2006</a></td></tr>
+          <tr><th scope="row">Des cartes éclair et des tests qui demandent la réponse de mémoire</th><td data-th="Ce que les études ont trouvé">Les étudiants qui se testaient sur un texte s’en souvenaient nettement mieux, lors de tests plus tardifs, que ceux qui le relisaient.</td><td data-th="Source"><a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">Roediger et Karpicke, 2006</a></td></tr>
+          <tr><th scope="row">Des questions variées dans l’aventure du jour et le défi de la semaine</th><td data-th="Ce que les études ont trouvé">Après trois mois, 126 élèves de 7e année ayant fait des problèmes variés ont mieux réussi qu’avec un seul type à la fois, un jour et 30 jours plus tard.</td><td data-th="Source"><a href="https://doi.org/10.1037/edu0000001">Rohrer et coll., 2015</a></td></tr>
+          <tr><th scope="row">Des félicitations pour l’effort, pas pour être « intelligent »</th><td data-th="Ce que les études ont trouvé">Dans six études, des élèves de 5e année félicités pour leur intelligence persévéraient moins après un échec que ceux félicités pour leurs efforts.</td><td data-th="Source"><a href="https://doi.org/10.1037/0022-3514.75.1.33">Mueller et Dweck, 1998</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section--tight am-sky" id="price" aria-labelledby="am-price">
+    <div class="wrap">
+      <div class="am-head">
+        <h2 class="h2" id="am-price">Combien ça coûte ?</h2>
+        <p class="lede">Le téléchargement est gratuit, et la première leçon de chaque année aussi. Un abonnement ouvre tout le reste.</p>
+      </div>
+      <ul class="am-prices">
+        <li><h3>Essayer</h3><p class="am-cost">Gratuit</p><p>La première leçon de chaque année, avec ses activités et ses exercices</p></li>
+        <li class="is-best"><h3>Un an</h3><p class="am-cost">79,99 $ US</p><p>Environ 6,67 $ US par mois : 33 % de moins qu’en payant chaque mois</p></li>
+        <li><h3>Un mois</h3><p class="am-cost">9,99 $ US</p><p>Toutes les leçons de toutes les années, mois par mois</p></li>
+      </ul>
+      <p class="am-note">Un seul abonnement couvre tous les enfants sur l’appareil. Il se renouvelle jusqu’à ce que vous l’annuliez, ce que vous pouvez faire à tout moment dans les réglages de votre compte Apple. L’App Store affiche le prix dans votre devise avant l’achat.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="am-faq">
+    <div class="wrap am-faq">
+      <h2 class="h2" id="am-faq">Les questions des parents</h2>
+      <div class="faq">
+        <details open>
+          <summary>Pour quel âge et quelles années est Ace Math with Me ?</summary>
+          <div class="answer"><p>L’app va de la maternelle à la 6e année, soit de 5 à 12 ans environ. Vous choisissez l’année, et vous pouvez en changer à tout moment, par exemple pour rattraper l’an dernier ou prendre de l’avance.</p></div>
+        </details>
+        <details>
+          <summary>Suit-elle le programme de l’école ?</summary>
+          <div class="answer"><p>Oui. Vous choisissez un programme et les leçons le suivent : le Programme de formation de l’école québécoise, en français ou en anglais, le programme-cadre de mathématiques de l’Ontario (2020) pour le reste du Canada, ou le Common Core aux États-Unis. Cette correspondance est notre propre travail et n’a été certifiée par aucun organisme scolaire.</p></div>
+        </details>
+        <details>
+          <summary>Est-ce que chaque leçon a une vidéo ?</summary>
+          <div class="answer"><p>En français, toutes les leçons de 1re année ont une vidéo. En anglais, toutes celles de 1re, 2e et 3e année en ont une. Les autres années ont des leçons, des activités et des exercices, mais pas encore de vidéos.</p></div>
+        </details>
+        <details>
+          <summary>Puis-je créer un test pour mon enfant ?</summary>
+          <div class="answer"><p>Oui. Choisissez une année, cochez des chapitres ou de simples leçons, prenez 5, 10, 15 ou 20 questions et une difficulté, puis commencez. Il n’y a pas de minuterie. À la fin, vous voyez une note pour chaque leçon et la solution de chaque question.</p></div>
+        </details>
+        <details>
+          <summary>Combien de temps par jour un enfant devrait-il y passer ?</summary>
+          <div class="answer"><p>L’aventure du jour prend environ dix minutes. Les parents peuvent fixer une limite de 15 à 60 minutes par jour et une pause étirement, et l’app ne punit pas une journée manquée.</p></div>
+        </details>
+        <details>
+          <summary>Les frères et sœurs peuvent-ils la partager ?</summary>
+          <div class="answer"><p>Oui. Plusieurs enfants peuvent utiliser le même appareil, chacun avec son personnage, son année, ses leçons et ses progrès. Un seul abonnement les couvre tous sur cet appareil.</p></div>
+        </details>
+        <details>
+          <summary>Est-elle sécuritaire pour les enfants ?</summary>
+          <div class="answer"><p>Il n’y a ni publicité, ni clavardage, ni outil d’analyse dans l’app. Les progrès sont enregistrés sur l’appareil, et la connexion avec Apple est facultative. L’espace des parents et la page d’abonnement sont protégés par une question pour adultes.</p></div>
+        </details>
+        <details>
+          <summary>Fonctionne-t-elle sans Internet ?</summary>
+          <div class="answer"><p>Oui. Les leçons, les vidéos et les exercices font partie de l’app : ils fonctionnent en voiture ou en avion. Il faut une connexion pour télécharger l’app et pour s’abonner.</p></div>
+        </details>
+        <details>
+          <summary>Existe-t-elle sur Android ou dans un navigateur ?</summary>
+          <div class="answer"><p>Non, elle est faite pour iPad et iPhone avec iOS 17 ou plus récent. Vous pouvez essayer une page de leçon dans votre navigateur, en haut de cette page.</p></div>
+        </details>
+        <details>
+          <summary>Quand pourrai-je la télécharger ?</summary>
+          <div class="answer"><p>Ace Math with Me arrive bientôt sur l’App Store. Écrivez-nous à supportwordduel@gmail.com et nous vous préviendrons le jour de sa sortie.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="am-end">
+    <div class="wrap">
+      <img src="../../assets/img/ace-math-with-me/pip-cheer.webp" alt="" width="190" height="176" loading="lazy">
+      <div><h2 class="h2">Bientôt sur l’App Store</h2><p>Vous voulez savoir quel jour elle sort ? Envoyez-nous un mot et nous vous répondrons.</p><div class="g-ctas"><a class="btn" href="mailto:supportwordduel@gmail.com?subject=Pr%C3%A9venez-moi%20%C3%A0%20la%20sortie%20d%E2%80%99Ace%20Math%20with%20Me">Me prévenir à la sortie</a><a class="btn btn--ghost" href="#watch">Voir une leçon</a></div></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <h2 class="h3 am-more">Aussi chez Favalia</h2>
+      <div class="more">
+        <a href="../word-duel/"><img src="../../assets/img/word-duel/icon.webp" alt="" width="76" height="76" loading="lazy"><span><b>Word Duel</b><small>Devine le mot avant ton ami</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a href="../borij/"><img src="../../assets/img/borij/icon.webp" alt="" width="76" height="76" loading="lazy"><span><b>Borij</b><small>Trace le chemin jusqu’à ton chiot</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../../fr/"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span></a>
+        <p>De petits jeux soignés pour iPhone et iPad. Un pouce pour jouer, une minute pour apprendre.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Jeux</h4>
+        <ul>
+          <li><a href="../../fr/word-duel/">Word Duel</a></li>
+          <li><a href="../../fr/inki-run/">Inki Run</a></li>
+          <li><a href="../../fr/inki-ace/">Inki Ace</a></li>
+          <li><a href="../../fr/borij/">Borij</a></li>
+          <li><a href="../../fr/ace-math-with-me/">Ace Math with Me</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Aide</h4>
+        <ul>
+          <li><a href="../../fr/support/">Soutien</a></li>
+          <li><a href="../../fr/word-duel/privacy/">Confidentialité Word Duel</a></li>
+          <li><a href="../../fr/inki-run/privacy/">Confidentialité Inki Run</a></li>
+          <li><a href="../../fr/inki-ace/privacy/">Confidentialité Inki Ace</a></li>
+          <li><a href="../../fr/borij/privacy/">Confidentialité Borij</a></li>
+          <li><a href="../../fr/privacy/">Confidentialité du site</a></li>
+          <li><button class="link-btn" type="button" data-consent-open>Paramètres des témoins</button></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Écris-nous</h4>
+        <ul>
+          <li><a href="mailto:supportwordduel@gmail.com">supportwordduel@gmail.com</a></li>
+          <li><a href="../../fr/#studio">À propos du studio</a></li>
+        </ul>
+        <div class="foot-lang" role="group" aria-label="Langue">
+          <a href="../../ace-math-with-me/" hreflang="en" lang="en" data-lang-switch="en">English</a>
+          <a href="./" hreflang="fr" lang="fr" data-lang-switch="fr" aria-current="true">Français</a>
+          <a href="../../es/ace-math-with-me/" hreflang="es" lang="es" data-lang-switch="es">Español</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">Favalia</div>
+  </div>
+  <div class="wrap foot-legal">
+    <span>© <span data-year>2026</span> Favalia · <button class="link-btn" type="button" data-consent-open>Paramètres des témoins</button> · <strong class="made">Fièrement conçu à Montréal, au Québec ! <span aria-hidden="true">⚜</span></strong></span>
+    <span>Apple, le logo Apple, iPhone et iPad sont des marques d'Apple Inc., déposées aux États-Unis et dans d'autres pays. App Store est une marque de service d'Apple Inc.</span>
+  </div>
+</footer>
+<script src="../../assets/js/consent.js?v=ab2a3d40" data-privacy="../../fr/privacy/" defer></script>
+<script src="../../assets/js/site.js?v=5fdb218a" defer></script>
+<script src="../../assets/js/demo-ace-math.js?v=7dc7a9c8" defer></script>
+</body>
+</html>

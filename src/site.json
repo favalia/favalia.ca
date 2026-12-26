@@ -75,6 +75,58 @@
         "es": "Aventura de dibujo"
       },
       "age": "4+"
+    },
+    "ace-math-with-me": {
+      "name": "Ace Math with Me",
+      "subtitle": {
+        "en": "K–6 math app",
+        "fr": "Maths de la maternelle à la 6e année",
+        "es": "Matemáticas de K a 6.º"
+      },
+      "appStoreId": null,
+      "appStoreSlug": "ace-math-with-me",
+      "support": "support/",
+      "genre": {
+        "en": "Math learning",
+        "fr": "Apprentissage des maths",
+        "es": "Aprendizaje de matemáticas"
+      },
+      "age": "4+",
+      "category": "EducationalApplication",
+      "os": "iOS 17 or later, iPadOS 17 or later",
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "ages": "5-12",
+      "offers": [
+        {
+          "price": "0",
+          "name": {
+            "en": "Free: first lesson of every grade",
+            "fr": "Gratuit : la première leçon de chaque année",
+            "es": "Gratis: la primera lección de cada grado"
+          }
+        },
+        {
+          "price": "9.99",
+          "name": {
+            "en": "Monthly subscription",
+            "fr": "Abonnement mensuel",
+            "es": "Suscripción mensual"
+          },
+          "period": "P1M"
+        },
+        {
+          "price": "79.99",
+          "name": {
+            "en": "Yearly subscription",
+            "fr": "Abonnement annuel",
+            "es": "Suscripción anual"
+          },
+          "period": "P1Y"
+        }
+      ]
     }
   },
   "city": "Montréal",
