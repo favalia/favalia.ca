@@ -94,6 +94,7 @@
       "appStoreId": null,
       "appStoreSlug": "ace-math-with-me",
       "support": "ace-math-with-me/support/",
+      "privacy": "ace-math-with-me/privacy/",
       "genre": {
         "en": "Math learning",
         "fr": "Apprentissage des maths",

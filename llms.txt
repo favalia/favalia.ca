@@ -21,9 +21,9 @@ Favalia is an independent studio in Montréal, Québec, Canada. Contact: support
 
 - What it is: a math learning app for children in kindergarten to Grade 6, about ages 5 to 12, on iPad and iPhone (iOS 17 or later).
 - Status: coming soon to the App Store (December 2026).
-- Content: 357 skills in 80 chapters, following the Common Core (United States), Ontario (most of Canada) and Québec programs.
+- Content: 377 skills in 80 chapters, following the Common Core (United States), Ontario (most of Canada) and Québec programs.
 - Languages: English and French.
-- Lesson videos: every lesson in Grades 1 to 3 in English, every Grade 1 lesson in French. Kindergarten and Grades 4 to 6 have lessons and practice, without videos for now.
+- Lesson videos: in English, every Common Core and Ontario lesson in Grades 1 to 4 (all but three of the Québec program); in French, every Grade 1 lesson. Kindergarten and Grades 5 and 6 have lessons and practice, without videos for now.
 - Tests: families choose the grade, chapters or lessons, 5 to 20 questions and the difficulty; results come by lesson with worked solutions.
 - Price: free to download, with the first lesson of every grade free. Everything else needs a subscription: US$9.99 a month or US$79.99 a year.
 - No ads, timers, streaks, leaderboards or random rewards. Progress stays on the device.
@@ -31,6 +31,7 @@ Favalia is an independent studio in Montréal, Québec, Canada. Contact: support
 
 ## Help and privacy
 
+- [Ace Math with Me Privacy Policy](https://favalia.ca/ace-math-with-me/privacy/): Ace Math with Me collects no data: names, grades and progress stay on your device. No ads, no tracking, no analytics. Sign in with Apple is optional.
 - [Ace Math with Me Support](https://favalia.ca/ace-math-with-me/support/): Help with Ace Math with Me: changing the grade or program, adding a child, videos, progress, the subscription, refunds, deleting data and how to reach us.
 - [Borij Privacy Policy](https://favalia.ca/borij/privacy/): How Borij handles your information: what is saved on your device, game analytics and crash reports from Google Firebase, ads from Google AdMob, Game Center, purchases, notifications and your choices.
 - [Borij Support](https://favalia.ca/borij/support/): Help with Borij: how to play, ink, the puppy and treats, ads, BORIJ PLUS and purchases, progress, notifications and how to contact us.

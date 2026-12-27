@@ -49,6 +49,7 @@
     "foot.explore": "Explore",
     "foot.gamesupport": "Game support",
     "foot.amsupport": "Ace Math with Me support",
+    "foot.amprivacy": "Ace Math with Me privacy",
     "foot.blurb.games": "Small, polished games for iPhone and iPad. One thumb to play, a minute to learn."
   },
   "fr": {
@@ -101,6 +102,7 @@
     "foot.explore": "Explorer",
     "foot.gamesupport": "Aide pour les jeux",
     "foot.amsupport": "Aide pour Ace Math with Me",
+    "foot.amprivacy": "Confidentialité Ace Math with Me",
     "foot.blurb.games": "De petits jeux soignés pour iPhone et iPad. Un pouce pour jouer, une minute pour apprendre."
   },
   "es": {
@@ -153,6 +155,7 @@
     "foot.explore": "Explorar",
     "foot.gamesupport": "Ayuda con los juegos",
     "foot.amsupport": "Ayuda con Ace Math with Me",
+    "foot.amprivacy": "Privacidad de Ace Math with Me",
     "foot.blurb.games": "Juegos pequeños y cuidados para iPhone y iPad. Un pulgar para jugar, un minuto para aprender."
   }
 }

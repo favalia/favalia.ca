@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>
+/* Small settings (cookie choice, language, theme) in one first-party cookie each.
+   Falls back to the browser's storage when cookies are blocked. */
+window.favaliaStore = (function (d) {
+  var site = /(^|\.)favalia\.ca$/.test(location.hostname) ? '; domain=favalia.ca; secure' : '';
+  function read(k) { var m = d.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; }
+  function set(k, v) {
+    d.cookie = k + '=' + encodeURIComponent(v) + '; path=/; max-age=31536000; samesite=lax' + site;
+    try { if (read(k) === v) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
+  }
+  function get(k) {
+    var v = read(k);
+    if (v === null) { try { v = localStorage.getItem(k); } catch (e) {} }
+    if (v !== null) set(k, v);
+    return v;
+  }
+  return { get: get, set: set };
+})(document);
+</script>
+
+<!-- Consent first: Google Analytics 4 (G-HVNQKNVL5X) and Tag Manager (GTM-NFJ4XBCJ) only load after the visitor
+     agrees (assets/js/consent.js shows the banner). Google Consent Mode v2 starts with everything denied. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  analytics_storage: 'denied', personalization_storage: 'denied',
+  functionality_storage: 'granted', security_storage: 'granted'
+});
+gtag('set', 'ads_data_redaction', true);
+(function (w, d) {
+  var GA = 'G-HVNQKNVL5X', GTM = 'GTM-NFJ4XBCJ', KEY = 'favalia-consent', VERSION = 1, MAX_AGE = 365 * 864e5;
+  var loaded = {}, choice = null;
+  function add(src) { var s = d.createElement('script'); s.async = true; s.src = src; d.head.appendChild(s); }
+  function apply(c) {
+    gtag('consent', 'update', {
+      analytics_storage: c.analytics ? 'granted' : 'denied',
+      ad_storage: c.marketing ? 'granted' : 'denied',
+      ad_user_data: c.marketing ? 'granted' : 'denied',
+      ad_personalization: c.marketing ? 'granted' : 'denied'
+    });
+    if (c.analytics && !loaded.ga) { loaded.ga = 1; add('https://www.googletagmanager.com/gtag/js?id=' + GA); gtag('js', new Date()); gtag('config', GA); }
+    if ((c.analytics || c.marketing) && !loaded.gtm) { loaded.gtm = 1; w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + GTM); }
+    w.dataLayer.push({ event: 'favalia_consent', consent_analytics: !!c.analytics, consent_marketing: !!c.marketing });
+  }
+  try { choice = JSON.parse(w.favaliaStore.get(KEY)); } catch (e) {}
+  if (!choice || choice.v !== VERSION || !(Date.now() - choice.t < MAX_AGE)) choice = null;
+  w.favaliaConsent = {
+    get: function () { return choice; },
+    save: function (analytics, marketing) {
+      choice = { v: VERSION, t: Date.now(), analytics: !!analytics, marketing: !!marketing };
+      w.favaliaStore.set(KEY, JSON.stringify(choice));
+      apply(choice);
+      return choice;
+    }
+  };
+  // Game events (App Store clicks, demo plays): sent only once the visitor has said yes to analytics.
+  w.favaliaTrack = function (name, params) {
+    if (choice && choice.analytics) gtag('event', name, params || {});
+  };
+  if (choice) apply(choice);
+})(window, document);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Politique de confidentialité d’Ace Math with Me · Favalia</title>
+<meta name="description" content="Ace Math with Me ne recueille aucune donnée : prénoms, années et progrès restent sur votre appareil. Ni publicité, ni suivi, ni statistiques. Connexion avec Apple facultative.">
+<link rel="canonical" href="https://favalia.ca/fr/ace-math-with-me/privacy/">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Favalia">
+<meta property="og:locale" content="fr_CA">
+<link rel="alternate" hreflang="en" href="https://favalia.ca/ace-math-with-me/privacy/">
+<link rel="alternate" hreflang="fr" href="https://favalia.ca/fr/ace-math-with-me/privacy/">
+<link rel="alternate" hreflang="es" href="https://favalia.ca/es/ace-math-with-me/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://favalia.ca/ace-math-with-me/privacy/">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:title" content="Politique de confidentialité d’Ace Math with Me · Favalia">
+<meta property="og:description" content="Ace Math with Me ne recueille aucune donnée : prénoms, années et progrès restent sur votre appareil. Ni publicité, ni suivi, ni statistiques. Connexion avec Apple facultative.">
+<meta property="og:url" content="https://favalia.ca/fr/ace-math-with-me/privacy/">
+<meta property="og:image" content="https://favalia.ca/assets/img/og/ace-math-with-me-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Politique de confidentialité d’Ace Math with Me · Favalia">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Nunito:wght@800;900&display=swap">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=96e12dfc">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var t=favaliaStore.get('favalia-theme');if(t==='light'||t==='dark')d.dataset.theme=t;})();</script>
+
+</head>
+<body class="sec-education">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Menu principal">
+    <a class="brand" href="../../../fr/educational/" aria-label="Accueil Favalia Éducation"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span><em>Éducation</em></a>
+    <ul class="nav-links">
+      <li><a href="../../../fr/ace-math-with-me/"><img src="../../../assets/img/ace-math-with-me/icon.webp" alt="" width="22" height="22">Ace Math with Me</a></li>
+      <li><a href="../../../fr/ace-math-with-me/support/" aria-current="page">Soutien</a></li>
+    </ul>
+    <div class="nav-tools">
+      <div class="lang-nav" role="group" aria-label="Langue">
+        <a href="../../../ace-math-with-me/privacy/" hreflang="en" lang="en" title="English" data-lang-switch="en">EN</a>
+        <a href="./" hreflang="fr" lang="fr" title="Français" data-lang-switch="fr" aria-current="true">FR</a>
+        <a href="../../../es/ace-math-with-me/privacy/" hreflang="es" lang="es" title="Español" data-lang-switch="es">ES</a>
+      </div>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Changer de thème"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4a8.3 8.3 0 1 0 10.6 10.6z"/><path d="M16.5 3.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z" fill="currentColor" stroke-width="1"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-menu" aria-expanded="false" aria-label="Ouvrir le menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="site-menu" hidden>
+  <a href="../../../fr/ace-math-with-me/"><img src="../../../assets/img/ace-math-with-me/icon.webp" alt="" width="44" height="44"><span>Ace Math with Me<small>Maths, maternelle à 6e année · Bientôt disponible</small></span></a>
+  <a href="../../../fr/ace-math-with-me/support/"><span>Soutien<small>Aide pour Ace Math with Me</small></span></a>
+  <div class="mm-lang" role="group" aria-label="Langue">
+    <a href="../../../ace-math-with-me/privacy/" hreflang="en" lang="en" data-lang-switch="en">English</a>
+    <a href="./" hreflang="fr" lang="fr" data-lang-switch="fr" aria-current="true">Français</a>
+    <a href="../../../es/ace-math-with-me/privacy/" hreflang="es" lang="es" data-lang-switch="es">Español</a>
+  </div>
+  <p class="mm-foot">Apps éducatives pour iPad et iPhone · <a href="mailto:supportwordduel@gmail.com" style="all:unset;cursor:pointer;text-decoration:underline">supportwordduel@gmail.com</a></p>
+</div>
+<main id="main">
+  <section class="doc-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Favalia</a><span aria-hidden="true">/</span><a href="../../../fr/educational/">Éducation</a><span aria-hidden="true">/</span><a href="../">Ace Math with Me</a><span aria-hidden="true">/</span><span aria-current="page">Confidentialité</span></nav>
+      <div class="row"><img src="../../../assets/img/ace-math-with-me/icon.webp" alt="" width="60" height="60"><span class="tag">Ace Math with Me · Confidentialité</span></div>
+      <h1>La vie privée de votre famille</h1>
+      <p class="meta">Dernière mise à jour : 27 décembre 2026</p>
+      <nav class="doc-tabs" aria-label="Ace Math with Me"><a href="../">L’app</a><a href="../support/">Soutien</a><a href="../privacy/" aria-current="page">Confidentialité</a></nav>
+    </div>
+  </section>
+  <div class="wrap">
+    <article class="doc">
+    <p>Ace Math with Me (« l’app ») est créée par Favalia (« nous »). Elle enseigne les maths aux enfants de la maternelle à la 6e année. Cette page s’adresse donc aux adultes qui s’occupent d’eux.</p>
+
+    <div class="note">
+    <p><b>En bref</b></p>
+    <ul>
+    <li>Nous ne recueillons aucun renseignement par l’app. Elle n’a pas de serveur.</li>
+    <li>Les prénoms, les années et les progrès restent sur votre iPad ou iPhone.</li>
+    <li>Il n’y a ni publicité, ni suivi, ni statistiques d’utilisation.</li>
+    <li>Aucun compte n’est nécessaire. La connexion avec Apple est facultative.</li>
+    <li>Apple s’occupe des abonnements et des paiements. Nous ne voyons jamais votre carte.</li>
+    <li>Vous pouvez tout supprimer à tout moment, dans l’app.</li>
+    </ul>
+    </div>
+
+    <h2>1. CE QUI EST ENREGISTRÉ SUR VOTRE APPAREIL</h2>
+    <p>Pour suivre l’apprentissage de chaque enfant, l’app enregistre sur l’appareil :</p>
+    <ul>
+    <li>le prénom ou le surnom que vous écrivez, le personnage choisi, l’année, le programme scolaire et la langue ;</li>
+    <li>les leçons, les réponses, les étoiles, les résultats des tests, les jours et les minutes d’exercice, et ce que votre enfant a fait pousser et placé dans la Forêt ;</li>
+    <li>vos réglages, comme la limite quotidienne.</li>
+    </ul>
+    <p>Vous pouvez utiliser un surnom. Ces renseignements ne sont envoyés ni à nous ni à personne d’autre. Si vous sauvegardez votre appareil avec iCloud ou un ordinateur, une copie se trouve dans votre propre sauvegarde, que nous ne pouvons pas ouvrir.</p>
+
+    <h2>2. CONNEXION AVEC APPLE (FACULTATIVE)</h2>
+    <p>Tout fonctionne sans se connecter. Si un adulte se connecte avec Apple, Apple donne à l’app un code qui représente cette personne. Nous ne demandons ni nom ni adresse courriel. Le code reste sur l’appareil et ne nous est pas envoyé. Vous pouvez vous déconnecter dans la section <b>Parents</b>, ou cesser d’utiliser la connexion avec Apple pour l’app dans <b>Réglages › votre nom › Se connecter avec Apple</b>.</p>
+
+    <h2>3. ABONNEMENTS</h2>
+    <p>Les achats passent par votre compte Apple. Apple indique seulement à l’app si un abonnement est actif, pour ouvrir les leçons. Nous ne recevons jamais votre nom, votre numéro de carte ni votre adresse. Les rapports de ventes d’Apple nous montrent des totaux, pas qui a acheté. Consultez la <a href="https://www.apple.com/ca/fr/legal/privacy/">politique de confidentialité d’Apple</a>.</p>
+
+    <h2>4. LA QUESTION POUR LES ADULTES</h2>
+    <p>Avant la section des parents et la page d’abonnement, l’app demande une année de naissance, pour que les jeunes enfants n’y entrent pas. La réponse est vérifiée sur l’appareil et n’est pas enregistrée.</p>
+
+    <h2>5. NI PUBLICITÉ, NI SUIVI, NI STATISTIQUES</h2>
+    <p>L’app ne contient aucune publicité, aucun outil de statistiques et aucun outil d’une autre entreprise qui recueille des données. Elle ne demande pas l’accès à votre position, à vos contacts, à vos photos, à l’appareil photo ni au micro. Les questions sont lues par l’appareil lui-même ou par des enregistrements contenus dans l’app.</p>
+    <p>Si vous avez choisi, dans les réglages de votre appareil, de partager des données d’analyse avec les développeurs, Apple peut nous transmettre des rapports de plantage et des totaux d’utilisation qui ne disent pas qui vous êtes. Vous pouvez désactiver ce partage dans <b>Réglages › Confidentialité et sécurité › Analyse et améliorations</b>.</p>
+
+    <h2>6. VIE PRIVÉE DES ENFANTS</h2>
+    <p>Les enfants peuvent utiliser l’app sans nous donner de renseignements personnels, car l’app ne nous en envoie aucun. Il n’y a ni clavardage, ni profil public, ni rien à partager avec des inconnus. Les achats et les réglages sont derrière la question pour les adultes.</p>
+
+    <h2>7. CONSERVATION ET SUPPRESSION</h2>
+    <p>Ce qui est enregistré reste sur l’appareil jusqu’à ce que vous le supprimiez. Dans la section <b>Parents</b>, vous pouvez réinitialiser les progrès d’un enfant, retirer un enfant ou tout supprimer, y compris la connexion. Supprimer l’app supprime aussi tout. Les copies dans vos propres sauvegardes suivent vos réglages de sauvegarde.</p>
+
+    <h2>8. QUAND VOUS NOUS ÉCRIVEZ</h2>
+    <p>Si vous nous écrivez, nous recevons votre adresse courriel et votre message. Nous les utilisons seulement pour vous répondre, et vous pouvez nous demander de supprimer les messages. N’envoyez pas le nom complet de votre enfant ni celui de son école.</p>
+
+    <h2>9. VOS DROITS</h2>
+    <p>Les lois sur la vie privée, comme la Loi 25 au Québec, la LPRPDE au Canada, la loi COPPA et les lois des États aux États-Unis ou le RGPD en Europe, peuvent vous donner le droit de consulter, de corriger ou de supprimer des renseignements personnels. Nous n’en détenons aucun provenant de l’app. Pour les courriels que vous nous avez envoyés, ou pour toute question, écrivez à l’adresse ci-dessous.</p>
+
+    <h2>10. CE SITE WEB</h2>
+    <p>favalia.ca a sa propre <a href="../../../fr/privacy/">page de confidentialité</a>.</p>
+
+    <h2>11. MODIFICATIONS</h2>
+    <p>Si cette politique change, la nouvelle version sera publiée sur cette page avec une nouvelle date. Si l’app commence un jour à recueillir des renseignements, nous le dirons d’abord ici et dans l’app.</p>
+
+    <h2>12. NOUS JOINDRE</h2>
+    <p>Questions sur la confidentialité : <a href="mailto:supportwordduel@gmail.com?subject=Ace%20Math%20with%20Me%20confidentialit%C3%A9">supportwordduel@gmail.com</a></p>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="../../../fr/educational/"><svg class="logo-tile" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-8 20 20)"><rect class="s" x="7.5" y="7.5" width="28" height="28" rx="7"/><rect class="t" x="4.5" y="4.5" width="28" height="28" rx="7" stroke-width="2.6"/><path class="f" d="M12.5 10.5h12.2v4.1h-7.6v3h6.6v3.9h-6.6v7h-4.6z"/></g></svg><span>Favalia</span><em>Éducation</em></a>
+        <p>Des apps calmes qui montrent le pourquoi aux enfants, et les progrès aux parents.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Éducation</h4>
+        <ul>
+          <li><a href="../../../fr/ace-math-with-me/">Ace Math with Me</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Aide</h4>
+        <ul>
+          <li><a href="../../../fr/ace-math-with-me/support/">Soutien</a></li>
+          <li><a href="../../../fr/ace-math-with-me/privacy/">Confidentialité Ace Math with Me</a></li>
+          <li><a href="../../../fr/privacy/">Confidentialité du site</a></li>
+          <li><button class="link-btn" type="button" data-consent-open>Paramètres des témoins</button></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Écris-nous</h4>
+        <ul>
+          <li><a href="mailto:supportwordduel@gmail.com">supportwordduel@gmail.com</a></li>
+          <li><a href="../../../fr/#studio">À propos du studio</a></li>
+        </ul>
+        <div class="foot-lang" role="group" aria-label="Langue">
+          <a href="../../../ace-math-with-me/privacy/" hreflang="en" lang="en" data-lang-switch="en">English</a>
+          <a href="./" hreflang="fr" lang="fr" data-lang-switch="fr" aria-current="true">Français</a>
+          <a href="../../../es/ace-math-with-me/privacy/" hreflang="es" lang="es" data-lang-switch="es">Español</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">Favalia</div>
+  </div>
+  <div class="wrap foot-legal">
+    <span>© <span data-year>2026</span> Favalia · <button class="link-btn" type="button" data-consent-open>Paramètres des témoins</button> · <strong class="made">Fièrement conçu à Montréal, au Québec ! <span aria-hidden="true">⚜</span></strong></span>
+    <span>Apple, le logo Apple, iPhone et iPad sont des marques d'Apple Inc., déposées aux États-Unis et dans d'autres pays. App Store est une marque de service d'Apple Inc.</span>
+  </div>
+</footer>
+<script src="../../../assets/js/consent.js?v=d4f6f6ff" data-privacy="../../../fr/privacy/" defer></script>
+<script src="../../../assets/js/site.js?v=5bccbea6" defer></script>
+
+</body>
+</html>
