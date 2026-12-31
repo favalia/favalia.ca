@@ -25,7 +25,7 @@ Favalia is an independent studio in Montréal, Québec, Canada. Contact: support
 - Languages: English and French.
 - Lesson videos: in English, every Common Core and Ontario lesson in Grades 1 to 4 (all but three of the Québec program); in French, every Grade 1 lesson. Kindergarten and Grades 5 and 6 have lessons and practice, without videos for now.
 - Tests: families choose the grade, chapters or lessons, 5 to 20 questions and the difficulty; results come by lesson with worked solutions.
-- Price: free to download, with the first lesson of every grade free. Everything else needs a subscription: US$9.99 a month or US$79.99 a year.
+- Price: free to download. The lessons need a subscription: US$79.99 a year, starting with a 7-day free trial for new subscribers, or US$9.99 a month without a trial.
 - No ads, timers, streaks, leaderboards or random rewards. Progress stays on the device.
 - The app itself has not been tested in a study; the page lists the research behind its teaching methods.
 
