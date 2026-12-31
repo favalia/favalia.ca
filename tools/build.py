@@ -22,6 +22,7 @@ language's home (page links), {{t:key}} a word from i18n.json, {{lang}}, {{svg:n
 {{section}} games, education or studio; {{home}} and {{hub:section}} the front page of a section.
 Blocks: <!--in:games,studio--> ...only on pages of these sections... <!--/in-->
         <!--live:game--> ...shown once the game has an App Store ID... <!--else--> ...until then... <!--/live-->
+        <!--soon:game--> ...while site.json has "soon" (a version not out yet) for the game... <!--else--> ...once it is out and "soon" is removed... <!--/soon-->
 
 Sections: games and education each have their own menu, footer and front page. The front pages are
 /games/ and /educational/; the home page is the front door to both.
@@ -52,6 +53,7 @@ icons = {p.stem: p.read_text().strip() for p in (SRC / "partials" / "icons").glo
 BADGE = "https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/"
 TOKEN = re.compile(r"\{\{([a-zA-Z]+)(?::([^}]*))?\}\}")
 IN = re.compile(r"<!--in:([a-z,]+)-->(.*?)<!--/in-->", re.S)
+SOON = re.compile(r"<!--soon:([a-z-]+)-->(.*?)<!--else-->(.*?)<!--/soon-->", re.S)
 LIVE = re.compile(r"<!--live:([a-z-]+)-->(.*?)<!--else-->(.*?)<!--/live-->", re.S)
 warnings = []
 
@@ -312,6 +314,7 @@ def render(text, page, siblings):
                 for s in page.get("scripts", []))
         raise KeyError(f"Unknown placeholder {m.group(0)} in {out}")
 
+    text = SOON.sub(lambda m: m.group(2) if games[m.group(1)].get("soon") else m.group(3), text)
     text = LIVE.sub(lambda m: m.group(2) if app_url(m.group(1)) else m.group(3), text)
     for _ in range(6):
         # Shared pieces arrive with the first round, so their section blocks are settled here.
